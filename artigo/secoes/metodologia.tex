@@ -174,10 +174,20 @@ $^a$Após remoção de 6.300 duplicatas exatas compartilhadas entre Espanha e M�
 
 \subsection{Inspeção manual dos tópicos}
 
-Inspecionamos a saída do modelo removendo inicialmente as 23.225 avaliações classificadas como \textit{outliers} no tópico $-1$ (13.824 em português, 6.526 em inglês e 2.875 em espanhol), sem aplicação de \texttt{reduce\_outliers} para não forçar avaliações heterogêneas em agrupamentos temáticos, resultando em 22.237 avaliações agrupadas ($N_3$). Como o parâmetro \texttt{min\_cluster\_size = 15} do HDBSCAN já impôs o corte mínimo de 15 avaliações por agrupamento, 0 clusters ficaram abaixo desse limiar (0 avaliações removidas; $N_4 = 22.237$). Os 260 tópicos restantes (116 em português, 98 em inglês e 46 em espanhol) foram exportados em planilhas de triagem contendo identificador do tópico, volume, 10 palavras-chave, três avaliações representativas e coerência $c_v$, para avaliação manual conjunta com o mapa de distância intertópicos e a matriz de similaridade.
-Foram excluídos tópicos referentes a [N] avaliações em categorias fora do escopo, resultando no corpus final de [N] avaliações ($N_5$).
-% TODO (Etapa 4): preencher categorias de exclusão, concordância da revisão por segundo pesquisador e N5 após a triagem humana das planilhas triagem_topicos.csv (pt, en, es).
-A Tabela~\ref{tab:funil} sintetiza o funil completo de redução do corpus da coleta bruta às etapas concluídas.
+\textbf{Remoção de \textit{outliers} e corte por tamanho mínimo.} Inspecionamos a saída do modelo removendo inicialmente as 23.225 avaliações classificadas como \textit{outliers} no tópico $-1$ (13.824 em português, 6.526 em inglês e 2.875 em espanhol), sem aplicação de \texttt{reduce\_outliers} para não forçar avaliações heterogêneas em agrupamentos temáticos, resultando em 22.237 avaliações agrupadas ($N_3$). Como o parâmetro \texttt{min\_cluster\_size = 15} do HDBSCAN já impôs o corte mínimo de 15 avaliações por agrupamento, 0 clusters ficaram abaixo desse limiar (0 avaliações removidas; $N_4 = 22.237$).
+
+\textbf{Recorte temático e categorias de exclusão.} Os 260 tópicos restantes (116 em português, 98 em inglês e 46 em espanhol) foram exportados em planilhas de triagem contendo identificador do tópico, volume, 10 palavras-chave, três avaliações representativas e coerência $c_v$, avaliadas em conjunto com o mapa de distância intertópicos e a matriz de similaridade. Seguindo \textcite{alsebayel2025}, adotamos um recorte temático estrito voltado a práticas de design enganoso (\textit{dark patterns}), mantendo apenas tópicos plausivelmente associados a monetização opaca ou abusiva, períodos de teste enganosos, obstrução ao cancelamento ou à exclusão de conta, publicidade intrusiva ou práticas coercitivas de privacidade e dados. Os tópicos fora do escopo foram classificados em cinco categorias de exclusão previamente definidas, com registro obrigatório da decisão (\texttt{manter} ou \texttt{excluir}), da categoria e da justificativa humana para cada tópico:
+\begin{enumerate}
+    \item[(1)] \textit{Bugs técnicos e sincronização:} falhas de funcionamento, travamentos, problemas de login ou senha, erros de sincronização bancária ou entre dispositivos e perda técnica de dados;
+    \item[(2)] \textit{Usabilidade e funcionalidades:} dificuldades de navegação ou interface, tradução incompleta, recursos ausentes e pedidos de novas funcionalidades;
+    \item[(3)] \textit{Avaliações não informativas:} comentários vagos ou genéricos sem crítica concreta e elogios residuais;
+    \item[(4)] \textit{Outros idiomas:} agrupamentos predominantemente em idioma distinto do corpus modelado;
+    \item[(5)] \textit{Fora do escopo:} temas alheios ao design enganoso do aplicativo (como alertas de segurança de aplicativos bancários de terceiros ou atendimento genérico).
+\end{enumerate}
+
+\textbf{Concordância entre pesquisadores e fechamento do funil.} Para aferir a confiabilidade da triagem, uma amostra aleatória estratificada de 25\% dos tópicos (65 tópicos: 29 em português, 24 em inglês e 12 em espanhol; \texttt{seed = 42}), sem acesso às decisões prévias ou a quaisquer anotações auxiliares, foi separada para revisão independente por um segundo pesquisador, calculando-se a concordância percentual ([N]\%) e o coeficiente Kappa de Cohen ($\kappa =$ [N]), com resolução das divergências por consenso.
+% TODO (Etapa 4 — concordância): preencher [N]% e \kappa = [N] após rodar `python src/12_triage_topics.py --interrater` sobre `data/topicos/triagem_segundo_pesquisador.csv` (ou declarar revisão por pesquisadora única caso aplicável).
+Ao término da triagem manual dos 260 tópicos, foram excluídos 197 tópicos referentes a 16.584 avaliações: 122 tópicos de bugs técnicos e sincronização (11.298 avaliações: 5.851 em português, 3.003 em inglês e 2.444 em espanhol), 60 tópicos de usabilidade e funcionalidades (3.846 avaliações: 1.359 em português, 1.578 em inglês e 909 em espanhol), 14 tópicos de avaliações não informativas (1.415 avaliações: 707 em português, 451 em inglês e 257 em espanhol), 1 tópico fora do escopo (25 avaliações em inglês) e 0 tópicos predominantemente em outros idiomas. Foram mantidos 63 tópicos (29 em português, 21 em inglês e 13 em espanhol), resultando no corpus final de 5.653 avaliações ($N_5$: 2.594 em português, 2.003 em inglês e 1.056 em espanhol; 5.095 da Google Play e 558 da App Store, distribuídas em 51 aplicativos distintos), exportado com identificadores rastreáveis no formato \texttt{[T\_ID, R\_ID]} para a etapa qualitativa. A Tabela~\ref{tab:funil} sintetiza o funil completo de redução do corpus da coleta bruta ao corpus final ($N_0 \to N_5$).
 
 \begin{table}[htbp]
 \centering
@@ -194,7 +204,7 @@ Filtro de sentimento + estrelas ($N_1 \to N_2$)$^b$       & 201.087 & 149.324 & 
 Deduplicação intermercados ES/MX e marcadores$^c$         &  51.763 &   6.301 &  45.462 \\
 Outliers do BERTopic (tópico $-1$; $\to N_3$)             &  45.462 &  23.225 &  22.237 \\
 Clusters pequenos ($< 15$ avaliações; $\to N_4$)          &  22.237 &       0 &  22.237 \\
-Exclusões temáticas (triagem manual; $\to N_5$)           &  22.237 &     [N] &     [N] \\
+Exclusões temáticas (triagem manual; $\to N_5$)$^d$       &  22.237 &  16.584 &   5.653 \\
 \bottomrule
 \end{tabular}
 
@@ -202,8 +212,44 @@ Exclusões temáticas (triagem manual; $\to N_5$)           &  22.237 &     [N] 
 \raggedright\scriptsize
 $^a$170 vazias, 70.999 com $\le 3$ palavras e 5.790 duplicatas exatas.\\
 $^b$127.412 com nota $> 3$ e 21.912 com nota $\le 3$ descartadas por sentimento positivo.\\
-$^c$6.300 duplicatas exatas compartilhadas entre Espanha e México na Google Play e 1 texto vazio em português após supressão dos marcadores de censura.
+$^c$6.300 duplicatas exatas compartilhadas entre Espanha e México na Google Play e 1 texto vazio em português após supressão dos marcadores de censura.\\
+$^d$197 tópicos excluídos: bugs técnicos e sincronização (11.298), usabilidade e funcionalidades (3.846), não informativas (1.415), fora do escopo (25) e outros idiomas (0); 63 tópicos mantidos.
 \end{table}
 
 \subsection{Análise temática reflexiva}
-% TODO (Etapa 5).
+
+\textbf{Referencial analítico e ontologia dedutiva.} Sobre o corpus final de 5.653 avaliações ($N_5$), distribuídas nos 63 tópicos mantidos (29 em português, 21 em inglês e 13 em espanhol), conduzimos Análise Temática Reflexiva \parencite{braun2006,braun2019} articulada à codificação dedutiva fundamentada na ontologia hierárquica de três níveis de padrões enganosos (\textit{dark patterns}) de \textcite{gray2024}, replicando o recorte estrito de \textcite{alsebayel2025}. Cada avaliação foi indexada por um identificador composto \texttt{[T\_ID, R\_ID]}, preservando o vínculo auditável entre o agrupamento do BERTopic, o idioma, o mercado, a loja e a máscara do aplicativo (\texttt{APP\_xxx}). A ontologia de \textcite{gray2024} organiza práticas manipulativas em cinco estratégias de nível alto (\textit{Obstruction}, \textit{Sneaking}, \textit{Interface Interference}, \textit{Forced Action} e \textit{Social Engineering}), desdobradas em táticas de nível meso (ângulos de ataque) e execuções situadas de nível baixo na interface. Para evitar superinterpretação de relatos ambíguos, avaliações pertencentes aos tópicos mantidos que mencionam bloqueios ou perdas financeiras sem detalhe suficiente de interface são classificadas como evidência insuficiente (\texttt{insufficient\_evidence}), e queixas restritas ao valor monetário sem mecanismo enganoso ou coercitivo são registradas como não caracterizadoras de padrão enganoso (\texttt{not\_a\_dark\_pattern}).
+
+\textbf{Protocolo de codificação e consolidação em equipe.} O procedimento seguiu cinco fases iterativas \parencite{braun2006,braun2019}: (1) familiarização com o dossiê integral dos 63 tópicos mantidos (contendo palavras-chave, coerência $c_v$, distribuição por aplicativo mascarado e cinco avaliações representativas por tópico) e com uma amostra estratificada reprodutível de 315 avaliações individuais (cinco por tópico, combinando até duas avaliações mais próximas ao centroide e amostragem aleatória estratificada entre lojas, \texttt{seed = 42}: 145 em português, 105 em inglês e 65 em espanhol; 187 da Google Play e 128 da App Store); (2) geração de códigos iniciais indutivos descritivos das experiências relatadas; (3) classificação do nível de evidência e mapeamento dedutivo estrito na árvore de \textcite{gray2024}; (4) revisão transversal entre os três idiomas para agrupamento em temas candidatos; e (5) definição, nomeação e consolidação consensual dos temas finais. Embora colunas auxiliares de pré-organização sobre cópias redigidas apoiem a triagem operacional, nenhuma sugestão automatizada é adotada sem adjudicação humana explícita. Para aferir a consistência analítica e mitigar viés interpretativo, uma subamostra cega estratificada de 25\% (15 tópicos e 78 avaliações; \texttt{seed = 42}), desprovida de decisões prévias e de anotações auxiliares, foi separada para codificação independente pelo segundo pesquisador, registrando-se a concordância percentual ([N]\%) e o coeficiente Kappa de Cohen ($\kappa =$ [N]) antes da resolução consensual das divergências.
+% TODO (Etapa 5 — concordância): preencher [N]% e \kappa = [N] após o 2º pesquisador concluir `dossie_segundo_pesquisador_etapa5.csv` e `amostra_segundo_pesquisador_etapa5.csv` e rodar `python src/13_thematic_analysis.py --interrater` (e reexecutar `--summarize` caso alguma divergência altere rótulo).
+
+Na auditoria individual das 315 avaliações amostradas, 150 (47{,}62\%) apresentaram evidência explícita mapeada à ontologia de \textcite{gray2024} --- proporção consistente entre português (69/145; 47{,}59\%), inglês (49/105; 46{,}67\%) e espanhol (32/65; 49{,}23\%) ---, enquanto 54 (17{,}14\%) apresentaram evidência insuficiente (sobretudo falhas de sincronização ou de ativação de assinatura sem detalhe de interface) e 111 (35{,}24\%) refletiram discordância com o modelo comercial transparente ou queixas fora de padrões enganosos. Entre as 150 avaliações explícitas, quatro das cinco estratégias de nível alto foram instanciadas: \textit{Forced Action} (76; 50{,}67\%), \textit{Sneaking} (46; 30{,}67\%), \textit{Obstruction} (24; 16{,}00\%) e \textit{Interface Interference} (4; 2{,}67\%), sem ocorrências de \textit{Social Engineering} (0), desdobradas em 13 táticas de nível meso (com destaque para \textit{Bait and Switch} [28], \textit{Roach Motel} [24], \textit{Forced Continuity} [22], \textit{Gamification} [20] e \textit{Nagging} [19]) e 11 mecanismos de nível baixo em 71 avaliações (como \textit{Privacy Zuckering} [12], \textit{Grinding} [11], \textit{Immortal Accounts} [10], \textit{Conflicting Information} [9], \textit{Pay-to-Play} [9], \textit{Dead End} [8] e \textit{Drip Pricing, Hidden Costs, or Partitioned Pricing} [7]). Na consolidação dos 63 tópicos do corpus final ($N_5 = 5.653$), 50 tópicos (22 em português, 16 em inglês e 12 em espanhol), abrangendo 4.555 avaliações (80{,}58\% de $N_5$) em 48 aplicativos distintos, convergiram para quatro temas principais (Tabela~\ref{tab:temas}), ao passo que 10 tópicos heterogêneos permaneceram como evidência insuficiente no nível agregado (746 avaliações; 13{,}20\%) e 3 tópicos caracterizaram apenas insatisfação com preço ou modelo de assinatura transparente (352 avaliações; 6{,}23\%).
+
+\begin{table}[htbp]
+\centering
+\caption{Temas consolidados na Análise Temática Reflexiva e mapeamento à ontologia de \textcite{gray2024}.}
+\label{tab:temas}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{p{2.9cm}p{3.2cm}p{3.0cm}rrrp{3.5cm}}
+\toprule
+\textbf{Tema} & \textbf{Códigos indutivos principais} & \textbf{Estratégias \parencite{gray2024}} & \textbf{Tóp.} & \textbf{$N_5$ (\%)} & \textbf{Am.$^a$} & \textbf{Exemplo parafraseado} \\
+\midrule
+Falsa gratuidade, \textit{paywalls} coercitivos e revogação de recursos & Anunciado grátis mas exige plano; cobrança após cadastro; remoção de \textit{backup}/funções gratuitas; licença vitalícia revogada & \textit{Sneaking} (\textit{Bait and Switch}; \textit{Hiding Info.} $>$ \textit{Drip Pricing}); \textit{Forced Action} (\textit{Gamification} $>$ \textit{Pay-to-Play}) & 22 & 1.733 (30{,}66) & 50 & Divulgado como gratuito, mas bloqueia o cadastro financeiro sem assinatura paga \texttt{[T19, R01870]}. \\
+\addlinespace[2pt]
+Armadilhas de teste, renovação silenciosa e obstrução ao cancelamento & \textit{Trial} não cancelável; débito recorrente pós-cancelamento; ausência de botão/link de saída; arrependimento obstruído & \textit{Forced Action} (\textit{Forced Continuity}); \textit{Obstruction} (\textit{Roach Motel} $>$ \textit{Dead End}); \textit{Sneaking} (\textit{Info.\ w/o Context}) & 12 & 1.337 (23{,}65) & 42 & Não oferece link de cancelamento no app e impõe barreiras contratuais antes do vencimento \texttt{[T3, R00140]}. \\
+\addlinespace[2pt]
+Publicidade intrusiva e condicionamento de registros por anúncios & Anúncio a cada clique; vídeo obrigatório para lançar gasto que desvia a planos; propaganda mesmo no plano Premium & \textit{Forced Action} (\textit{Nagging}; \textit{Gamification} $>$ \textit{Grinding}; \textit{Auto-Play}); \textit{Sneaking} (\textit{Bait and Switch} $>$ \textit{Disguised Ad}) & 10 & 1.230 (21{,}76) & 37 & Exige anúncio para lançar despesa gratuita, mas o anúncio não abre e redireciona aos planos pagos \texttt{[T10, R15122]}. \\
+\addlinespace[2pt]
+Coleta opaca de dados sensíveis e aprisionamento de conta & Exigência de CPF, filiação e permissões invasivas no cadastro; spam pós-descadastro; exclusão de conta inexistente ou travada & \textit{Forced Action} (\textit{Forced Comm./Discl.} $>$ \textit{Privacy Zuckering}); \textit{Obstruction} (\textit{Roach Motel} $>$ \textit{Immortal Accounts}) & 6 & 255 (4{,}51) & 21 & Solicita CPF, nascimento e nome da mãe já no cadastro gratuito de simples controle de gastos \texttt{[T52, R07180]}. \\
+\midrule
+\textbf{Total mapeado} & \textbf{---} & \textbf{4 estratégias de nível alto} & \textbf{50}$^b$ & \textbf{4.555 (80{,}58)} & \textbf{150}$^c$ & \textbf{48 aplicativos distintos} \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright\scriptsize
+$^a$Avaliações com evidência explícita na amostra estratificada auditada ($n = 315$; 5 avaliações por tópico, \texttt{seed = 42}).\\
+$^b$Dos 63 tópicos de $N_5$, 10 tópicos heterogêneos ficaram como \texttt{insufficient\_evidence} (746 avaliações; 13{,}20\%) e 3 como \texttt{not\_a\_dark\_pattern} (352 avaliações; 6{,}23\%).\\
+$^c$Corresponde a 47{,}62\% da amostra ($150/315$); as demais avaliações individuais foram classificadas como \texttt{insufficient\_evidence} ($54$; 17{,}14\%) ou \texttt{not\_a\_dark\_pattern} ($111$; 35{,}24\%).
+\end{table}

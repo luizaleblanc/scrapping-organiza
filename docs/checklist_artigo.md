@@ -1,6 +1,6 @@
 # Checklist do artigo (análise + escrita)
 
-Atualizado em 23/11/2026. Segue [guia_metodologia_reviews.md](guia_artigo/guia_metodologia_reviews.md).
+Atualizado em 09/12/2026. Segue [guia_metodologia_reviews.md](guia_artigo/guia_metodologia_reviews.md).
 
 Legenda: `[x]` feito · `[~]` parcial · `[ ]` falta. Cada item tem **(A)** análise no código e **(B)** texto em `artigo/`. Ao concluir um item, marque-o aqui e cite o script ou o arquivo `.tex` correspondente.
 
@@ -44,19 +44,19 @@ Legenda: `[x]` feito · `[~]` parcial · `[ ]` falta. Cada item tem **(A)** aná
 
 - [x] (A) Outliers (−1) removidos e N registrado (`23.225` outliers: `pt` `13.824` [56,81%], `en` `6.526` [48,03%], `es` `2.875` [38,12%] → `N3 = 22.237`; [src/11_bertopic.py](../src/11_bertopic.py), [`outputs/funnel_metrics.json`](../outputs/funnel_metrics.json)).
 - [x] (A) Clusters < 15 removidos, com n e c_v média (`0` clusters / `0` avaliações devido a `min_cluster_size = 15` no HDBSCAN → `N4 = 22.237`; [`outputs/funnel_metrics.json`](../outputs/funnel_metrics.json)).
-- [~] (A) Planilha de triagem com decisão e motivo (`data/topicos/{pt,en,es}/triagem_topicos.csv` geradas com `116`, `98` e `46` tópicos e 3 exemplos cada; colunas `decisao`, `categoria_exclusao` e `motivo` em branco aguardando triagem humana).
-- [ ] Definir as categorias de exclusão conforme a pergunta de pesquisa.
-- [ ] (A) Revisão por um segundo pesquisador e concordância.
-- [ ] (A) Funil fechando até N5.
-- [~] (B) Parágrafo e tabela do funil (redigidos até `N4` com Tabela `tab:funil` em [`artigo/secoes/metodologia.tex`](../artigo/secoes/metodologia.tex); exclusões temáticas e `N5` ficam como `[N]` + `% TODO` até concluir a triagem humana).
+- [x] Definir as categorias de exclusão conforme a pergunta de pesquisa (**Recorte A — Dark UX estrito**, fiel a Alsebayel et al., 2025; 5 categorias oficiais: `bugs_sincronizacao`, `usabilidade_funcionalidades`, `nao_informativas`, `outros_idiomas`, `fora_de_escopo` em [src/12_triage_topics.py](../src/12_triage_topics.py), [`artigo/secoes/metodologia.tex`](../artigo/secoes/metodologia.tex) e [`docs/instrucoes_artigo.md`](instrucoes_artigo.md)).
+- [x] (A) Planilha de triagem com decisão e motivo (`data/topicos/{pt,en,es}/triagem_topicos.csv` 100% revisadas manualmente nos 260 tópicos: `63` mantidos [`29 pt`, `21 en`, `13 es`] e `197` excluídos [`87 pt`, `77 en`, `33 es`]; validadas por [src/12_triage_topics.py](../src/12_triage_topics.py) `--finalize`).
+- [~] (A) Revisão por um segundo pesquisador e concordância (planilha cega `data/topicos/triagem_segundo_pesquisador.csv` gerada com `65` tópicos [25% estratificados: `29 pt`, `24 en`, `12 es`, `seed = 42`] e cálculo pronto em [src/12_triage_topics.py](../src/12_triage_topics.py) `--interrater`; aguarda preenchimento do 2º pesquisador ou declaração de revisora única).
+- [x] (A) Funil fechando até N5 (`N4 = 22.237 → -16.584 → N5 = 5.653` avaliações [`2.594 pt`, `2.003 en`, `1.056 es`; `51` apps] gravado em `12_triage_etapa4` de [`outputs/funnel_metrics.json`](../outputs/funnel_metrics.json)).
+- [~] (B) Parágrafo e tabela do funil (todos os números de exclusão por categoria e `N5 = 5.653` preenchidos em [`artigo/secoes/metodologia.tex`](../artigo/secoes/metodologia.tex) e Tabela `tab:funil`; restam apenas `[N]%` e `κ = [N]` da concordância do 2º pesquisador).
 
 ## Etapa 5: Análise temática
 
-- [ ] Definir o referencial dedutivo (dark UX, requisitos ou duas camadas; ver o [protocolo](protocolo_codificacao_qualitativa.md)).
-- [ ] (A) Exportar o corpus com `[T_ID, R_ID]`.
-- [ ] (A) Codificação indutiva, depois dedutiva, e consolidação em equipe.
-- [ ] (A) Tabela de temas com tema, códigos, n, % e exemplo.
-- [ ] (B) Parágrafo da análise temática.
+- [x] Definir o referencial dedutivo (**Recorte A puro — Ontologia estrita de 3 níveis de Gray et al., 2024** + Análise Temática Reflexiva de Braun e Clarke, 2006, 2019, com classificação explícita `explicit` / `insufficient_evidence` / `not_a_dark_pattern`; formalizado em [`docs/codebook_etapa5.md`](codebook_etapa5.md), [src/13_thematic_analysis.py](../src/13_thematic_analysis.py) e [`artigo/secoes/metodologia.tex`](../artigo/secoes/metodologia.tex)).
+- [x] (A) Exportar o corpus com `[T_ID, R_ID]` (`data/topicos/{pt,en,es}/corpus_final_N5.csv` e `data/topicos/corpus_final_N5_todos.csv`, `5.653` avaliações em `63` tópicos com `citacao_tag`, gerados por [src/12_triage_topics.py](../src/12_triage_topics.py) `--finalize`).
+- [~] (A) Codificação indutiva, depois dedutiva, e consolidação em equipe (codificação humana do 1º pesquisador **100% concluída e validada** nos `63` tópicos de `dossie_63_topicos_N5.csv` e nas `315` avaliações de `amostra_codificacao_avaliacoes_N5.csv`; falta apenas a revisão cega de 25% pelo 2º pesquisador [`15` tópicos e `78` avaliações] via [src/13_thematic_analysis.py](../src/13_thematic_analysis.py) `--interrater`).
+- [x] (A) Tabela de temas com tema, códigos, n, % e exemplo (`data/topicos/etapa5/tabela_temas_etapa5.csv` e `prevalencia_temas_por_app.csv` gerados por [src/13_thematic_analysis.py](../src/13_thematic_analysis.py) `--summarize` e registrados em `13_thematic_analysis_etapa5` de [`outputs/funnel_metrics.json`](../outputs/funnel_metrics.json): `4` temas em `50` tópicos explícitos [`4.555` avaliações; `80,58%` de `N5`; `48` apps] e `150/315` [`47,62%`] explícitas na amostra).
+- [~] (B) Parágrafo da análise temática (todos os resultados, distribuições ontológicas e Tabela `tab:temas` com exemplos parafraseados redigidos em [`artigo/secoes/metodologia.tex`](../artigo/secoes/metodologia.tex); restam apenas `[N]%` e `κ = [N]` da concordância do 2º pesquisador).
 
 ## Etapa 6: Resultados e limitações
 

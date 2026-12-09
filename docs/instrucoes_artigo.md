@@ -1,6 +1,6 @@
-# Instruções e documentação metodológica para o artigo (Etapa 0 / Fases 1–2 e Etapa 1)
+# Instruções e documentação metodológica para o artigo (Etapas 0 a 5)
 
-Atualizado em 23/11/2026. Este documento consolida tudo o que foi executado no código e redigido em LaTeX para a **Etapa 0 (Fases 1 e 2)** (busca, triagem, pareamento, coleta, anonimização, redação e Termos de Serviço) e a **Etapa 1** (pré-processamento), servindo de referência auditável para continuar a escrita e fechar o manuscrito.
+Atualizado em 09/12/2026. Este documento consolida tudo o que foi executado no código e redigido em LaTeX da **Etapa 0 (Fases 1 e 2)** até o início da **Etapa 5** (busca, triagem, pareamento, coleta, anonimização, redação, Termos de Serviço, pré-processamento, análise de sentimento + auditoria manual, modelagem de tópicos com BERTopic, fechamento do funil manual até $N_5 = 5.653$ e exportação do corpus `[T_ID, R_ID]` para Análise Temática Reflexiva), servindo de referência auditável para continuar a escrita e fechar o manuscrito.
 
 > **Referências de base**
 > - Guia metodológico (fixo, não editar): [guia_metodologia_reviews.md](guia_artigo/guia_metodologia_reviews.md)
@@ -196,13 +196,87 @@ Antes de executar o BERTopic, foram atualizados todos os mercados para o novo fu
 - `topic_info.csv` (`topic`, `n`, 10 `palavras_chave`, `c_v`)
 - `representative_docs.csv` (até 5 avaliações representativas por tópico ordenadas por similaridade de cosseno ao centroide)
 - `intertopic_map.html` e `similarity_matrix.html` (mapas interativos para inspeção visual)
-- `triagem_topicos.csv` (planilha da Etapa 4 sem tópico `-1`, com 3 exemplos por tópico e colunas `decisao`, `categoria_exclusao` e `motivo` vazias para preenchimento humano)
+- `triagem_topicos.csv` (planilha da Etapa 4 sem tópico `-1`, com 3 exemplos por tópico, colunas humanas `decisao`, `categoria_exclusao` e `motivo` em branco e colunas auxiliares de apoio `sugestao_ia`, `categoria_sugerida_ia` e `justificativa_ia`)
 
 ---
 
-## 5. Próximos passos imediatos (Etapa 4 em diante)
+## 5. Etapa 4 — Inspeção manual dos tópicos, concordância e fechamento até $N_5$
 
-1. **Definir categorias de exclusão e realizar a triagem humana (Etapa 4):** inspecionar `data/topicos/{pt,en,es}/triagem_topicos.csv` junto aos mapas `intertopic_map.html` e `similarity_matrix.html`, preencher `decisao` (`manter`/`excluir`), `categoria_exclusao` e `motivo`, e submeter uma amostra à revisão de um segundo pesquisador para calcular concordância.
-2. **Fechar $N_5$ no LaTeX:** após a triagem humana, substituir os dois `[N]` de exclusões temáticas e $N_5$ em `artigo/secoes/metodologia.tex` (`\subsection{Inspeção manual dos tópicos}` e Tabela `tab:funil`).
-3. **Etapa 5 (Análise Temática Reflexiva):** definir o referencial dedutivo (ontologia de Gray et al., 2024; taxonomia de requisitos; ou duas camadas) antes de codificar o corpus final $N_5$.
-4. **Pendência de orientação:** confirmar a redação de Termos de Serviço (`% TODO` em `artigo/secoes/metodologia.tex`) antes da submissão.
+### 5.1. Recorte temático e categorias oficiais de exclusão (`src/12_triage_topics.py`)
+
+Foi adotado o **Recorte A — Dark UX estrito**, fiel a Alsebayel et al. (2025): mantêm-se apenas tópicos plausivelmente ligados a padrões enganosos (*dark patterns*), monetização opaca/abusiva, *trials* enganosos, obstrução ao cancelamento ou exclusão de conta (*Roach Motel*), publicidade intrusiva ou práticas coercitivas de privacidade/dados. As cinco categorias oficiais de exclusão (`EXCLUSION_CATEGORIES` em `src/12_triage_topics.py`) são:
+
+1. `bugs_sincronizacao`: bugs técnicos, travamentos, erros de login/senha, falhas de sincronização bancária ou entre dispositivos e perda técnica de dados;
+2. `usabilidade_funcionalidades`: problemas de usabilidade/UI, tradução incompleta, ausência de recursos e pedidos de novas funcionalidades;
+3. `nao_informativas`: avaliações vagas ou genéricas (*"pior app"*, *"horrível"*, *"testando"*) ou elogios residuais sem crítica concreta;
+4. `outros_idiomas`: tópicos predominantemente em idioma diferente do corpus modelado;
+5. `fora_de_escopo`: assuntos alheios ao design enganoso do aplicativo (ex.: alertas de segurança emitidos por aplicativos bancários de terceiros ou atendimento genérico).
+
+### 5.2. Resultados oficiais da triagem humana e fechamento do funil ($N_4 \to N_5$)
+
+Triagem manual concluída nos **260 tópicos** (`data/topicos/{pt,en,es}/triagem_topicos.csv`) e consolidada por `python src/12_triage_topics.py --finalize` em `outputs/funnel_metrics.json` (`12_triage_etapa4`):
+
+| Idioma | $N_4$ (antes) | Tópicos ($T$) | Mantidos ($T$ / aval. $N_5$) | Excluídos ($T$ / aval.) | `bugs_sincronizacao` | `usabilidade_funcionalidades` | `nao_informativas` | `fora_de_escopo` | `outros_idiomas` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Português (BR) | 10.511 | 116 | 29 / **2.594** | 87 / 7.917 | 55 / 5.851 | 24 / 1.359 | 8 / 707 | 0 / 0 | 0 / 0 |
+| Inglês (EUA) | 7.060 | 98 | 21 / **2.003** | 77 / 5.057 | 48 / 3.003 | 23 / 1.578 | 5 / 451 | 1 / 25 | 0 / 0 |
+| Espanhol (ES + MX) | 4.666 | 46 | 13 / **1.056** | 33 / 3.610 | 19 / 2.444 | 13 / 909 | 1 / 257 | 0 / 0 | 0 / 0 |
+| **Total** | **22.237** | **260** | **63 / 5.653** | **197 / 16.584** | **122 / 11.298** | **60 / 3.846** | **14 / 1.415** | **1 / 25** | **0 / 0** |
+
+- **Distribuição do corpus final $N_5 = 5.653$:** `5.095` avaliações da Google Play e `558` da App Store (`2.594` BR, `2.003` US, `896` ES e `160` MX), cobrindo **`51` aplicativos distintos**.
+- **Arquivos exportados para a Etapa 5 (privados):** `data/topicos/{pt,en,es}/corpus_final_N5.csv` e `data/topicos/corpus_final_N5_todos.csv`, com `citacao_tag` (`[T_ID, R_ID]`) e colunas `codigos_iniciais`, `gray_high`, `gray_meso`, `gray_low`, `tema`, `observacao`.
+- **Pendência remanescente da Etapa 4 (concordância):** `data/topicos/triagem_segundo_pesquisador.csv` (65 tópicos = 25%, `seed = 42`) permanece pronta para o 2º pesquisador; após preenchimento, rodar `.\.venv\Scripts\python.exe src\12_triage_topics.py --interrater` para preencher `[N]%` e $\kappa =$ `[N]` em `artigo/secoes/metodologia.tex`.
+
+---
+
+## 6. Etapa 5 — Análise Temática Reflexiva e Ontologia de Gray et al. (2024)
+
+### 6.1. Referencial dedutivo e Codebook (`docs/codebook_etapa5.md` e `src/13_thematic_analysis.py`)
+
+- **Referencial aprovado:** **Recorte A estrito** — Análise Temática Reflexiva (Braun & Clarke, 2006, 2019) + árvore hierárquica oficial de **3 níveis de Gray et al. (2024, CHI '24, DOI `10.1145/3613904.3642436`)**:
+  - **5 estratégias High-Level:** `Obstruction`, `Sneaking`, `Interface Interference`, `Forced Action` e `Social Engineering`;
+  - **25 táticas Meso-Level** e **34 execuções Low-Level**, validadas automaticamente por `validate_gray_mapping()` em `src/13_thematic_analysis.py` conforme [codebook_etapa5.md](codebook_etapa5.md).
+- **Status de evidência obrigatório (`evidencia_dark_pattern`):** `explicit` (exige `gray_high` + `gray_meso` válidos e `gray_low` opcional dentro da árvore), `insufficient_evidence` (`gray_*` vazios) ou `not_a_dark_pattern` (`gray_*` vazios).
+
+### 6.2. Resultados consolidados da codificação humana do 1º pesquisador (`13_thematic_analysis_etapa5`)
+
+Codificação humana concluída e validada nos **63 tópicos** (`dossie_63_topicos_N5.csv`) e nas **315 avaliações estratificadas** (`amostra_codificacao_avaliacoes_N5.csv`, `seed = 42`), consolidada por `.\.venv\Scripts\python.exe src\13_thematic_analysis.py --summarize` em `outputs/funnel_metrics.json`:
+
+1. **Auditoria individual na amostra estratificada ($n = 315$, 5 avaliações/tópico):**
+   - **`explicit`:** **150/315 (47,62%)** — `pt`: 69/145 (`47,59%`), `en`: 49/105 (`46,67%`), `es`: 32/65 (`49,23%`).
+   - **`insufficient_evidence`:** **54/315 (17,14%)** — `pt`: 23, `en`: 18, `es`: 13.
+   - **`not_a_dark_pattern`:** **111/315 (35,24%)** — `pt`: 53, `en`: 38, `es`: 20.
+   - **Estratégias High-Level de Gray et al. (2024) nas 150 explícitas:** `Forced Action` (`76`; 50,67%), `Sneaking` (`46`; 30,67%), `Obstruction` (`24`; 16,00%), `Interface Interference` (`4`; 2,67%) e `Social Engineering` (`0`).
+   - **Táticas Meso-Level (13):** `Bait and Switch` (`28`), `Roach Motel` (`24`), `Forced Continuity` (`22`), `Gamification` (`20`), `Nagging` (`19`), `Forced Communication or Disclosure` (`12`), `(De)contextualizing Cues` (`11`), `Hiding Information` (`7`), `Forced Registration` (`2`), `Bad Defaults` (`2`), `Manipulating Choice Architecture` (`1`), `Feedforward Ambiguity` (`1`) e `Attention Capture` (`1`).
+   - **Execuções Low-Level (11 em 71 avaliações; 79 apenas até Meso):** `Privacy Zuckering` (`12`), `Grinding` (`11`), `Immortal Accounts` (`10`), `Conflicting Information` (`9`), `Pay-to-Play` (`9`), `Dead End` (`8`), `Drip Pricing, Hidden Costs, or Partitioned Pricing` (`7`), `Information without Context` (`2`), `Disguised Ad` (`1`), `Pressured Selling` (`1`) e `Auto-Play` (`1`).
+
+2. **Consolidação temática no corpus $N_5 = 5.653$ (`tabela_temas_etapa5.csv` e `prevalencia_temas_por_app.csv`):**
+   - **50 tópicos `explicit`** (`22 pt` / `2.116` aval.; `16 en` / `1.409` aval.; `12 es` / `1.030` aval.) = **4.555 avaliações (80,58% de $N_5$)** em **48 aplicativos distintos** (de 51 em $N_5$).
+   - **10 tópicos `insufficient_evidence`** = **746 avaliações (13,20% de $N_5$)**.
+   - **3 tópicos `not_a_dark_pattern`** (`PT-T094`, `EN-T006`, `EN-T009`) = **352 avaliações (6,23% de $N_5$)**.
+
+| Código do tema | Nome no artigo | Tópicos | Aval. $N_5$ (%) | Amostra explícita (`/315`) | Apps (`APP_xxx`) | Citação-âncora |
+|---|---|---:|---:|---:|---:|---|
+| `T2_falsa_gratuidade_paywall_bait_switch` | Falsa gratuidade, *paywalls* coercitivos e revogação de recursos | 22 | 1.733 (30,66%) | 50 (15,87%) | 40 | `[T19, R01870]` |
+| `T1_armadilhas_assinatura_cancelamento` | Armadilhas de teste, renovação silenciosa e obstrução ao cancelamento | 12 | 1.337 (23,65%) | 42 (13,33%) | 37 | `[T3, R00140]` |
+| `T3_publicidade_intrusiva_condicionada` | Publicidade intrusiva e condicionamento de registros por anúncios | 10 | 1.230 (21,76%) | 37 (11,75%) | 31 | `[T10, R15122]` |
+| `T4_privacidade_coleta_dados_exclusao_conta` | Coleta opaca de dados sensíveis e aprisionamento de conta | 6 | 255 (4,51%) | 21 (6,67%) | 22 | `[T52, R07180]` |
+| **Total mapeado** | **4 temas principais** | **50** | **4.555 (80,58%)** | **150 (47,62%)** | **48** | — |
+
+### 6.3. Comandos pendentes apenas para a concordância do 2º pesquisador
+
+```powershell
+# Etapa 4 (após 2º pesquisador preencher data/topicos/triagem_segundo_pesquisador.csv — 65 tópicos)
+.\.venv\Scripts\python.exe src\12_triage_topics.py --interrater
+
+# Etapa 5 (após 2º pesquisador preencher data/topicos/etapa5/{dossie,amostra}_segundo_pesquisador_etapa5.csv — 15 tópicos + 78 avaliações)
+.\.venv\Scripts\python.exe src\13_thematic_analysis.py --interrater
+```
+
+---
+
+## 7. Próximos passos imediatos
+
+1. **Etapa 6 (Resultados e limitações):** gerar gráficos/síntese de prevalência de temas por aplicativo (`prevalencia_temas_por_app.csv`) e redigir a seção de **Resultados** (1 a 3 citações parafraseadas rastreáveis `[T_ID, R_ID]` por tema, abrindo com sentimento geral e tamanho do corpus crítico) e a seção de **Limitações** (RSS limitado a 500 avaliações; ES/MX sem garantia de residência; falso negativo do filtro de sentimento; outliers do BERTopic; natureza interpretativa e percepções dos usuários).
+2. **Concordância do 2º pesquisador (Etapas 4 e 5):** preencher as 3 planilhas cegas do 2º pesquisador e rodar `--interrater` em `src/12` e `src/13` para substituir os dois pares de `[N]%` / `κ = [N]` em `artigo/secoes/metodologia.tex`.
+3. **Pendência de orientação:** confirmar a redação de Termos de Serviço (`% TODO` em `artigo/secoes/metodologia.tex`) antes da submissão.
