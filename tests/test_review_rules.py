@@ -21,6 +21,8 @@ def load_script(name, filename):
 sentiment = load_script("filter_sentiment", "06_filter_sentiment.py")
 manual_check = load_script("manual_sentiment_check", "06b_manual_sentiment_check.py")
 bertopic_mod = load_script("bertopic_pipeline", "11_bertopic.py")
+triage_mod = load_script("triage_topics", "12_triage_topics.py")
+thematic_mod = load_script("thematic_analysis", "13_thematic_analysis.py")
 # The public script imports step 7 for its brand pattern. Stub that module so
 # importing the check cannot inspect any project data files.
 sys.modules["07_build_ai_share"] = types.SimpleNamespace(BRANDS=None)
@@ -320,6 +322,203 @@ class BertopicHelpersTests(unittest.TestCase):
             self.assertIsNotNone(s)
             self.assertGreaterEqual(s, 0.0)
             self.assertLessEqual(s, 1.0)
+
+
+class TopicTriageTests(unittest.TestCase):
+    def test_build_second_rater_sample_is_blind_and_stratified(self):
+        import pandas as pd
+        tables = {}
+        for lang, n_t in (("pt", 20), ("en", 16), ("es", 8)):
+            tables[lang] = pd.DataFrame([
+                {
+                    "topic": i, "n": 25, "palavras_chave": f"kw{i}",
+                    "exemplo_1": "ex1", "exemplo_2": "ex2", "exemplo_3": "ex3", "c_v": 0.5,
+                    "decisao": "manter", "categoria_exclusao": "", "motivo": "",
+                    "sugestao_ia": "manter", "categoria_sugerida_ia": "", "justificativa_ia": "teste",
+                }
+                for i in range(n_t)
+            ])
+        sample = triage_mod.build_second_rater_sample(tables, frac=0.25, seed=42)
+        self.assertEqual(len(sample), 11)  # 5 + 4 + 2
+        self.assertNotIn("decisao", sample.columns)
+        self.assertNotIn("sugestao_ia", sample.columns)
+        self.assertNotIn("justificativa_ia", sample.columns)
+        self.assertTrue((sample["decisao_pesquisador_2"] == "").all())
+
+    def test_compute_interrater_calculates_kappa_and_disagreements(self):
+        import pandas as pd
+        tables = {
+            "pt": pd.DataFrame([
+                {"topic": 0, "decisao": "manter", "categoria_exclusao": ""},
+                {"topic": 1, "decisao": "excluir", "categoria_exclusao": "bugs_sincronizacao"},
+                {"topic": 2, "decisao": "excluir", "categoria_exclusao": "nao_informativas"},
+                {"topic": 3, "decisao": "manter", "categoria_exclusao": ""},
+            ]),
+        }
+        second = pd.DataFrame([
+            {"amostra_id": "S001", "idioma": "pt", "topic": 0, "n": 20, "palavras_chave": "a",
+             "decisao_pesquisador_2": "manter", "categoria_exclusao_2": "", "motivo_2": ""},
+            {"amostra_id": "S002", "idioma": "pt", "topic": 1, "n": 20, "palavras_chave": "b",
+             "decisao_pesquisador_2": "excluir", "categoria_exclusao_2": "bugs_sincronizacao", "motivo_2": "bug"},
+            {"amostra_id": "S003", "idioma": "pt", "topic": 2, "n": 20, "palavras_chave": "c",
+             "decisao_pesquisador_2": "excluir", "categoria_exclusao_2": "nao_informativas", "motivo_2": "vago"},
+            {"amostra_id": "S004", "idioma": "pt", "topic": 3, "n": 20, "palavras_chave": "d",
+             "decisao_pesquisador_2": "excluir", "categoria_exclusao_2": "usabilidade_funcionalidades", "motivo_2": "ui"},
+        ])
+        metrics, disagreements = triage_mod.compute_interrater(tables, second)
+        self.assertEqual(metrics["overall_decision"]["agreements"], 3)
+        self.assertEqual(metrics["overall_decision"]["percent_agreement"], 75.0)
+        self.assertEqual(metrics["overall_decision"]["cohen_kappa"], 0.5)
+        self.assertEqual(len(disagreements), 1)
+
+    def test_validate_and_summarize_triage_closes_funnel_and_exports_tags(self):
+        import pandas as pd
+        tables = {
+            "pt": pd.DataFrame([
+                {"topic": 0, "n": 2, "palavras_chave": "cobranca, cancelar",
+                 "decisao": "manter", "categoria_exclusao": "", "motivo": ""},
+                {"topic": 1, "n": 1, "palavras_chave": "erro, trava",
+                 "decisao": "excluir", "categoria_exclusao": "bugs_sincronizacao", "motivo": "bug técnico"},
+            ]),
+        }
+        rt = {
+            "pt": pd.DataFrame([
+                {"review_id": "R00001", "market": "br", "store": "google_play", "app_mask_id": "APP_001",
+                 "score": 1, "at": "2026-01-01", "compound": -0.5, "content": "texto 1", "topic": 0, "probability": 0.9},
+                {"review_id": "R00002", "market": "br", "store": "app_store", "app_mask_id": "APP_002",
+                 "score": 2, "at": "2026-01-02", "compound": -0.4, "content": "texto 2", "topic": 0, "probability": 0.8},
+                {"review_id": "R00003", "market": "br", "store": "google_play", "app_mask_id": "APP_003",
+                 "score": 1, "at": "2026-01-03", "compound": -0.3, "content": "texto 3", "topic": 1, "probability": 0.7},
+                {"review_id": "R00004", "market": "br", "store": "google_play", "app_mask_id": "APP_003",
+                 "score": 1, "at": "2026-01-04", "compound": -0.2, "content": "outlier", "topic": -1, "probability": 0.0},
+            ]),
+        }
+        summary, frames = triage_mod.validate_and_summarize_triage(tables, rt)
+        self.assertEqual(summary["total"]["n4_before_triage"], 3)
+        self.assertEqual(summary["total"]["reviews_excluded"], 1)
+        self.assertEqual(summary["total"]["n5_final"], 2)
+        self.assertEqual(frames[0][1]["citacao_tag"].tolist(), ["[T0, R00001]", "[T0, R00002]"])
+        # Rejeita se decisao estiver vazia (não usa sugestao_ia)
+        tables["pt"].loc[0, "decisao"] = ""
+        with self.assertRaisesRegex(ValueError, "incompleta ou inválida"):
+            triage_mod.validate_and_summarize_triage(tables, rt)
+
+
+class ThematicAnalysisEtapa5Tests(unittest.TestCase):
+    def test_validate_gray_mapping_enforces_hierarchy_and_non_explicit_rules(self):
+        ok, err = thematic_mod.validate_gray_mapping(
+            "explicit", "Obstruction", "Roach Motel", "Immortal Accounts"
+        )
+        self.assertTrue(ok, err)
+        # Meso sem Low (ex.: Forced Continuity) é válido
+        ok2, err2 = thematic_mod.validate_gray_mapping(
+            "explicit", "Forced Action", "Forced Continuity", ""
+        )
+        self.assertTrue(ok2, err2)
+        # Combinação hierárquica inválida deve falhar
+        bad, _ = thematic_mod.validate_gray_mapping(
+            "explicit", "Sneaking", "Roach Motel", ""
+        )
+        self.assertFalse(bad)
+        # Status não explícito não pode preencher gray_*
+        bad2, _ = thematic_mod.validate_gray_mapping(
+            "not_a_dark_pattern", "Forced Action", "Nagging", ""
+        )
+        self.assertFalse(bad2)
+        ok3, err3 = thematic_mod.validate_gray_mapping("insufficient_evidence", "", "", "")
+        self.assertTrue(ok3, err3)
+
+    def test_build_dossier_and_sample_keep_human_columns_blank(self):
+        import pandas as pd
+        triage = {
+            "pt": pd.DataFrame([
+                {"topic": 7, "n": 2, "c_v": "0.65", "palavras_chave": "assinatura, cancelar",
+                 "decisao": "manter", "motivo": "cobrança pós-cancelamento"},
+            ]),
+            "en": pd.DataFrame(columns=["topic", "n", "c_v", "palavras_chave", "decisao", "motivo"]),
+            "es": pd.DataFrame(columns=["topic", "n", "c_v", "palavras_chave", "decisao", "motivo"]),
+        }
+        corpus = pd.DataFrame([
+            {"citacao_tag": "[T7, R00001]", "review_id": "R00001", "idioma": "pt", "market": "br",
+             "store": "google_play", "app_mask_id": "APP_001", "score": 1, "at": "2026-01-01",
+             "topic": 7, "probability": 0.95, "palavras_chave_topico": "assinatura, cancelar",
+             "content": "Cancelei a assinatura e continuam cobrando no cartão"},
+            {"citacao_tag": "[T7, R00002]", "review_id": "R00002", "idioma": "pt", "market": "br",
+             "store": "app_store", "app_mask_id": "APP_002", "score": 1, "at": "2026-01-02",
+             "topic": 7, "probability": 0.85, "palavras_chave_topico": "assinatura, cancelar",
+             "content": "Muito caro"},
+        ])
+        dossier = thematic_mod.build_topic_dossier(triage, corpus)
+        sample = thematic_mod.build_stratified_review_sample(corpus, per_topic=2, seed=42)
+        self.assertEqual(len(dossier), 1)
+        self.assertEqual(len(sample), 2)
+        self.assertTrue((dossier["evidencia_dark_pattern"] == "").all())
+        self.assertTrue((dossier["gray_high"] == "").all())
+        self.assertTrue((sample["evidencia_dark_pattern"] == "").all())
+        self.assertTrue((sample["tema"] == "").all())
+        # Verificar que apoio *_ia diferencia relato explícito vs. puro preço
+        ev_ia = dict(zip(sample["review_id"], sample["evidencia_sugerida_ia"]))
+        self.assertEqual(ev_ia["R00001"], "explicit")
+        self.assertEqual(ev_ia["R00002"], "not_a_dark_pattern")
+
+    def test_build_second_rater_sheets_strip_human_and_ai_columns(self):
+        import pandas as pd
+        dossier = pd.DataFrame([
+            {"topic_uid": f"PT-T{i:03d}", "idioma": "pt", "topic": i, "n": 20, "c_v": "0.5",
+             "palavras_chave": "kw", "motivo_triagem_etapa4": "m", "exemplo_1": "e1",
+             "exemplo_2": "e2", "exemplo_3": "e3", "exemplo_4": "e4", "exemplo_5": "e5",
+             "evidencia_dark_pattern": "", "evidencia_sugerida_ia": "explicit"}
+            for i in range(8)
+        ])
+        sample = pd.DataFrame([
+            {"amostra_id": f"E5-{i:03d}", "topic_uid": "PT-T001", "citacao_tag": f"[T1, R{i:05d}]",
+             "idioma": "pt", "market": "br", "store": "google_play", "app_mask_id": "APP_001",
+             "score": 1, "at": "2026-01-01", "palavras_chave_topico": "kw", "content": "txt",
+             "evidencia_dark_pattern": "", "evidencia_sugerida_ia": "explicit"}
+            for i in range(8)
+        ])
+        d_blind, s_blind = thematic_mod.build_second_rater_sheets(dossier, sample, frac=0.25, seed=42)
+        self.assertEqual(len(d_blind), 2)
+        self.assertEqual(len(s_blind), 2)
+        self.assertFalse(any(c.endswith("_ia") for c in d_blind.columns))
+        self.assertFalse(any(c.endswith("_ia") for c in s_blind.columns))
+        self.assertNotIn("evidencia_dark_pattern", d_blind.columns)
+        self.assertIn("evidencia_dark_pattern_2", d_blind.columns)
+
+    def test_validate_and_summarize_etapa5_rejects_blank_and_aggregates_themes(self):
+        import pandas as pd
+        dossier = pd.DataFrame([
+            {"topic_uid": "PT-T007", "idioma": "pt", "topic": 7, "n": 2,
+             "codigos_indutivos": "", "evidencia_dark_pattern": "",
+             "gray_high": "", "gray_meso": "", "gray_low": "",
+             "tema_candidato": "", "citacao_exemplo_tag": "[T7, R00001]",
+             "evidencia_sugerida_ia": "explicit", "gray_high_sugerido_ia": "Forced Action"},
+        ])
+        sample = pd.DataFrame([
+            {"amostra_id": "E5-001", "topic_uid": "PT-T007", "citacao_tag": "[T7, R00001]",
+             "codigos_iniciais": "", "evidencia_dark_pattern": "",
+             "gray_high": "", "gray_meso": "", "gray_low": "", "tema": ""},
+        ])
+        corpus = pd.DataFrame([
+            {"citacao_tag": "[T7, R00001]", "idioma": "pt", "topic": 7, "app_mask_id": "APP_001"},
+            {"citacao_tag": "[T7, R00002]", "idioma": "pt", "topic": 7, "app_mask_id": "APP_002"},
+        ])
+        # Deve recusar colunas humanas vazias mesmo com *_ia preenchido
+        with self.assertRaisesRegex(ValueError, "incompleta ou inválida"):
+            thematic_mod.validate_and_summarize_etapa5(dossier, sample, corpus)
+
+        # Preenchendo colunas humanas, deve consolidar temas e prevalência por app
+        dossier.loc[0, ["codigos_indutivos", "evidencia_dark_pattern", "gray_high", "gray_meso", "tema_candidato"]] = [
+            "cobrança pós-cancelamento", "explicit", "Forced Action", "Forced Continuity", "Armadilhas de assinatura"
+        ]
+        sample.loc[0, ["codigos_iniciais", "evidencia_dark_pattern", "gray_high", "gray_meso", "tema"]] = [
+            "cobrança pós-cancelamento", "explicit", "Forced Action", "Forced Continuity", "Armadilhas de assinatura"
+        ]
+        metrics, themes_tbl, app_prev = thematic_mod.validate_and_summarize_etapa5(dossier, sample, corpus)
+        self.assertEqual(metrics["corpus_reviews_in_explicit_topics"], 2)
+        self.assertEqual(metrics["themes_count"], 1)
+        self.assertEqual(len(themes_tbl), 1)
+        self.assertEqual(len(app_prev), 2)
 
 
 if __name__ == "__main__":
