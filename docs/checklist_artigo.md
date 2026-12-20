@@ -56,17 +56,28 @@ Legenda: `[x]` feito · `[~]` parcial · `[ ]` falta. Cada item tem **(A)** aná
 - [x] (A) Exportar o corpus com `[T_ID, R_ID]` (`data/topicos/{pt,en,es}/corpus_final_N5.csv` e `data/topicos/corpus_final_N5_todos.csv`, `5.653` avaliações em `63` tópicos com `citacao_tag`, gerados por [src/12_triage_topics.py](../src/12_triage_topics.py) `--finalize`).
 - [~] (A) Codificação indutiva, depois dedutiva, e consolidação em equipe (codificação humana do 1º pesquisador **100% concluída e validada** nos `63` tópicos de `dossie_63_topicos_N5.csv` e nas `315` avaliações de `amostra_codificacao_avaliacoes_N5.csv`; falta apenas a revisão cega de 25% pelo 2º pesquisador [`15` tópicos e `78` avaliações] via [src/13_thematic_analysis.py](../src/13_thematic_analysis.py) `--interrater`).
 - [x] (A) Tabela de temas com tema, códigos, n, % e exemplo (`data/topicos/etapa5/tabela_temas_etapa5.csv` e `prevalencia_temas_por_app.csv` gerados por [src/13_thematic_analysis.py](../src/13_thematic_analysis.py) `--summarize` e registrados em `13_thematic_analysis_etapa5` de [`outputs/funnel_metrics.json`](../outputs/funnel_metrics.json): `4` temas em `50` tópicos explícitos [`4.555` avaliações; `80,58%` de `N5`; `48` apps] e `150/315` [`47,62%`] explícitas na amostra).
-- [~] (B) Parágrafo da análise temática (todos os resultados, distribuições ontológicas e Tabela `tab:temas` com exemplos parafraseados redigidos em [`artigo/secoes/metodologia.tex`](../artigo/secoes/metodologia.tex); restam apenas `[N]%` e `κ = [N]` da concordância do 2º pesquisador).
+- [~] (B) Parágrafo da análise temática (método, ontologia `tab:ontologia` e adaptações em [`artigo/secoes/metodologia.tex`](../artigo/secoes/metodologia.tex); a tabela de temas `tab:temas` e os exemplos parafraseados foram para [`artigo/secoes/resultados.tex`](../artigo/secoes/resultados.tex); restam `[N]%` e `κ = [N]` da concordância do 2º pesquisador e a decisão ATR × kappa).
 
 ## Etapa 6: Resultados e limitações
 
-- [ ] (A) Prevalência de temas por app e gráficos.
-- [ ] (B) Resultados por tema, com citações rastreáveis.
-- [ ] (B) Limitações (RSS limitado a 500 avaliações; ES/MX sem garantia de país; filtro; BERTopic; codificação).
+- [x] (A) Prevalência de temas por app e gráficos ([src/14_results_etapa6.py](../src/14_results_etapa6.py): `APP_026` concentra `1.725` das `4.555` avaliações mapeadas [`37,87%`]; análise de sensibilidade sem ele; tabelas e figura em [`artigo/tabelas/`](../artigo/tabelas/); métricas em `14_results_etapa6` de [`outputs/funnel_metrics.json`](../outputs/funnel_metrics.json)).
+- [x] (B) Resultados por tema, com citações rastreáveis ([`artigo/secoes/resultados.tex`](../artigo/secoes/resultados.tex), com paráfrases marcadas `[T_ID, R_ID]` e apps como `APP_xxx`).
+- [~] (B) Limitações ([`artigo/secoes/limitacoes.tex`](../artigo/secoes/limitacoes.tex): RSS, ES/MX, filtro de sentimento, BERTopic, concentração, codificação; resta preencher `[N]%` e `κ` depois do 2º pesquisador).
+
+## Estrutura do artigo
+
+- [x] Resumo e Abstract com números de `outputs/` ([`artigo/main.tex`](../artigo/main.tex)).
+- [~] Introdução ([`artigo/secoes/introducao.tex`](../artigo/secoes/introducao.tex); `% TODO` confirmar a lacuna, pois não houve busca sistemática da literatura).
+- [x] Fundamentação teórica ([`artigo/secoes/fundamentacao.tex`](../artigo/secoes/fundamentacao.tex)).
+- [~] Discussão ([`artigo/secoes/discussao.tex`](../artigo/secoes/discussao.tex); `% TODO` comparar com Alsebayel et al. (2025) e Rakovic e Inal (2023) só depois de lê-los).
+- [x] Conclusão ([`artigo/secoes/conclusao.tex`](../artigo/secoes/conclusao.tex)).
+- [~] Declarações ([`artigo/secoes/declaracoes.tex`](../artigo/secoes/declaracoes.tex); faltam comitê de ética, vínculo de conflito de interesse, ferramentas de IA e URL do repositório).
+- [x] Referências com DOI conferido no Crossref ([`artigo/referencias.bib`](../artigo/referencias.bib)).
+- [ ] Título, autores e instituição (placeholders em `main.tex`).
 
 ## Reprodutibilidade (antes de submeter)
 
-- [ ] Funil fechando em todas as etapas.
-- [ ] Semente e hiperparâmetros registrados.
-- [ ] Material suplementar pronto.
+- [x] Funil fechando em todas as etapas (aritmética conferida: `278.046 → 201.087 → 51.763 → 45.462 → 22.237 → 5.653`; 37 números do `.tex` batem com `outputs/funnel_metrics.json`).
+- [x] Semente e hiperparâmetros registrados (seção de metodologia, `tab:bertopic`).
+- [~] Material suplementar pronto (`data/publico/` pronto; `outputs/` não é versionado, então `funnel_metrics*.json` precisa ser publicado à parte).
 - [~] Nenhum nome de pessoa ou app real em `artigo/` nem em `data/publico/` (`artigo/` limpo; em `data/publico/` a troca de marcas genéricas e de apps fora da amostra foi corrigida em [src/review_redaction.py](../src/review_redaction.py) e [src/07_build_ai_share.py](../src/07_build_ai_share.py) `--so-marcas`, com `data/publico/` regravado por [src/08b](../src/08b_build_public_criticas.py); restam só expressões comuns em minúsculas, como "meu dinheiro", e a conferência de outros apps citados por avaliadores).
