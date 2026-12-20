@@ -1,8 +1,33 @@
 % Metodologia. Os números vêm de outputs/funnel_metrics*.json; [N] = ainda não calculado.
 % O progresso fica em docs/checklist_artigo.md.
 \section{Metodologia}
+\label{sec:metodologia}
 
-Esta pesquisa replica e adapta o protocolo de mineração de avaliações de aplicativos \parencite{gencnayebi2017} proposto por \textcite{alsebayel2025} para o domínio de finanças pessoais e educação financeira. O estudo investiga aplicativos comerciais disponíveis nas duas principais lojas móveis (Google Play Store e Apple App Store) em quatro mercados e três idiomas: Brasil (português), Estados Unidos (inglês), Espanha (espanhol) e México (espanhol). Para mitigar conflito de interesse, o aplicativo em desenvolvimento no contexto aplicado desta pesquisa não integra a amostra.
+Esta pesquisa adapta o protocolo de mineração de avaliações de aplicativos \parencite{gencnayebi2017} proposto por \textcite{alsebayel2025} para o domínio de finanças pessoais e educação financeira; as adaptações em relação ao protocolo original, e o motivo de cada uma, estão na Tabela~\ref{tab:adaptacoes}. O estudo investiga aplicativos comerciais disponíveis nas duas principais lojas móveis (Google Play Store e Apple App Store) em quatro mercados e três idiomas: Brasil (português), Estados Unidos (inglês), Espanha (espanhol) e México (espanhol). Para mitigar conflito de interesse, o aplicativo em desenvolvimento no contexto aplicado desta pesquisa não integra a amostra.
+
+\begin{table}[htbp]
+\centering
+\caption{Adaptações deste estudo em relação ao protocolo de \textcite{alsebayel2025}.}
+\label{tab:adaptacoes}
+\footnotesize
+\begin{tabular}{p{2.6cm}p{5.6cm}p{6.2cm}}
+\toprule
+\textbf{Elemento} & \textbf{Neste estudo} & \textbf{Motivo} \\
+\midrule
+Domínio & Aplicativos de finanças pessoais, orçamento e educação financeira, em vez de aplicativos de saúde feminina. & Objeto da pesquisa. \\
+\addlinespace[2pt]
+Mercados e idiomas & Quatro mercados (Brasil, Estados Unidos, Espanha e México) e três idiomas, com modelagem de tópicos separada por idioma. & Comparar contextos e evitar que diferenças linguísticas dominem os agrupamentos. \\
+\addlinespace[2pt]
+Lojas na coleta & Avaliações da Google Play e da App Store; o protocolo original usa a App Store apenas na busca e na triagem. & Decisão das autoras para ampliar a comparação entre plataformas. \\
+\addlinespace[2pt]
+Volume coletado & Brasil: todo o histórico acessível na Google Play; fora do Brasil, notas de 1 a 3 estrelas filtradas na origem (até 1.000 por nota e por aplicativo); App Store: até as 500 avaliações mais recentes. & Limites técnicos e de volume das fontes; implicações nas limitações (Seção~\ref{sec:limitacoes}). \\
+\addlinespace[2pt]
+Sentimento & LeIA (português), VADER (inglês) e \textit{pysentimiento} (espanhol), com checagem manual de 100 avaliações. & Ferramenta adequada ao idioma de cada corpus. \\
+\addlinespace[2pt]
+Mantido & Filtro por interseção (nota $\le 3$ e sentimento negativo ou neutro), BERTopic com HDBSCAN, remoção de \textit{outliers} e de agrupamentos com menos de 15 avaliações, triagem manual de tópicos e Análise Temática Reflexiva com codificação dedutiva. & Fidelidade ao protocolo no que não depende do domínio. \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Seleção dos aplicativos e coleta}
 
@@ -13,6 +38,7 @@ Esta pesquisa replica e adapta o protocolo de mineração de avaliações de apl
 \caption{Strings de busca aplicadas na Google Play Store e na Apple App Store por mercado e idioma.}
 \label{tab:strings}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
 \textbf{ID} & \textbf{Brasil (pt)} & \textbf{Estados Unidos (en)} & \textbf{Espanha e México (es)} \\
@@ -24,20 +50,36 @@ S4 & \texttt{aplicativos financeiros} & \texttt{financial apps} & \texttt{aplica
 S5 & \texttt{ia para finanças} & \texttt{ai for finance} & \texttt{ia para finanzas} \\
 S6 & \texttt{organizador financeiro com ia} & \texttt{ai financial organizer} & \texttt{organizador financiero con ia} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \textbf{Extração e deduplicação intraloja.} Na Google Play Store, a busca e a coleta de metadados utilizaram a biblioteca \texttt{google-play-scraper}\footnote{\url{https://github.com/JoMingyu/google-play-scraper}}, com recurso à página pública de busca quando a biblioteca falha ao ler resultados em destaque e complementação da data de atualização pela página pública do aplicativo quando o campo retorna ausente. Na Apple App Store, os metadados foram obtidos pela iTunes Search API oficial. Para cada ocorrência foram registrados identificador do aplicativo, título, desenvolvedor, categoria, número de avaliações, nota média, data da última atualização, descrição oficial, URL, faixa de instalações (apenas Google Play), termo de origem e posição no ranqueamento. Entradas duplicadas entre as seis strings dentro da mesma loja foram removidas pelo identificador único (\texttt{appId} na Google Play; \texttt{trackId} na App Store), preservando-se os termos de origem e a melhor posição obtida. Ao todo, as buscas retornaram 1.246 ocorrências (632 na Google Play e 614 na App Store).
 
-\textbf{Critérios de elegibilidade.} Em conformidade com \textcite{alsebayel2025}, a triagem aplica critérios de elegibilidade em cascata: o aplicativo que falha em qualquer critério é excluído, registrando-se o primeiro motivo de exclusão de forma auditável:
-\begin{enumerate}
-    \item[(1)] \textit{Conflito de interesse:} exclui o aplicativo em desenvolvimento no contexto aplicado da pesquisa (0 exclusões).
-    \item[(2)] \textit{Categoria:} o aplicativo deve pertencer à categoria ``Finanças'' (\textit{Finance} / \textit{Finanzas}); aplicativos da categoria ``Educação'' (\textit{Education} / \textit{Educación}) são admitidos somente quando o título ou o desenvolvedor indicam explicitamente educação financeira, excluindo-se cursos ou simulados voltados a certificações profissionais e \textit{trading}. Aplicativos de produtividade, jogos e demais categorias são excluídos.
-    \item[(3)] \textit{Escopo funcional direto ao consumidor:} o aplicativo deve ser voltado a orçamento pessoal, controle de gastos ou educação financeira para indivíduos. Por meio de listas auditáveis aplicadas ao título, ao desenvolvedor e a sinais específicos da descrição oficial, excluem-se bancos e contas digitais, maquininhas de cartão e adquirentes, carteiras digitais e meios de pagamento ou remessa, plataformas de \textit{trading}, criptomoedas, corretoras e investimentos, ferramentas empresariais ou contábeis (B2B) e serviços de crédito, empréstimo ou adiantamento salarial.\footnote{Nos mercados internacionais, as listas de exclusão foram ampliadas com equivalentes em inglês e espanhol seguindo a mesma lógica aplicada ao Brasil.}
-    \item[(4)] \textit{Presença de avaliações:} o aplicativo deve possuir ao menos uma avaliação de usuário registrada na loja.
-    \item[(5)] \textit{Atualização recente:} o aplicativo deve apresentar data de atualização válida nos 12 meses anteriores à coleta (corte em 22 de novembro de 2025).
-    \item[(6)] \textit{Disponibilidade nas duas lojas:} o aplicativo deve estar disponível simultaneamente na Google Play Store e na Apple App Store no mesmo mercado.
-\end{enumerate}
+\textbf{Critérios de elegibilidade.} Em conformidade com \textcite{alsebayel2025}, a triagem aplica seis critérios de elegibilidade em cascata, resumidos com sua justificativa na Tabela~\ref{tab:criterios}: o aplicativo que falha em qualquer critério é excluído, registrando-se o primeiro motivo de exclusão de forma auditável. O critério de escopo funcional (3) foi operacionalizado por listas auditáveis aplicadas ao título, ao desenvolvedor e a sinais específicos da descrição oficial.\footnote{Nos mercados internacionais, as listas de exclusão foram ampliadas com equivalentes em inglês e espanhol seguindo a mesma lógica aplicada ao Brasil.}
+
+\begin{table}[htbp]
+\centering
+\caption{Critérios de elegibilidade dos aplicativos, aplicados em cascata, e sua justificativa.}
+\label{tab:criterios}
+\footnotesize
+\begin{tabular}{cp{6.4cm}p{6.0cm}}
+\toprule
+\textbf{\#} & \textbf{Critério} & \textbf{Justificativa} \\
+\midrule
+1 & \textit{Conflito de interesse:} exclui o aplicativo em desenvolvimento no contexto aplicado da pesquisa (0 exclusões). & Evitar que as autoras analisem o próprio produto. \\
+\addlinespace[2pt]
+2 & \textit{Categoria:} ``Finanças'' (\textit{Finance} / \textit{Finanzas}); ``Educação'' (\textit{Education} / \textit{Educación}) somente quando título ou desenvolvedor indicam educação financeira, excluindo cursos ou simulados de certificações profissionais e \textit{trading}. & Restringir o corpus ao domínio de finanças pessoais, admitindo conteúdo educativo financeiro. \\
+\addlinespace[2pt]
+3 & \textit{Escopo funcional direto ao consumidor:} orçamento pessoal, controle de gastos ou educação financeira para indivíduos; excluem-se bancos e contas digitais, maquininhas e adquirentes, carteiras digitais e meios de pagamento ou remessa, plataformas de \textit{trading}, criptomoedas, corretoras e investimentos, ferramentas empresariais ou contábeis e serviços de crédito, empréstimo ou adiantamento salarial. & Esses serviços têm outro foco primário que não o orçamento individual, e suas avaliações tratariam de outras práticas. \\
+\addlinespace[2pt]
+4 & \textit{Presença de avaliações:} ao menos uma avaliação de usuário registrada. & Sem avaliações não há dados a analisar. \\
+\addlinespace[2pt]
+5 & \textit{Atualização recente:} data de atualização válida nos 12 meses anteriores à coleta (corte em 22 de novembro de 2025). & Manter aplicativos em operação. \\
+\addlinespace[2pt]
+6 & \textit{Disponibilidade nas duas lojas:} presença na Google Play e na App Store no mesmo mercado. & Condição do protocolo, que permite o pareamento entre lojas; restringe a amostra a aplicativos presentes em ambas (Seção~\ref{sec:limitacoes}). \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 Na triagem intraloja dos quatro mercados, foram excluídos 687 registros únicos (290 na Google Play e 397 na App Store), principalmente por categoria fora do escopo (224, sendo 180 em outras categorias e 44 em produtividade ou jogos), \textit{trading}, criptomoedas e investimentos (127), bancos, contas digitais e maquininhas (108), ausência de avaliações (93), carteiras digitais e pagamentos (55), ferramentas empresariais e crédito (48), desatualização superior a 12 meses (23) e sinais na descrição oficial (9).
 
@@ -51,6 +93,7 @@ Na triagem intraloja dos quatro mercados, foram excluídos 687 registros únicos
 \label{tab:coleta}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrrrrr}
 \toprule
 \textbf{Mercado} & \textbf{Ocorr.} & \textbf{Únicos} & \textbf{Eleg.} & \textbf{Eleg.} & \textbf{Pares} & \textbf{Amostra} & \textbf{Aval.} & \textbf{Aval.} & \textbf{Total} \\
@@ -63,7 +106,7 @@ México (es)         & 144 / 141 & 106 / 122 & 34 & 29 & 16 & 14 &   7.911 &  2.
 \midrule
 \textbf{Total}      & \textbf{632 / 614} & \textbf{---} & \textbf{---} & \textbf{---} & \textbf{93} & \textbf{89}$^c$ & \textbf{262.678} & \textbf{15.368} & \textbf{278.046} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 
 \smallskip
 \raggedright\scriptsize
@@ -88,6 +131,7 @@ No Brasil, das 223.688 avaliações coletadas na Google Play, foram removidas 15
 \caption{Funil de pré-processamento ($N_0 \to N_1$) por mercado e loja.}
 \label{tab:preprocessamento}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrr}
 \toprule
 \textbf{Mercado / Loja} & \textbf{Brutas ($N_0$)} & \textbf{Vazias} & \textbf{$\le 3$ pal.} & \textbf{Duplicatas} & \textbf{Restantes ($N_1$)} \\
@@ -103,12 +147,12 @@ México --- App Store           &   2.336 &   0 &    137 &     4 &   2.195 \\
 \midrule
 \textbf{Total}                 & \textbf{278.046} & \textbf{170} & \textbf{70.999} & \textbf{5.790} & \textbf{201.087} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \subsection{Análise de sentimento e filtro de criticidade}
 
-Para identificar relatos críticos sobre o conjunto pré-processado ($N_1$), aplicamos classificadores adequados ao idioma de cada mercado: o LeIA\footnote{\url{https://github.com/rafjaa/LeIA}}, adaptação léxica do VADER para o português \parencite{pereira2021}, no Brasil; o VADER \parencite{hutto2014}, nos Estados Unidos; e o \textit{pysentimiento} \parencite{perez2021}, baseado no modelo \texttt{robertuito-sentiment-analysis}, na Espanha e no México. No LeIA e no VADER, adotaram-se os limiares padrão do índice \textit{compound}: valores $\ge 0{,}05$ indicam sentimento positivo, valores $\le -0{,}05$ indicam sentimento negativo e valores no intervalo intermediário ($-0{,}05 < \textit{compound} < 0{,}05$) indicam sentimento neutro. No \textit{pysentimiento}, a decisão utiliza diretamente o rótulo previsto (\texttt{POS}, \texttt{NEU} ou \texttt{NEG}).
+Para identificar relatos críticos sobre o conjunto pré-processado ($N_1$), aplicamos classificadores adequados ao idioma de cada mercado: o LeIA \parencite{almeida2018}, adaptação léxica do VADER para o português (para uma revisão da análise de sentimento em português, ver \textcite{pereira2021}), no Brasil; o VADER \parencite{hutto2014}, nos Estados Unidos; e o \textit{pysentimiento} \parencite{perez2021}, baseado no modelo \texttt{robertuito-sentiment-analysis}, na Espanha e no México. No LeIA e no VADER, adotaram-se os limiares padrão do índice \textit{compound}: valores $\ge 0{,}05$ indicam sentimento positivo, valores $\le -0{,}05$ indicam sentimento negativo e valores no intervalo intermediário ($-0{,}05 < \textit{compound} < 0{,}05$) indicam sentimento neutro. No \textit{pysentimiento}, a decisão utiliza diretamente o rótulo previsto (\texttt{POS}, \texttt{NEU} ou \texttt{NEG}).
 
 Seguindo \textcite{alsebayel2025}, aplicamos uma regra de \textbf{interseção}: foram retidas somente as avaliações com nota igual ou inferior a três estrelas ($\le 3$) \textbf{e} sentimento negativo ou neutro (\textit{compound} $< 0{,}05$ em português e inglês; rótulos \texttt{NEG} ou \texttt{NEU} em espanhol), descartando-se as avaliações classificadas como positivas. A Tabela~\ref{tab:sentimento} apresenta a distribuição de polaridade sobre $N_1$, o volume que seria retido por um filtro baseado apenas na nota em estrelas e o total de \textit{avaliações críticas} ($N_2$) obtido pela combinação. No conjunto dos quatro mercados, o filtro apenas por estrelas reteria 73.675 avaliações (excluindo 127.412 com nota $> 3$); a interseção com o sentimento descartou ainda 21.912 avaliações positivas, resultando em 51.763 \textit{avaliações críticas} ($N_2$): 24.336 no Brasil (22.316 Google Play e 2.020 App Store), 13.586 nos Estados Unidos (12.188 e 1.398), 6.587 na Espanha (6.305 e 282) e 7.254 no México (6.735 e 519).\footnote{Ressalta-se que, como a coleta na Google Play dos mercados internacionais já filtrou notas de 1 a 3 estrelas na origem, a proporção de avaliações negativas nesses recortes não é diretamente comparável à do Brasil ou da App Store; além disso, nos aplicativos presentes tanto na Espanha quanto no México, há sobreposição de avaliações em espanhol na Google Play.}
 
@@ -118,6 +162,7 @@ Seguindo \textcite{alsebayel2025}, aplicamos uma regra de \textbf{interseção}:
 \label{tab:sentimento}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrrr}
 \toprule
 \textbf{Mercado / Loja} & \textbf{$N_1$} & \textbf{Pos. (\%)} & \textbf{Neu. (\%)} & \textbf{Neg. (\%)} & \textbf{Nota $\le 3$} & \textbf{Pos. rem.} & \textbf{Críticas ($N_2$)} \\
@@ -133,7 +178,7 @@ México --- AS         &   2.195 & 62{,}60 & 11{,}75 & 25{,}65 &    545 &     26
 \midrule
 \textbf{Total}        & \textbf{201.087} & \textbf{---} & \textbf{---} & \textbf{---} & \textbf{73.675} & \textbf{21.912} & \textbf{51.763} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 
 \smallskip
 \raggedright\scriptsize
@@ -146,7 +191,7 @@ Para auditar a qualidade da classificação automática, construímos uma amostr
 
 Dado o volume e a natureza não estruturada do corpus crítico, utilizamos o BERTopic \parencite{grootendorst2022,egger2022}, que combina \textit{embeddings} contextuais, redução de dimensionalidade via UMAP, agrupamento baseado em densidade via HDBSCAN e extração de palavras-chave por TF-IDF baseado em classes (c-TF-IDF). Diferentemente de abordagens de \textit{bag-of-words}, como o LDA, o BERTopic preserva o contexto semântico das avaliações. Adotamos a modelagem \textbf{separada por idioma} (português, inglês e espanhol), unindo em cada idioma as cópias redigidas da Google Play e da App Store com um identificador estável por avaliação (\texttt{R00001}--\texttt{R51763}), de modo a impedir que diferenças linguísticas dominem a geometria dos agrupamentos e a preservar a interpretabilidade das palavras-chave em cada língua. Na consolidação do corpus em espanhol (Espanha e México), removemos 6.300 duplicatas exatas compartilhadas entre as lojas Google Play dos dois mercados (mesmo aplicativo, loja, data, nota e texto redigido), evitando duplicidade artificial nos agrupamentos. Além disso, os marcadores de censura (\texttt{[NOME]}, \texttt{[APP]}, \texttt{[MARCA]}, \texttt{[LOCAL]} e demais rótulos) foram suprimidos temporariamente apenas na entrada de \textit{embeddings} e vetorização (com texto em minúsculas, sem remoção de \textit{stopwords} nem \textit{stemming} nos \textit{embeddings}), preservando-se os textos redigidos originais nos arquivos exportados; nesse passo, 1 avaliação em português ficou vazia e foi descartada, totalizando 45.462 avaliações únicas modeladas (24.335 em português, 13.586 em inglês e 7.541 em espanhol).
 
-O número de tópicos não foi pré-definido (\texttt{nr\_topics = None}). Em todos os idiomas, empregamos o modelo multilíngue de \textit{embeddings} \texttt{paraphrase-multilingual-MiniLM-L12-v2} (\texttt{sentence-transformers} 6.3.0), UMAP (\texttt{umap-learn} 0.6.0) com \texttt{n\_neighbors = 15}, \texttt{n\_components = 5}, \texttt{min\_dist = 0{,}0}, \texttt{metric = "cosine"} e semente fixa (\texttt{random\_state = 42}), HDBSCAN (\texttt{hdbscan} 0.8.44) com \texttt{min\_cluster\_size = 15}, \texttt{min\_samples = None} (padrão equivalente a \texttt{min\_cluster\_size}), \texttt{metric = "euclidean"}, \texttt{cluster\_selection\_method = "eom"} e \texttt{prediction\_data = True}, e \texttt{BERTopic} 0.17.4 (\texttt{Python} 3.14.4). Na representação das 10 palavras-chave por tópico via c-TF-IDF (\texttt{CountVectorizer}, \texttt{scikit-learn} 1.9.1), aplicamos listas de \textit{stopwords} gramaticais específicas de cada idioma (196 termos em português, 157 em inglês e 180 em espanhol), sem afetar os \textit{embeddings}. Para avaliar a interpretabilidade dos tópicos, calculamos a coerência $c_v$ \parencite{roder2015} por tópico sobre as 10 palavras-chave (janela deslizante booleana de 110 tokens e similaridade de cosseno sobre vetores NPMI indiretos, implementada em NumPy 2.5.5 em razão da indisponibilidade de binário do \texttt{gensim} para Python 3.14). O modelo identificou 260 tópicos no total: 116 em português ($c_v$ média $= 0{,}4689$), 98 em inglês ($c_v$ média $= 0{,}4664$) e 46 em espanhol ($c_v$ média $= 0{,}4594$), resumidos na Tabela~\ref{tab:bertopic}. Para o material suplementar, foram exportados por idioma a tabela completa de tópicos, palavras-chave e $c_v$, até cinco avaliações representativas por tópico (selecionadas por similaridade de cosseno ao centroide), o mapa interativo de distância intertópicos e a matriz de similaridade (\texttt{plotly} 7.2.0).
+O número de tópicos não foi pré-definido (\texttt{nr\_topics = None}). Em todos os idiomas, empregamos o modelo multilíngue de \textit{embeddings} \texttt{paraphrase-multilingual-MiniLM-L12-v2} (\texttt{sentence-transformers} 6.3.0), UMAP (\texttt{umap-learn} 0.6.0) com \texttt{n\_neighbors = 15}, \texttt{n\_components = 5}, \texttt{min\_dist = 0{,}0}, \texttt{metric = "cosine"} e semente fixa (\texttt{random\_state = 42}), HDBSCAN (\texttt{hdbscan} 0.8.44) com \texttt{min\_cluster\_size = 15}, \texttt{min\_samples = None} (padrão equivalente a \texttt{min\_cluster\_size}), \texttt{metric = "euclidean"}, \texttt{cluster\_selection\_method = "eom"} e \texttt{prediction\_data = True}, e \texttt{BERTopic} 0.17.4 (\texttt{Python} 3.14.4). Na representação das 10 palavras-chave por tópico via c-TF-IDF (\texttt{CountVectorizer}, \texttt{scikit-learn} 1.9.1), aplicamos listas de \textit{stopwords} gramaticais específicas de cada idioma (196 termos em português, 157 em inglês e 180 em espanhol), sem afetar os \textit{embeddings}. A coerência $c_v$ \parencite{roder2015} foi usada apenas para descrever a interpretabilidade dos tópicos, e não para escolher o número de tópicos, que resulta do HDBSCAN. Calculamos a $c_v$ por tópico sobre as 10 palavras-chave (janela deslizante booleana de 110 tokens e similaridade de cosseno sobre vetores NPMI indiretos, implementada em NumPy 2.5.5 em razão da indisponibilidade de binário do \texttt{gensim} para Python 3.14). O modelo identificou 260 tópicos no total: 116 em português ($c_v$ média $= 0{,}4689$), 98 em inglês ($c_v$ média $= 0{,}4664$) e 46 em espanhol ($c_v$ média $= 0{,}4594$), resumidos na Tabela~\ref{tab:bertopic}. Para o material suplementar, foram exportados por idioma a tabela completa de tópicos, palavras-chave e $c_v$, até cinco avaliações representativas por tópico (selecionadas por similaridade de cosseno ao centroide), o mapa interativo de distância intertópicos e a matriz de similaridade (\texttt{plotly} 7.2.0).
 
 \begin{table}[htbp]
 \centering
@@ -154,6 +199,7 @@ O número de tópicos não foi pré-definido (\texttt{nr\_topics = None}). Em to
 \label{tab:bertopic}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrrrr}
 \toprule
 \textbf{Idioma} & \textbf{Entrada} & \textbf{Tópicos} & \textbf{Outliers} & \textbf{Outliers} & \textbf{Após out.} & \textbf{Clusters} & \textbf{$c_v$} & \textbf{$c_v$} \\
@@ -165,7 +211,7 @@ Espanhol (ES + MX)$^a$ & 7.541 &  46 &  2.875 & 38{,}12 &  4.666 & 0 & 0{,}4594 
 \midrule
 \textbf{Total}       & \textbf{45.462} & \textbf{260} & \textbf{23.225} & \textbf{51{,}09} & \textbf{22.237} & \textbf{0} & \textbf{---} & \textbf{---} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 
 \smallskip
 \raggedright\scriptsize
@@ -176,14 +222,25 @@ $^a$Após remoção de 6.300 duplicatas exatas compartilhadas entre Espanha e M�
 
 \textbf{Remoção de \textit{outliers} e corte por tamanho mínimo.} Inspecionamos a saída do modelo removendo inicialmente as 23.225 avaliações classificadas como \textit{outliers} no tópico $-1$ (13.824 em português, 6.526 em inglês e 2.875 em espanhol), sem aplicação de \texttt{reduce\_outliers} para não forçar avaliações heterogêneas em agrupamentos temáticos, resultando em 22.237 avaliações agrupadas ($N_3$). Como o parâmetro \texttt{min\_cluster\_size = 15} do HDBSCAN já impôs o corte mínimo de 15 avaliações por agrupamento, 0 clusters ficaram abaixo desse limiar (0 avaliações removidas; $N_4 = 22.237$).
 
-\textbf{Recorte temático e categorias de exclusão.} Os 260 tópicos restantes (116 em português, 98 em inglês e 46 em espanhol) foram exportados em planilhas de triagem contendo identificador do tópico, volume, 10 palavras-chave, três avaliações representativas e coerência $c_v$, avaliadas em conjunto com o mapa de distância intertópicos e a matriz de similaridade. Seguindo \textcite{alsebayel2025}, adotamos um recorte temático estrito voltado a práticas de design enganoso (\textit{dark patterns}), mantendo apenas tópicos plausivelmente associados a monetização opaca ou abusiva, períodos de teste enganosos, obstrução ao cancelamento ou à exclusão de conta, publicidade intrusiva ou práticas coercitivas de privacidade e dados. Os tópicos fora do escopo foram classificados em cinco categorias de exclusão previamente definidas, com registro obrigatório da decisão (\texttt{manter} ou \texttt{excluir}), da categoria e da justificativa humana para cada tópico:
-\begin{enumerate}
-    \item[(1)] \textit{Bugs técnicos e sincronização:} falhas de funcionamento, travamentos, problemas de login ou senha, erros de sincronização bancária ou entre dispositivos e perda técnica de dados;
-    \item[(2)] \textit{Usabilidade e funcionalidades:} dificuldades de navegação ou interface, tradução incompleta, recursos ausentes e pedidos de novas funcionalidades;
-    \item[(3)] \textit{Avaliações não informativas:} comentários vagos ou genéricos sem crítica concreta e elogios residuais;
-    \item[(4)] \textit{Outros idiomas:} agrupamentos predominantemente em idioma distinto do corpus modelado;
-    \item[(5)] \textit{Fora do escopo:} temas alheios ao design enganoso do aplicativo (como alertas de segurança de aplicativos bancários de terceiros ou atendimento genérico).
-\end{enumerate}
+\textbf{Recorte temático e categorias de exclusão.} Os 260 tópicos restantes (116 em português, 98 em inglês e 46 em espanhol) foram exportados em planilhas de triagem contendo identificador do tópico, volume, 10 palavras-chave, três avaliações representativas e coerência $c_v$, avaliadas em conjunto com o mapa de distância intertópicos e a matriz de similaridade. Seguindo \textcite{alsebayel2025}, adotamos um recorte temático estrito voltado a práticas de design enganoso (\textit{dark patterns}), mantendo apenas tópicos plausivelmente associados a monetização opaca ou abusiva, períodos de teste enganosos, obstrução ao cancelamento ou à exclusão de conta, publicidade intrusiva ou práticas coercitivas de privacidade e dados. Os tópicos fora do escopo foram classificados em cinco categorias de exclusão previamente definidas (Tabela~\ref{tab:exclusao}), com registro obrigatório da decisão (\texttt{manter} ou \texttt{excluir}), da categoria e da justificativa humana para cada tópico.
+
+\begin{table}[htbp]
+\centering
+\caption{Categorias de exclusão temática aplicadas na triagem manual dos tópicos.}
+\label{tab:exclusao}
+\footnotesize
+\begin{tabular}{p{3.6cm}p{10.4cm}}
+\toprule
+\textbf{Categoria} & \textbf{Critério} \\
+\midrule
+Bugs técnicos e sincronização & Falhas de funcionamento, travamentos, problemas de login ou senha, erros de sincronização bancária ou entre dispositivos e perda técnica de dados. \\
+Usabilidade e funcionalidades & Dificuldades de navegação ou interface, tradução incompleta, recursos ausentes e pedidos de novas funcionalidades. \\
+Avaliações não informativas & Comentários vagos ou genéricos sem crítica concreta e elogios residuais. \\
+Outros idiomas & Agrupamentos predominantemente em idioma distinto do corpus modelado. \\
+Fora do escopo & Temas alheios ao design enganoso do aplicativo, como alertas de segurança de aplicativos bancários de terceiros ou atendimento genérico. \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \textbf{Concordância entre pesquisadores e fechamento do funil.} Para aferir a confiabilidade da triagem, uma amostra aleatória estratificada de 25\% dos tópicos (65 tópicos: 29 em português, 24 em inglês e 12 em espanhol; \texttt{seed = 42}), sem acesso às decisões prévias ou a quaisquer anotações auxiliares, foi separada para revisão independente por um segundo pesquisador, calculando-se a concordância percentual ([N]\%) e o coeficiente Kappa de Cohen ($\kappa =$ [N]), com resolução das divergências por consenso.
 % TODO (Etapa 4 — concordância): preencher [N]% e \kappa = [N] após rodar `python src/12_triage_topics.py --interrater` sobre `data/topicos/triagem_segundo_pesquisador.csv` (ou declarar revisão por pesquisadora única caso aplicável).
@@ -218,38 +275,31 @@ $^d$197 tópicos excluídos: bugs técnicos e sincronização (11.298), usabilid
 
 \subsection{Análise temática reflexiva}
 
-\textbf{Referencial analítico e ontologia dedutiva.} Sobre o corpus final de 5.653 avaliações ($N_5$), distribuídas nos 63 tópicos mantidos (29 em português, 21 em inglês e 13 em espanhol), conduzimos Análise Temática Reflexiva \parencite{braun2006,braun2019} articulada à codificação dedutiva fundamentada na ontologia hierárquica de três níveis de padrões enganosos (\textit{dark patterns}) de \textcite{gray2024}, replicando o recorte estrito de \textcite{alsebayel2025}. Cada avaliação foi indexada por um identificador composto \texttt{[T\_ID, R\_ID]}, preservando o vínculo auditável entre o agrupamento do BERTopic, o idioma, o mercado, a loja e a máscara do aplicativo (\texttt{APP\_xxx}). A ontologia de \textcite{gray2024} organiza práticas manipulativas em cinco estratégias de nível alto (\textit{Obstruction}, \textit{Sneaking}, \textit{Interface Interference}, \textit{Forced Action} e \textit{Social Engineering}), desdobradas em táticas de nível meso (ângulos de ataque) e execuções situadas de nível baixo na interface. Para evitar superinterpretação de relatos ambíguos, avaliações pertencentes aos tópicos mantidos que mencionam bloqueios ou perdas financeiras sem detalhe suficiente de interface são classificadas como evidência insuficiente (\texttt{insufficient\_evidence}), e queixas restritas ao valor monetário sem mecanismo enganoso ou coercitivo são registradas como não caracterizadoras de padrão enganoso (\texttt{not\_a\_dark\_pattern}).
-
-\textbf{Protocolo de codificação e consolidação em equipe.} O procedimento seguiu cinco fases iterativas \parencite{braun2006,braun2019}: (1) familiarização com o dossiê integral dos 63 tópicos mantidos (contendo palavras-chave, coerência $c_v$, distribuição por aplicativo mascarado e cinco avaliações representativas por tópico) e com uma amostra estratificada reprodutível de 315 avaliações individuais (cinco por tópico, combinando até duas avaliações mais próximas ao centroide e amostragem aleatória estratificada entre lojas, \texttt{seed = 42}: 145 em português, 105 em inglês e 65 em espanhol; 187 da Google Play e 128 da App Store); (2) geração de códigos iniciais indutivos descritivos das experiências relatadas; (3) classificação do nível de evidência e mapeamento dedutivo estrito na árvore de \textcite{gray2024}; (4) revisão transversal entre os três idiomas para agrupamento em temas candidatos; e (5) definição, nomeação e consolidação consensual dos temas finais. Embora colunas auxiliares de pré-organização sobre cópias redigidas apoiem a triagem operacional, nenhuma sugestão automatizada é adotada sem adjudicação humana explícita. Para aferir a consistência analítica e mitigar viés interpretativo, uma subamostra cega estratificada de 25\% (15 tópicos e 78 avaliações; \texttt{seed = 42}), desprovida de decisões prévias e de anotações auxiliares, foi separada para codificação independente pelo segundo pesquisador, registrando-se a concordância percentual ([N]\%) e o coeficiente Kappa de Cohen ($\kappa =$ [N]) antes da resolução consensual das divergências.
-% TODO (Etapa 5 — concordância): preencher [N]% e \kappa = [N] após o 2º pesquisador concluir `dossie_segundo_pesquisador_etapa5.csv` e `amostra_segundo_pesquisador_etapa5.csv` e rodar `python src/13_thematic_analysis.py --interrater` (e reexecutar `--summarize` caso alguma divergência altere rótulo).
-
-Na auditoria individual das 315 avaliações amostradas, 150 (47{,}62\%) apresentaram evidência explícita mapeada à ontologia de \textcite{gray2024} --- proporção consistente entre português (69/145; 47{,}59\%), inglês (49/105; 46{,}67\%) e espanhol (32/65; 49{,}23\%) ---, enquanto 54 (17{,}14\%) apresentaram evidência insuficiente (sobretudo falhas de sincronização ou de ativação de assinatura sem detalhe de interface) e 111 (35{,}24\%) refletiram discordância com o modelo comercial transparente ou queixas fora de padrões enganosos. Entre as 150 avaliações explícitas, quatro das cinco estratégias de nível alto foram instanciadas: \textit{Forced Action} (76; 50{,}67\%), \textit{Sneaking} (46; 30{,}67\%), \textit{Obstruction} (24; 16{,}00\%) e \textit{Interface Interference} (4; 2{,}67\%), sem ocorrências de \textit{Social Engineering} (0), desdobradas em 13 táticas de nível meso (com destaque para \textit{Bait and Switch} [28], \textit{Roach Motel} [24], \textit{Forced Continuity} [22], \textit{Gamification} [20] e \textit{Nagging} [19]) e 11 mecanismos de nível baixo em 71 avaliações (como \textit{Privacy Zuckering} [12], \textit{Grinding} [11], \textit{Immortal Accounts} [10], \textit{Conflicting Information} [9], \textit{Pay-to-Play} [9], \textit{Dead End} [8] e \textit{Drip Pricing, Hidden Costs, or Partitioned Pricing} [7]). Na consolidação dos 63 tópicos do corpus final ($N_5 = 5.653$), 50 tópicos (22 em português, 16 em inglês e 12 em espanhol), abrangendo 4.555 avaliações (80{,}58\% de $N_5$) em 48 aplicativos distintos, convergiram para quatro temas principais (Tabela~\ref{tab:temas}), ao passo que 10 tópicos heterogêneos permaneceram como evidência insuficiente no nível agregado (746 avaliações; 13{,}20\%) e 3 tópicos caracterizaram apenas insatisfação com preço ou modelo de assinatura transparente (352 avaliações; 6{,}23\%).
+\textbf{Referencial analítico e ontologia dedutiva.} Sobre o corpus final de 5.653 avaliações ($N_5$), distribuídas nos 63 tópicos mantidos (29 em português, 21 em inglês e 13 em espanhol), conduzimos Análise Temática Reflexiva \parencite{braun2006,braun2019} articulada à codificação dedutiva fundamentada na ontologia hierárquica de três níveis de padrões enganosos (\textit{dark patterns}) de \textcite{gray2024}, replicando o recorte estrito de \textcite{alsebayel2025}. Cada avaliação foi indexada por um identificador composto \texttt{[T\_ID, R\_ID]}, preservando o vínculo auditável entre o agrupamento do BERTopic, o idioma, o mercado, a loja e a máscara do aplicativo (\texttt{APP\_xxx}). A ontologia de \textcite{gray2024} organiza práticas manipulativas em cinco estratégias de nível alto (\textit{Obstruction}, \textit{Sneaking}, \textit{Interface Interference}, \textit{Forced Action} e \textit{Social Engineering}), desdobradas em táticas de nível meso (ângulos de ataque) e execuções situadas de nível baixo na interface. A Tabela~\ref{tab:ontologia} resume as estratégias e as táticas de nível meso consideradas na codificação.
+% TODO: conferir os nomes das táticas da Tabela tab:ontologia com a folha de referência oficial de Gray et al. (2024) antes da submissão. Para evitar superinterpretação de relatos ambíguos, avaliações pertencentes aos tópicos mantidos que mencionam bloqueios ou perdas financeiras sem detalhe suficiente de interface são classificadas como evidência insuficiente (\texttt{insufficient\_evidence}), e queixas restritas ao valor monetário sem mecanismo enganoso ou coercitivo são registradas como não caracterizadoras de padrão enganoso (\texttt{not\_a\_dark\_pattern}).
 
 \begin{table}[htbp]
 \centering
-\caption{Temas consolidados na Análise Temática Reflexiva e mapeamento à ontologia de \textcite{gray2024}.}
-\label{tab:temas}
-\scriptsize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{p{2.9cm}p{3.2cm}p{3.0cm}rrrp{3.5cm}}
+\caption{Estratégias (nível alto) da ontologia de \textcite{gray2024} e táticas de nível meso consideradas na codificação.}
+\label{tab:ontologia}
+\footnotesize
+\begin{tabular}{p{2.7cm}p{4.3cm}p{6.6cm}}
 \toprule
-\textbf{Tema} & \textbf{Códigos indutivos principais} & \textbf{Estratégias \parencite{gray2024}} & \textbf{Tóp.} & \textbf{$N_5$ (\%)} & \textbf{Am.$^a$} & \textbf{Exemplo parafraseado} \\
+\textbf{Estratégia} & \textbf{Ideia central} & \textbf{Táticas de nível meso} \\
 \midrule
-Falsa gratuidade, \textit{paywalls} coercitivos e revogação de recursos & Anunciado grátis mas exige plano; cobrança após cadastro; remoção de \textit{backup}/funções gratuitas; licença vitalícia revogada & \textit{Sneaking} (\textit{Bait and Switch}; \textit{Hiding Info.} $>$ \textit{Drip Pricing}); \textit{Forced Action} (\textit{Gamification} $>$ \textit{Pay-to-Play}) & 22 & 1.733 (30{,}66) & 50 & Divulgado como gratuito, mas bloqueia o cadastro financeiro sem assinatura paga \texttt{[T19, R01870]}. \\
+\textit{Obstruction} & Dificultar fluxos contrários ao interesse comercial. & \textit{Roach Motel}; \textit{Creating Barriers}; \textit{Adding Steps}. \\
 \addlinespace[2pt]
-Armadilhas de teste, renovação silenciosa e obstrução ao cancelamento & \textit{Trial} não cancelável; débito recorrente pós-cancelamento; ausência de botão/link de saída; arrependimento obstruído & \textit{Forced Action} (\textit{Forced Continuity}); \textit{Obstruction} (\textit{Roach Motel} $>$ \textit{Dead End}); \textit{Sneaking} (\textit{Info.\ w/o Context}) & 12 & 1.337 (23{,}65) & 42 & Não oferece link de cancelamento no app e impõe barreiras contratuais antes do vencimento \texttt{[T3, R00140]}. \\
+\textit{Sneaking} & Ocultar, atrasar ou disfarçar informações e custos. & \textit{Bait and Switch}; \textit{Hiding Information}; \textit{(De)contextualizing Cues}. \\
 \addlinespace[2pt]
-Publicidade intrusiva e condicionamento de registros por anúncios & Anúncio a cada clique; vídeo obrigatório para lançar gasto que desvia a planos; propaganda mesmo no plano Premium & \textit{Forced Action} (\textit{Nagging}; \textit{Gamification} $>$ \textit{Grinding}; \textit{Auto-Play}); \textit{Sneaking} (\textit{Bait and Switch} $>$ \textit{Disguised Ad}) & 10 & 1.230 (21{,}76) & 37 & Exige anúncio para lançar despesa gratuita, mas o anúncio não abre e redireciona aos planos pagos \texttt{[T10, R15122]}. \\
+\textit{Interface Interference} & Manipular a arquitetura de escolha. & \textit{Manipulating Choice Architecture}; \textit{Bad Defaults}; \textit{Emotional or Sensory Manipulation}; \textit{Trick Questions}; \textit{Choice Overload}; \textit{Hidden Information}; \textit{Language Inaccessibility}; \textit{Feedforward Ambiguity}. \\
 \addlinespace[2pt]
-Coleta opaca de dados sensíveis e aprisionamento de conta & Exigência de CPF, filiação e permissões invasivas no cadastro; spam pós-descadastro; exclusão de conta inexistente ou travada & \textit{Forced Action} (\textit{Forced Comm./Discl.} $>$ \textit{Privacy Zuckering}); \textit{Obstruction} (\textit{Roach Motel} $>$ \textit{Immortal Accounts}) & 6 & 255 (4{,}51) & 21 & Solicita CPF, nascimento e nome da mãe já no cadastro gratuito de simples controle de gastos \texttt{[T52, R07180]}. \\
-\midrule
-\textbf{Total mapeado} & \textbf{---} & \textbf{4 estratégias de nível alto} & \textbf{50}$^b$ & \textbf{4.555 (80{,}58)} & \textbf{150}$^c$ & \textbf{48 aplicativos distintos} \\
+\textit{Forced Action} & Coagir ações ou a exposição de dados para acessar funções. & \textit{Nagging}; \textit{Forced Continuity}; \textit{Forced Registration}; \textit{Forced Communication or Disclosure}; \textit{Gamification}; \textit{Attention Capture}. \\
+\addlinespace[2pt]
+\textit{Social Engineering} & Explorar pressões sociais, urgência ou vergonha. & \textit{Scarcity and Popularity Claims}; \textit{Social Proof}; \textit{Urgency}; \textit{Shaming}; \textit{Personalization}. \\
 \bottomrule
 \end{tabular}
-
-\smallskip
-\raggedright\scriptsize
-$^a$Avaliações com evidência explícita na amostra estratificada auditada ($n = 315$; 5 avaliações por tópico, \texttt{seed = 42}).\\
-$^b$Dos 63 tópicos de $N_5$, 10 tópicos heterogêneos ficaram como \texttt{insufficient\_evidence} (746 avaliações; 13{,}20\%) e 3 como \texttt{not\_a\_dark\_pattern} (352 avaliações; 6{,}23\%).\\
-$^c$Corresponde a 47{,}62\% da amostra ($150/315$); as demais avaliações individuais foram classificadas como \texttt{insufficient\_evidence} ($54$; 17{,}14\%) ou \texttt{not\_a\_dark\_pattern} ($111$; 35{,}24\%).
 \end{table}
+
+\textbf{Protocolo de codificação e consolidação em equipe.} O procedimento seguiu cinco fases iterativas \parencite{braun2006,braun2019}: (1) familiarização com o dossiê integral dos 63 tópicos mantidos (contendo palavras-chave, coerência $c_v$, distribuição por aplicativo mascarado e cinco avaliações representativas por tópico) e com uma amostra estratificada reprodutível de 315 avaliações individuais (cinco por tópico, combinando até duas avaliações mais próximas ao centroide e amostragem aleatória estratificada entre lojas, \texttt{seed = 42}: 145 em português, 105 em inglês e 65 em espanhol; 187 da Google Play e 128 da App Store); (2) geração de códigos iniciais indutivos descritivos das experiências relatadas; (3) classificação do nível de evidência e mapeamento dedutivo estrito na árvore de \textcite{gray2024}; (4) revisão transversal entre os três idiomas para agrupamento em temas candidatos; e (5) definição, nomeação e consolidação consensual dos temas finais. Embora colunas auxiliares de pré-organização sobre cópias redigidas apoiem a triagem operacional, nenhuma sugestão automatizada é adotada sem adjudicação humana explícita. Para aferir a consistência analítica e mitigar viés interpretativo, uma subamostra cega estratificada de 25\% (15 tópicos e 78 avaliações; \texttt{seed = 42}), desprovida de decisões prévias e de anotações auxiliares, foi separada para codificação independente pelo segundo pesquisador, registrando-se a concordância percentual ([N]\%) e o coeficiente Kappa de Cohen ($\kappa =$ [N]) antes da resolução consensual das divergências. Em linha com a Análise Temática Reflexiva \parencite{braun2019}, essa medida é descritiva, e não um critério de confiabilidade: a qualidade da análise se apoia na reflexividade, nos memorandos analíticos e na consolidação consensual dos temas.
+% TODO (decisão das autoras): manter o kappa na Etapa 5 ou relatar apenas a consolidação por consenso, dada a posição de Braun e Clarke contra a confiabilidade entre codificadores na ATR.
+% TODO (Etapa 5 — concordância): preencher [N]% e \kappa = [N] após o 2º pesquisador concluir `dossie_segundo_pesquisador_etapa5.csv` e `amostra_segundo_pesquisador_etapa5.csv` e rodar `python src/13_thematic_analysis.py --interrater` (e reexecutar `--summarize` caso alguma divergência altere rótulo).
