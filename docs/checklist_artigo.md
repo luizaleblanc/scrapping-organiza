@@ -69,15 +69,16 @@ Legenda: `[x]` feito · `[~]` parcial · `[ ]` falta. Cada item tem **(A)** aná
 - [x] Resumo e Abstract com números de `outputs/` ([`artigo/main.tex`](../artigo/main.tex)).
 - [~] Introdução ([`artigo/secoes/introducao.tex`](../artigo/secoes/introducao.tex); `% TODO` confirmar a lacuna, pois não houve busca sistemática da literatura).
 - [x] Fundamentação teórica ([`artigo/secoes/fundamentacao.tex`](../artigo/secoes/fundamentacao.tex)).
-- [~] Discussão ([`artigo/secoes/discussao.tex`](../artigo/secoes/discussao.tex); `% TODO` comparar com Alsebayel et al. (2025) e Rakovic e Inal (2023) só depois de lê-los).
+- [~] Discussão ([`artigo/secoes/discussao.tex`](../artigo/secoes/discussao.tex); `% TODO` comparar com Alsebayel et al. (2025) e Rakovic e Inal (2023) só depois de ler o texto completo; a ACM bloqueou o acesso automático, e Rakovic e Inal analisam interfaces de apps de investimento, não avaliações).
 - [x] Conclusão ([`artigo/secoes/conclusao.tex`](../artigo/secoes/conclusao.tex)).
-- [~] Declarações ([`artigo/secoes/declaracoes.tex`](../artigo/secoes/declaracoes.tex); faltam comitê de ética, vínculo de conflito de interesse, ferramentas de IA e URL do repositório).
+- [~] Declarações ([`artigo/secoes/declaracoes.tex`](../artigo/secoes/declaracoes.tex); faltam comitê de ética, vínculo de conflito de interesse, ferramentas de IA e URL do repositório; o funil agregado já está em `data/publico/funil.json`).
 - [x] Referências com DOI conferido no Crossref ([`artigo/referencias.bib`](../artigo/referencias.bib)).
 - [ ] Título, autores e instituição (placeholders em `main.tex`).
+- [ ] Preencher `[N]%` e `κ` das Etapas 4 e 5: as planilhas do 2º pesquisador (`triagem_segundo_pesquisador.csv`, `dossie_segundo_pesquisador_etapa5.csv`, `amostra_segundo_pesquisador_etapa5.csv`) existem, mas estão em branco; depois rodar `12_triage_topics.py --interrater` e `13_thematic_analysis.py --interrater`.
 
 ## Reprodutibilidade (antes de submeter)
 
 - [x] Funil fechando em todas as etapas (aritmética conferida: `278.046 → 201.087 → 51.763 → 45.462 → 22.237 → 5.653`; 37 números do `.tex` batem com `outputs/funnel_metrics.json`).
 - [x] Semente e hiperparâmetros registrados (seção de metodologia, `tab:bertopic`).
-- [~] Material suplementar pronto (`data/publico/` pronto; `outputs/` não é versionado, então `funnel_metrics*.json` precisa ser publicado à parte).
-- [~] Nenhum nome de pessoa ou app real em `artigo/` nem em `data/publico/` (`artigo/` limpo; em `data/publico/` a troca de marcas genéricas e de apps fora da amostra foi corrigida em [src/review_redaction.py](../src/review_redaction.py) e [src/07_build_ai_share.py](../src/07_build_ai_share.py) `--so-marcas`, com `data/publico/` regravado por [src/08b](../src/08b_build_public_criticas.py); restam só expressões comuns em minúsculas, como "meu dinheiro", e a conferência de outros apps citados por avaliadores).
+- [~] Material suplementar pronto (`data/publico/` e o funil agregado em [`data/publico/funil.json`](../data/publico/funil.json), regravado por [src/08_build_public_data.py](../src/08_build_public_data.py) `--so-funil` sem identificadores; faltam o URL ou DOI do repositório e decidir se `outputs/funnel_metrics_{us,es,mx}.json` também vão como suplemento).
+- [~] Nenhum nome de pessoa ou app real em `artigo/` nem em `data/publico/` (`artigo/` limpo, reconferido por busca dos nomes privados em `artigo/` e em `data/publico/funil.json`; em `data/publico/` a troca de marcas genéricas e de apps fora da amostra foi corrigida em [src/review_redaction.py](../src/review_redaction.py) e [src/07_build_ai_share.py](../src/07_build_ai_share.py) `--so-marcas`, com `data/publico/` regravado por [src/08b](../src/08b_build_public_criticas.py); restam só expressões comuns em minúsculas, como "meu dinheiro", e a conferência de outros apps citados por avaliadores).
