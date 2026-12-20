@@ -69,4 +69,4 @@ Legenda: `[x]` feito · `[~]` parcial · `[ ]` falta. Cada item tem **(A)** aná
 - [ ] Funil fechando em todas as etapas.
 - [ ] Semente e hiperparâmetros registrados.
 - [ ] Material suplementar pronto.
-- [ ] Nenhum nome de pessoa ou app real em `artigo/` nem em `data/publico/`.
+- [~] Nenhum nome de pessoa ou app real em `artigo/` nem em `data/publico/` (`artigo/` limpo; em `data/publico/` a troca de marcas genéricas e de apps fora da amostra foi corrigida em [src/review_redaction.py](../src/review_redaction.py) e [src/07_build_ai_share.py](../src/07_build_ai_share.py) `--so-marcas`, com `data/publico/` regravado por [src/08b](../src/08b_build_public_criticas.py); restam só expressões comuns em minúsculas, como "meu dinheiro", e a conferência de outros apps citados por avaliadores).
