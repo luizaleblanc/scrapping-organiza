@@ -17,7 +17,7 @@ APP_039,1,Sync doesn’t work. I payed for full year of premium and syncing with
 APP_039,1,Não funciona. Aplicativo não conecta com o [MARCA]. Paguei o valor é joguei dinheiro fora. Não tem nenhum tipo de suporte.,pt,2020-08-20,-0.4939
 APP_039,1,Não pode colocar despesas futuras. Sem utilidade se não da pra colocar despesas futuras. Apenas as que ja aconteceram.,pt,2020-09-04,-0.296
 APP_039,3,"Muito bom, mas apresenta erro. Utilizo o app a alguns meses e é muito bom, porém faço login com o ID [MARCA] e aí ele sempre sai da conta quando passo algumas horas em sem entrar no app. Não fica conectado de jeito nenhum.",pt,2020-10-02,-0.6486
-APP_039,3,"Não consigo mais usar. Eu tenho um grande histórico no Wallet, mas não consigo mais acessar pois esqueci o pin que eu usava, pois sempre usava a digital, formatei o celular e agora quando vou logar pede o pin, e não tem uma área para trocar o pin ou recuperar ele. Simplesmente não consigo mais usar o app.",pt,2020-10-18,-0.8074
+APP_039,3,"Não consigo mais usar. Eu tenho um grande histórico no [APP], mas não consigo mais acessar pois esqueci o pin que eu usava, pois sempre usava a digital, formatei o celular e agora quando vou logar pede o pin, e não tem uma área para trocar o pin ou recuperar ele. Simplesmente não consigo mais usar o app.",pt,2020-10-18,-0.8074
 APP_039,1,"É fraude. Não usem.. Eu fui cobrado pela assinatura anual quando cliquei no botão de Free Trial. A [MARCA] não quer me dar o reembolso e o desenvolvedor diz que não pode fazer nada.
 Fora que o app não sincroniza direto com meu banco [MARCA].
 UMA [MARCA].",pt,2020-11-02,-0.9364
@@ -66,7 +66,7 @@ APP_039,3,"Eu amei o aplicativo, mas.... Acredito que a forma de registrar compr
 Fora isso, gostaria que o visual fosse um louco mais clean e menor dentro das visões...",pt,2023-05-17,-0.875
 APP_039,3,"Não sincroniza com Santander, [MARCA] e C6. Não sincroniza com Santander, [MARCA] e C6",pt,2023-05-29,-0.5267
 APP_039,2,Import. For two days I've been trying to import CSV with almost 100 lines and the App doesn't import.,pt,2023-07-07,0.0
-APP_039,3,"Bom mas falta cartão de crédito. Migrei recentemente e gostei, porém faz muita falta a opção de cartão de crédito, usei o [APP] e o Minhas Economias que têm esse recurso, e uso bastante o cartão, se não encontrar um método para contornar essa falta, vou cancelar e pedir reembolso",pt,2023-07-15,-0.3919
+APP_039,3,"Bom mas falta cartão de crédito. Migrei recentemente e gostei, porém faz muita falta a opção de cartão de crédito, usei o [APP] e o [APP] que têm esse recurso, e uso bastante o cartão, se não encontrar um método para contornar essa falta, vou cancelar e pedir reembolso",pt,2023-07-15,-0.3919
 APP_039,3,"It has limited number of icons and categories cannot be created in the main node. Need Flexibility. We need flexibility for the categories, we want to upload ICON/PNG to customize the category icon to our liking. I couldn't find an icon to represent [MARCA] spending, or a radio, or a music note icon, or anything, Help!
 
 We need to be able to create Categories at ANY LEVEL. Yes, including the main node.

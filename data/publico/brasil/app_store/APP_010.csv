@@ -3,7 +3,7 @@ APP_010,3,"Relatórios e Importação e Exportação. Pó tem que Colocar mais R
 APP_010,1,"Falta Relatório. Falta Relatório para Contas Planejadas
 Tenho muitas contas planejadas mas não sei quanto preciso para pagar tudo, então falta esse relatório!
 Lack Accounts Report Planned
-I have MANY Accounts planned but not Know How I need to take to Pay All , THEN THAT lack Report!",pt,2016-04-10,-0.8839
+I have MANY Accounts planned but not Know How I need to take to Pay [APP] , THEN THAT lack Report!",pt,2016-04-10,-0.8839
 APP_010,3,Criar uma tela inicial. Sinto falta de uma tela inicial com as principais informações. Principalmente o Saldo projetado mensal. A informação hoje é muito escondida dentro dos relatórios.,pt,2016-07-03,-0.3182
 APP_010,2,"Buggy as hell. A lot buggy, it does sync with icloud when it wants... Then, it is hard to work with iPhone and Mac simultaneously.",pt,2016-08-27,0.0
 APP_010,1,"Trava toda hora. Toda hora o programa está fechado, tem que dar um jeito, muito ruim, tem que trabalhar para melhorar ????? E tenho todas minhas conta neles. Muito trabalho e agora com este problema grave.
@@ -75,7 +75,7 @@ APP_010,3,"Falta opção de pagamento parcelado com cartão. Seria bom colocar a
 Além disso os lançamentos no cartão ainda é muito confuso, já li o manual mas ainda não consigo explorar o tal potencial do app.",pt,2018-09-07,-0.4588
 APP_010,1,Controle de cartões complicado. Eu tenho que selecionar o dia do vencimento do cartão TODA VEZ que vou lançar uma nova despesa nele.,pt,2018-09-08,-0.1531
 APP_010,1,Não roda no Ipad MINI. O aplicativo não abre no iPad mini com IOS 9.3.5...,pt,2018-09-09,-0.5267
-APP_010,2,Critica. Comprei o app há pouco tempo. Com frequência ele não abre quando clico e entra uma tela preta. Desligo o celular e religo. O app volta a abrir. Termino de usar e mais adiante quando vou religar ele não funciona. E assim por diante. Nunca tive essa experiência com nenhum outro aplicativo. Perdi a confiança no Money Pro. Muito ruim.,pt,2018-09-13,-0.6597
+APP_010,2,Critica. Comprei o app há pouco tempo. Com frequência ele não abre quando clico e entra uma tela preta. Desligo o celular e religo. O app volta a abrir. Termino de usar e mais adiante quando vou religar ele não funciona. E assim por diante. Nunca tive essa experiência com nenhum outro aplicativo. Perdi a confiança no [APP]. Muito ruim.,pt,2018-09-13,-0.6597
 APP_010,3,"Gosto muito. Gosto muito do app, porem duas coisas que acho que precisa melhorar: 
 1) alteração de datas, pois eh muito ruim colocar datas no passado.
 2) mudar de regime de competência para regime de caixa, pois tenho parcelas no cartao de credito que chegam a 12x e feitas no inicio do ano, assim, durante o ano todo eu tenho que alterar a data da parcela para o mês que estou fazendo o pagamento e isso e muito chato.
@@ -135,14 +135,14 @@ APP_010,1,"Não atende todas minhas necessidades. Ao registrar compras no cartã
 APP_010,3,"Bom. O app é bom, mas precisa ser mais simples e interativo os lançamentos, de uma forma que vc consiga verificar seus gastos futuros mensal sem ter que ficar somando para vc ter uma ideia do valor.",pt,2019-06-15,0.0387
 APP_010,1,Bem pior que eu esperava. Não te chama atenção para ser usado. Infelizmente paguei e vou desinstalar 😔,pt,2019-06-29,-0.8176
 APP_010,3,"Tem muito o que melhor. Precisa ser mais amigável ao usuário. Não sincroniza direito o computador com celular. Já fiz upgrade no computador e pede para eu fazer no celular também, pagando de novo. Não entendi...",pt,2019-07-05,-0.2732
-APP_010,2,Insatisfeita. Não atualiza o meus gastos. Difícil de gerenciar,pt,2019-07-21,-0.3818
+APP_010,2,Insatisfeita. Não atualiza o [APP]. Difícil de gerenciar,pt,2019-07-21,-0.3818
 APP_010,2,Constantes problemas de sincronização. A ideia do aplicativo e layout é muito bom. Ótimo relatório. O problema que a sincronização com o banco é muito falha.,pt,2019-07-31,-0.8316
 APP_010,1,"Ruim. O sincronismo com outros devices não funciona. Troquei vários e-mails com o desenvolvedor e em cada um, eles me pediam novas informações. Muito fraco.
 
 Abaixo estão relacionados os números das requisições, e fui atendido pelo técnico [NOME] em todas as requisições. Tenho arquivado todos os e-mails trocados, sobre o problema.
 
 Requisições: 62510, 62852, 65499, 64619, 6550",pt,2019-08-21,-0.8689
-APP_010,1,"Perda de Informações. Comprei o App Money Pro e alimentei alguns meses, mas, de repente sumiram todas as informações. Perdi todos os meus controles. Mesmo fazendo Backup",pt,2019-09-29,-0.1655
+APP_010,1,"Perda de Informações. Comprei o App [APP] e alimentei alguns meses, mas, de repente sumiram todas as informações. Perdi todos os meus controles. Mesmo fazendo Backup",pt,2019-09-29,-0.1655
 APP_010,1,"Sem futuro!. Quem não tem cartão de crédito hoje em dia?
 
 Quem quer controlar o seu não compre esse app!
@@ -206,7 +206,7 @@ APP_010,1,"Voltou a abrir após versão atualizada mas…. Perdi todos os meus b
 I lost my backups!!!!
 Lamentável",pt,2021-10-18,-0.6671
 APP_010,1,"Não compraria se tivesse testado antes.. Não vale a pena, tem de comprar o app para celular, comprar para o PC e pagar mensalidade para sincronizar entre máquinas e banco, a interface não é muito amigável e por estar pagando, podia ter o suporte em português já que estão oferecendo no [LOCAL]. No geral, aplicativo é bem abrangente e tem várias funções, mas como falei, a interface não é muito amigável. Enfim, se tivesse testado por completo antes da compra não teria efetuado a compra.",pt,2022-01-06,-0.886
-APP_010,2,Money Pro Gold  não vale a pena. Não é possível adicionar mais de uma conta do mesmo banco. Bastante problemático para fazer o sync do iPhone com Mac,pt,2022-03-07,-0.8834
+APP_010,2,[APP] Gold  não vale a pena. Não é possível adicionar mais de uma conta do mesmo banco. Bastante problemático para fazer o sync do iPhone com Mac,pt,2022-03-07,-0.8834
 APP_010,1,Não sincroniza com o Itaucard. Comprei o aplicativo com promessa de sincronização com o meu cartão e não funciona.,pt,2022-03-10,-0.2732
 APP_010,1,"Péssimo. Comprei a versão pro e quando entra no App para usar outras versões tem que pagar. 
 Não achei certo isso",pt,2022-09-13,-0.1779

@@ -27,7 +27,7 @@ APP_048,3,No gusta como está organizada la parte de bienes. Cargué unos gastos
 APP_048,3,Cuentas limitadas en versión gratis.,es,2014-08-30,0.053898949176073074
 APP_048,3,"Sr.[NOME],esta app iba de fabula,pero ahora se ha vuelto más bien lenta.  (2)Luego,versión de pago;muy bien,y un ""trial"" de esta no seria posible?porque me interesa lo del ordenador,pero quien sabe. (3)Hay que trabajar más en la traducción al castellano,o directamente dice cosas ilógicas. Ciertas cadenas como ""valorar foto"". Foto?     Muy buen app, pero unos cuantos muchos detalles le faltan todavia",es,2014-09-18,-0.6437115091830492
 APP_048,1,Hay que ver para creer,es,2014-09-30,0.29616687446832657
-APP_048,1,"A mi me da el mismo mensaje ""Se ha detenido la aplicación registro contable"" . No me deja abrirla!",es,2014-10-03,-0.8933065328747034
+APP_048,1,"A mi me da el mismo mensaje ""Se ha detenido la aplicación [APP]"" . No me deja abrirla!",es,2014-10-03,-0.8933065328747034
 APP_048,1,Publicidad emergente de [MARCA] COMPLETA. Desinstalando...,es,2014-10-07,-0.08963531255722046
 APP_048,1,Ni deberia estar en el playstore.,es,2014-10-12,-0.6932415124028921
 APP_048,2,"Abri un correo el cual tenia una información de la aplicación y me borro todo el registro,  busque el back up y no lo puedo abrir.",es,2014-10-21,-0.8270038291811943
@@ -129,7 +129,7 @@ APP_048,3,"Le falta:  Acceso directo para registrar gasto desde la pantalla prin
 APP_048,1,"La aplicación es buena, pero cuando la instalas no te dicen q es una versión de prueba y q luego te cobraran, simplemente un día entras y no están tus datos dicen que debes comprarla. Esta información debería ser clara desde el ppio.",es,2017-09-01,-0.7224424369633198
 APP_048,3,"Cargue todos mis creditos y debitos... y luego investigando la app me di cuenta que esta con la moneda USD (no lo especificaba antes en que moneda estaba? Y cuando realice el cambio de moneda a ARS, me borro lo registrado. Tendria que tener un conversor de moneda.",es,2017-09-03,-0.5708396062254906
 APP_048,3,No me aparece en activos tarjeta debito.. como hago para que me aparezca?,es,2017-09-06,-0.6871328307315707
-APP_048,1,"¿Por favor, alguien me puede explicar de donde salen los valores de los saldos? Porque están todos mal. No logro acertar cuál es la extrañaa cuenta que hace Registro Contable para conseguir esos números.    Me estoy desesperando porque no logro entender y realmente necesito claridad en mis cuentas.   Gracias.",es,2017-09-13,-0.946222176309675
+APP_048,1,"¿Por favor, alguien me puede explicar de donde salen los valores de los saldos? Porque están todos mal. No logro acertar cuál es la extrañaa cuenta que hace [APP] para conseguir esos números.    Me estoy desesperando porque no logro entender y realmente necesito claridad en mis cuentas.   Gracias.",es,2017-09-13,-0.946222176309675
 APP_048,1,Se actualizó  y al cambiar de moneda se  borran todos  los datos,es,2017-09-15,-0.7783535630442202
 APP_048,1,No me deja realizar ninguna operación puesto que no me deja seleccionar ningún activo específico,es,2017-09-16,-0.9202417994383723
 APP_048,2,La compre con el fin de editarla en mi pc y no funciona que lastima tan buena aplicacion,es,2017-09-20,-0.9427348515018821

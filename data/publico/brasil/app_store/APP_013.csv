@@ -88,7 +88,7 @@ A causa raiz é a dependência do Open Finance para atualização dos dados banc
 O [MARCA] impõe um limite diário de sincronizações por instituição financeira. Quando esse limite é atingido, o sistema não consegue forçar uma nova atualização. O problema é que o assistente respondeu repetidamente que estava ""sincronizando"" sem informar que o limite já havia sido atingido — criando uma falsa expectativa de que o problema seria resolvido.*
 
 *4. *Monitoramento de voos completamente inoperante.*
-A causa técnica é que sites como [MARCA], [MARCA] e [MARCA] carregam preços via JavaScript dinâmico — ou seja, os valores só aparecem após o navegador executar scripts complexos, com cookies, sessões ativas e às vezes CAPTCHAs. O sistema de navegação automática do Pierre não consegue contornar essas proteções de forma confiável. O assistente deveria ter informado essa limitação antes de configurar o agente, mas só admitiu após múltiplas falhas.*
+A causa técnica é que sites como [MARCA], [MARCA] e [MARCA] carregam preços via JavaScript dinâmico — ou seja, os valores só aparecem após o navegador executar scripts complexos, com cookies, sessões ativas e às vezes CAPTCHAs. O sistema de navegação automática do [APP] não consegue contornar essas proteções de forma confiável. O assistente deveria ter informado essa limitação antes de configurar o agente, mas só admitiu após múltiplas falhas.*
 
 *5. *Falta de transparência sobre limitações.*
 O assistente não tem um mecanismo claro para identificar e comunicar limitações técnicas antes de prometer funcionalidades. Isso faz com que o usuário configure agentes e espere resultados que o sistema não consegue entregar — gerando frustração que poderia ser evitada com honestidade prévia.*
