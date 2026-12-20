@@ -177,6 +177,48 @@ class RedactionTests(unittest.TestCase):
         self.assertEqual(redaction.redact_brands(["Mobills era wallet"], pattern), ["[APP] era wallet"])
         self.assertTrue({"era", "wallet"}.issubset(redaction.GENERIC_BRANDS))
 
+    def test_generic_brand_phrase_is_redacted_only_as_proper_noun(self):
+        pattern = redaction.brand_regex({"minhas economias", "mis gastos"})
+        text = "Perdi minhas economias no Minhas Economias. O MINHAS ECONOMIAS some; controlar mis gastos e Mis Gastos."
+        self.assertEqual(
+            redaction.redact_brands([text], pattern),
+            ["Perdi minhas economias no [APP]. O [APP] some; controlar mis gastos e [APP]."],
+        )
+
+    def test_generic_brand_phrase_is_redacted_by_app_context_keeping_the_prefix(self):
+        pattern = redaction.brand_regex({"minhas economias", "meu dinheiro"})
+        cases = {
+            "uso o minhas economias hoje": "uso o [APP] hoje",
+            "migrei do app minhas economias": "migrei do app [APP]",
+            'referencia para as "minhas economias"': 'referencia para as "[APP]"',
+            "bom o aplicativo meu dinheiro": "bom o aplicativo [APP]",
+            "nesse app das minhas economias voltei": "nesse app das [APP] voltei",
+            "Minhas economias, por exemplo": "[APP], por exemplo",
+            # frase comum, com concordância correta: não pode ser alterada
+            "perdi todas as minhas economias": "perdi todas as minhas economias",
+            "sumiu o meu dinheiro e das minhas economias": "sumiu o meu dinheiro e das minhas economias",
+        }
+        for text, expected in cases.items():
+            with self.subTest(text=text):
+                self.assertEqual(redaction.redact_brands([text], pattern), [expected])
+
+    def test_single_generic_word_is_redacted_only_mid_sentence_and_capitalized(self):
+        pattern = redaction.brand_regex({"era", "all", "wallet"})
+        text = "Era bom. All good. Usei o Wallet e o App Era mas era ruim; all data, [x]. Wallet abre."
+        self.assertEqual(
+            redaction.redact_brands([text], pattern),
+            ["Era bom. All good. Usei o [APP] e o App [APP] mas era ruim; all data, [x]. Wallet abre."],
+        )
+
+    def test_strict_brand_handles_accents_and_keeps_text_boundaries(self):
+        pattern = redaction.brand_regex({"gastos diarios", "mobills"})
+        text = "o Gastos Diários trava; Gastos Diarioss fica; mobills tambem."
+        self.assertEqual(redaction.redact_brands([text], pattern),
+                         ["o [APP] trava; Gastos Diarioss fica; [APP] tambem."])
+
+    def test_brand_regex_returns_none_without_terms(self):
+        self.assertIsNone(redaction.brand_regex(set()))
+
     def test_person_name_span_expansion_never_leaves_partial_word(self):
         text = "atendimento"
         redaction._ner = lambda _texts, batch_size=32: [[

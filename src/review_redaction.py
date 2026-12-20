@@ -162,7 +162,10 @@ def redact_person_names(texts, counters=None, batch_size=32, ner_cache=None):
 
 # ---------------------------------------------------------------------------
 # Marcas dos apps da amostra dentro do texto ("o Mobills cobra caro" -> "o [APP] cobra caro").
-# Nomes genéricos que também são palavras comuns ficam de fora para não destruir o texto.
+# Nomes que também são palavras ou expressões comuns (GENERIC_BRANDS) e nomes com menos de
+# 4 letras não podem ser trocados em qualquer grafia: "perdi minhas economias" e "era bom"
+# perderiam o sentido. Para eles só se troca a grafia de nome próprio (ver `brand_regex`).
+# Residual conhecido: o nome genérico escrito todo em minúsculas não é trocado.
 # ---------------------------------------------------------------------------
 GENERIC_BRANDS = {
     "all", "era", "origin", "wallet", "sia", "efe", "fing", "w1", "s1nc", "pierre", "monee", "expend",
@@ -172,18 +175,84 @@ GENERIC_BRANDS = {
     "despesas financas pessoais", "money manager expense budget", "assistente financeiro ia",
     "ai personal finance tracker", "everything money", "cash coach ai", "beyond budget", "orcamento facil",
     "presupuesto rapido", "cofrinho", "ai office", "money pro", "wealthy", "rolly", "fortuno",
+    "meu dinheiro",  # app citado por avaliadores, fora da amostra; também é a expressão "meu dinheiro"
 }
 _ACCENTS = {"a": "[aáàâãä]", "e": "[eéèêë]", "i": "[iíìîï]", "o": "[oóòôõö]", "u": "[uúùûü]",
             "c": "[cç]", "n": "[nñ]", " ": r"[\s\-_.]?"}
 
 
+_MID_SENTENCE = r"(?<=[a-záàâãäéèêëíìîïóòôõöúùûüçñ0-9,;:]\s)"  # palavra solta só no meio da frase
+
+
+def _char_class(ch, upper):
+    if ch == " ":
+        return _ACCENTS[" "]  # separador opcional; não pode virar \S ao subir para maiúscula
+    if not upper:
+        return _ACCENTS.get(ch, re.escape(ch))
+    cls = _ACCENTS.get(ch)
+    return cls.upper() if cls else re.escape(ch.upper())
+
+
+def _after(*words):
+    """Lookbehinds (largura fixa cada um) para 'palavra + espaço' sem diferenciar maiúsculas."""
+    return "(?i:" + "|".join(rf"(?<=\b{w}\s)" for w in words) + ")"
+
+
+# Frase genérica logo depois de "app"/"site" ou entre aspas é o nome do app.
+_APP_CONTEXT = (
+    r"(?:(?<=[\"“”'‘’])|"
+    + _after("app", "aplicativo", "aplicação", "aplicacion", "aplicación", "site",
+             *(f"{n} {a}" for n in ("app", "aplicativo") for a in ("da", "das", "do", "dos")))
+    + ")"
+)
+# "o minhas economias", "do meus gastos", "el mis gastos": artigo no singular antes de possessivo
+# no plural não é a frase comum (que pede "as/dos/los"); só pode ser o nome do app.
+_PLURAL_POSSESSIVES = {"minhas", "meus", "mis"}
+_ARTICLE_MISMATCH = _after("o", "do", "no", "ao", "pelo", "um", "el", "del")
+
+
+def _proper_noun_alts(term):
+    """Grafias de nome próprio de um termo genérico: 'Minhas Economias' e 'MINHAS ECONOMIAS'.
+
+    Palavra única: só a forma Capitalizada e só no meio da frase (início de frase é
+    "Era bom", "All good"); a forma toda em maiúsculas só vale para palavras de 5+ letras.
+    Frase: também em qualquer caixa quando o contexto (`_APP_CONTEXT`, `_ARTICLE_MISMATCH`)
+    indica que é o nome do app. Esses contextos usam lookbehind, então o prefixo é mantido.
+    """
+    words = term.split(" ")
+    sep = _ACCENTS[" "]
+    title = sep.join("".join(_char_class(c, i == 0) for i, c in enumerate(w)) for w in words)
+    upper = sep.join("".join(_char_class(c, True) for c in w) for w in words)
+    if len(words) == 1:
+        alts = [_MID_SENTENCE + title]
+        if len(term) >= 5:
+            alts.append(_MID_SENTENCE + upper)
+        return alts
+    contexts = [_APP_CONTEXT] + ([_ARTICLE_MISMATCH] if words[0] in _PLURAL_POSSESSIVES else [])
+    anycase = sep.join("".join(_ACCENTS.get(c, re.escape(c)) for c in w) for w in words)
+    # Só a 1ª palavra Capitalizada ("Minhas economias, por exemplo"): censura a mais é aceitável.
+    first_cap = _char_class(words[0][0], True) + "(?i:" + anycase[len(_ACCENTS.get(words[0][0], re.escape(words[0][0]))):] + ")"
+    return [title, upper, first_cap, "(?:" + "|".join(contexts) + ")(?i:" + anycase + ")"]
+
+
 def brand_regex(terms):
-    """Uma regex (sem diferenciar maiúsculas e acentos) com as marcas, palavra inteira."""
-    terms = sorted({t for t in terms if t and len(t) >= 4 and t not in GENERIC_BRANDS}, key=len, reverse=True)
-    if not terms:
-        return None
-    alts = ["".join(_ACCENTS.get(ch, re.escape(ch)) for ch in t) for t in terms]
-    return re.compile(r"(?i)(?<![\w])(?:" + "|".join(alts) + r")(?![\w])")
+    """Regex única com as marcas, palavra inteira.
+
+    Marcas distintivas (4+ letras): sem diferenciar maiúsculas e acentos. Marcas genéricas
+    (`GENERIC_BRANDS`) e com menos de 4 letras: só em grafia de nome próprio (Capitalizada ou
+    MAIÚSCULAS, diferenciando maiúsculas), para não destruir palavras comuns.
+    """
+    terms = {t for t in terms if t}
+    loose = sorted({t for t in terms if len(t) >= 4 and t not in GENERIC_BRANDS}, key=len, reverse=True)
+    strict = sorted({t for t in terms if t not in loose}, key=len, reverse=True)
+    parts = []
+    if loose:
+        alts = ["".join(_ACCENTS.get(ch, re.escape(ch)) for ch in t) for t in loose]
+        parts.append(r"(?i:(?<![\w])(?:" + "|".join(alts) + r")(?![\w]))")
+    strict_alts = [alt for t in strict for alt in _proper_noun_alts(t)]
+    if strict_alts:
+        parts.append(r"(?<![\w])(?:" + "|".join(a for a in strict_alts) + r")(?![\w])")
+    return re.compile("|".join(parts)) if parts else None
 
 
 def redact_brands(texts, pattern, counters=None):
