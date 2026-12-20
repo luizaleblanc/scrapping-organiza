@@ -1,0 +1,16 @@
+\section{Fundamentação e Trabalhos Relacionados}
+\label{sec:fundamentacao}
+
+\subsection{Padrões enganosos e sua organização}
+
+\textcite{gray2018} caracterizam os padrões enganosos como escolhas de design que exploram o comportamento dos usuários em prejuízo dos próprios usuários e organizam exemplos dessas práticas em cinco estratégias (\textit{nagging}, \textit{obstruction}, \textit{sneaking}, \textit{interface interference} e \textit{forced action}). \textcite{mathur2019} levaram a discussão à medição em larga escala ao examinar sites de comércio eletrônico, documentando a presença dessas práticas em escala. A ontologia de \textcite{gray2024} organiza esse conhecimento em três níveis: estratégias de nível alto (\textit{Obstruction}, \textit{Sneaking}, \textit{Interface Interference}, \textit{Forced Action} e \textit{Social Engineering}), táticas de nível meso, que descrevem o ângulo de ataque, e execuções de nível baixo, situadas na interface. Neste estudo, a ontologia é o referencial dedutivo da codificação (Seção~\ref{sec:metodologia}), o que torna os achados comparáveis a outros trabalhos que a adotem.
+
+\subsection{Padrões enganosos em finanças}
+
+No domínio financeiro, \textcite{rakovic2023} exploram o design enganoso em aplicativos de investimento. Aplicativos de orçamento e controle de gastos diferem desse caso: não movimentam o patrimônio do usuário, mas dependem de assinaturas, planos pagos e publicidade, e acompanham o usuário no momento em que ele registra e revisa suas decisões financeiras. Como a vulnerabilidade financeira amplia o dano de cobranças pouco transparentes (Seção~\ref{sec:introducao}), o relato dos próprios usuários é uma fonte relevante para entender como essas práticas aparecem nesse tipo de aplicativo.
+
+\subsection{Mineração de avaliações de aplicativos}
+
+A mineração de avaliações das lojas de aplicativos é uma linha consolidada, revisada sistematicamente por \textcite{gencnayebi2017}. O protocolo que adaptamos é o de \textcite{alsebayel2025}, que usam avaliações críticas, modelagem de tópicos e análise temática com codificação dedutiva para estudar práticas enganosas em aplicativos de saúde feminina. A Seção~\ref{sec:metodologia} descreve o protocolo e lista, na Tabela~\ref{tab:adaptacoes}, as adaptações feitas para o domínio de finanças pessoais e para o corpus multilíngue.
+
+Avaliações têm limites como evidência: refletem a percepção do usuário, não a intenção do designer, e uma reclamação sobre cancelamento pode decorrer de falha técnica ou de erro do usuário. Por isso, a codificação distingue relatos com descrição suficiente de uma prática daqueles em que o texto não permite essa distinção (Seção~\ref{sec:metodologia}), e a discussão trata os resultados como percepções de usuários.
