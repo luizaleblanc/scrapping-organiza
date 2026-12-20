@@ -47,6 +47,19 @@ def sample_apps(store, eligible_key, key_col, both_col, category_col, prefix, bo
     return out
 
 
+def write_funil():
+    """Grava data/publico/funil.json com as métricas do funil, sem as chaves por máscara de app.
+    Roda sozinho com `--so-funil`, sem regerar os códigos opacos das amostras."""
+    m = json.loads(C.PATHS["metrics"].read_text(encoding="utf-8"))
+    def strip(d):
+        if isinstance(d, dict):
+            return {k: strip(v) for k, v in d.items()
+                    if not (k.endswith("_by_app_mask") or k.startswith("source_by_app"))}
+        return d
+    PUB.mkdir(parents=True, exist_ok=True)
+    (PUB / "funil.json").write_text(json.dumps(strip(m), ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def main():
     PUB.mkdir(parents=True, exist_ok=True)
     both = pd.read_csv(C.PATHS["both_stores"], encoding="utf-8-sig")
@@ -64,17 +77,15 @@ def main():
     # Reviews críticas: copia as versões redigidas (já sem dados do avaliador e sem hora)
     # As críticas públicas (em tabelas pequenas por país, loja e app) são geradas pelo 08b.
 
-    m = json.loads(C.PATHS["metrics"].read_text(encoding="utf-8"))
-    def strip(d):
-        if isinstance(d, dict):
-            return {k: strip(v) for k, v in d.items()
-                    if not (k.endswith("_by_app_mask") or k.startswith("source_by_app"))}
-        return d
-    (PUB / "funil.json").write_text(json.dumps(strip(m), ensure_ascii=False, indent=2), encoding="utf-8")
+    write_funil()
     print(f"data/publico/: amostra GP={len(gp)} AS={len(a_s)} apps (resumo={int(amostra.apps.sum())})")
     for f in sorted(PUB.iterdir()):
         print("  ", f.name)
 
 
 if __name__ == "__main__":
-    main()
+    if "--so-funil" in sys.argv:
+        write_funil()
+        print("data/publico/funil.json atualizado")
+    else:
+        main()

@@ -13,7 +13,7 @@
     "hits": 170,
     "unique_apps": 147
   },
-  "updated_at": "2026-11-22T15:45:33.285533+00:00",
+  "updated_at": "2026-12-20T21:35:10.477889+00:00",
   "01_google_play_search": {
     "strings": {
       "S1": "finanças",
@@ -103,48 +103,36 @@
     "max_per_app": "all"
   },
   "07_ai_share": {
-    "ai_full": {
-      "rows": 223688,
-      "apps": 40,
-      "redactions": {
-        "email": 0,
-        "url": 0,
-        "cpf": 0,
-        "phone": 0,
-        "handle": 0
-      }
-    },
     "ai_critical": {
-      "rows": 19454,
+      "rows": 22316,
       "apps": 36,
       "redactions": {
         "email": 0,
         "url": 0,
         "cpf": 0,
         "phone": 0,
-        "handle": 0
-      }
-    },
-    "ai_as_full": {
-      "rows": 5467,
-      "apps": 38,
-      "redactions": {
-        "email": 0,
-        "url": 0,
-        "cpf": 0,
-        "phone": 0,
-        "handle": 0
+        "handle": 0,
+        "name": 2,
+        "app_brand": 624,
+        "other_brand": 1926,
+        "person_name": 193,
+        "place": 243
       }
     },
     "ai_as_critical": {
-      "rows": 1834,
+      "rows": 2020,
       "apps": 25,
       "redactions": {
         "email": 0,
         "url": 0,
         "cpf": 0,
         "phone": 0,
-        "handle": 0
+        "handle": 0,
+        "name": 1,
+        "app_brand": 80,
+        "other_brand": 273,
+        "place": 28,
+        "person_name": 38
       }
     }
   },
@@ -162,15 +150,1104 @@
     "incomplete_pages_last_run": []
   },
   "06_sentiment_google_play": {
-    "reviews_total": 223688,
-    "removed_by_score_gt_3": 189734,
-    "removed_by_positive_or_neutral_sentiment": 14500,
-    "critical_reviews": 19454
+    "preprocessing": {
+      "n0_collected": 223688,
+      "removed_empty": 158,
+      "removed_short_le_3_words": 67507,
+      "removed_exact_duplicates": 5739,
+      "n1_after_preprocessing": 150284
+    },
+    "sentiment_thresholds": {
+      "pt_en": "compound >= 0,05 pos; <= -0,05 neg; entre = neu",
+      "es": "rótulo pysentimiento"
+    },
+    "sentiment_distribution_all": {
+      "pos": {
+        "n": 102945,
+        "pct": 68.5
+      },
+      "neu": {
+        "n": 15804,
+        "pct": 10.52
+      },
+      "neg": {
+        "n": 31535,
+        "pct": 20.98
+      }
+    },
+    "filter_rule": "interseção: nota <= 3 E sentimento neg/neu",
+    "stars_only_le_3": 31507,
+    "removed_by_score_gt_3": 118777,
+    "removed_by_positive_sentiment": 9191,
+    "critical_reviews": 22316,
+    "manual_check_sample": {
+      "seed": 42,
+      "critical": 100,
+      "removed_positive": 100
+    }
   },
   "06_sentiment_app_store": {
-    "reviews_total": 5467,
-    "removed_by_score_gt_3": 2851,
-    "removed_by_positive_or_neutral_sentiment": 782,
-    "critical_reviews": 1834
+    "preprocessing": {
+      "n0_collected": 5467,
+      "removed_empty": 0,
+      "removed_short_le_3_words": 315,
+      "removed_exact_duplicates": 16,
+      "n1_after_preprocessing": 5136
+    },
+    "sentiment_thresholds": {
+      "pt_en": "compound >= 0,05 pos; <= -0,05 neg; entre = neu",
+      "es": "rótulo pysentimiento"
+    },
+    "sentiment_distribution_all": {
+      "pos": {
+        "n": 2584,
+        "pct": 50.31
+      },
+      "neu": {
+        "n": 385,
+        "pct": 7.5
+      },
+      "neg": {
+        "n": 2167,
+        "pct": 42.19
+      }
+    },
+    "filter_rule": "interseção: nota <= 3 E sentimento neg/neu",
+    "stars_only_le_3": 2595,
+    "removed_by_score_gt_3": 2541,
+    "removed_by_positive_sentiment": 575,
+    "critical_reviews": 2020,
+    "manual_check_sample": {
+      "seed": 42,
+      "critical": 100,
+      "removed_positive": 100
+    }
+  },
+  "09_outros_idiomas": {
+    "review_cap": 500,
+    "por_mercado": {
+      "us": {
+        "amostra_com_reviews_nas_duas_lojas": 18,
+        "apps_nas_duas_lojas_na_busca": 25,
+        "apps_novos": 22
+      },
+      "es": {
+        "amostra_com_reviews_nas_duas_lojas": 15,
+        "apps_nas_duas_lojas_na_busca": 12,
+        "apps_novos": 5
+      },
+      "mx": {
+        "amostra_com_reviews_nas_duas_lojas": 14,
+        "apps_nas_duas_lojas_na_busca": 16,
+        "apps_novos": 9
+      }
+    },
+    "apps_novos_unicos": 30
+  },
+  "09b_amostras_outros_idiomas": {
+    "us": {
+      "elegiveis_nas_duas_lojas": 25,
+      "removidos_na_validacao": 1,
+      "total": 24
+    },
+    "es": {
+      "elegiveis_nas_duas_lojas": 12,
+      "removidos_na_validacao": 1,
+      "total": 11
+    },
+    "mx": {
+      "elegiveis_nas_duas_lojas": 16,
+      "removidos_na_validacao": 2,
+      "total": 14
+    }
+  },
+  "10_pastas_por_pais": {
+    "brasil": {
+      "apps": 40,
+      "criticas": 24336
+    },
+    "estados_unidos": {
+      "apps": 24,
+      "criticas": 13586
+    },
+    "espanha": {
+      "apps": 11,
+      "criticas": 6587
+    },
+    "mexico": {
+      "apps": 14,
+      "criticas": 7254
+    },
+    "apps_em_varios_paises": 12
+  },
+  "08b_publico_criticas": {
+    "brasil/google_play": {
+      "criticas": 22316,
+      "apps": 36,
+      "arquivos": 47
+    },
+    "brasil/app_store": {
+      "criticas": 2020,
+      "apps": 25,
+      "arquivos": 25
+    },
+    "estados_unidos/google_play": {
+      "criticas": 12188,
+      "apps": 22,
+      "arquivos": 23
+    },
+    "estados_unidos/app_store": {
+      "criticas": 1398,
+      "apps": 20,
+      "arquivos": 20
+    },
+    "espanha/google_play": {
+      "criticas": 6305,
+      "apps": 11,
+      "arquivos": 13
+    },
+    "espanha/app_store": {
+      "criticas": 282,
+      "apps": 8,
+      "arquivos": 8
+    },
+    "mexico/google_play": {
+      "criticas": 6735,
+      "apps": 14,
+      "arquivos": 16
+    },
+    "mexico/app_store": {
+      "criticas": 519,
+      "apps": 11,
+      "arquivos": 11
+    }
+  },
+  "06b_manual_sentiment_check": {
+    "seed": 42,
+    "overall": {
+      "n": 100,
+      "errors": 40,
+      "error_rate_pct": 40.0
+    },
+    "false_positives_in_critical": {
+      "n": 50,
+      "errors": 6,
+      "error_rate_pct": 12.0
+    },
+    "false_negatives_in_removed_positive": {
+      "n": 50,
+      "errors": 34,
+      "error_rate_pct": 68.0
+    },
+    "by_language": {
+      "en": {
+        "n": 33,
+        "errors": 17,
+        "error_rate_pct": 51.52
+      },
+      "es": {
+        "n": 33,
+        "errors": 12,
+        "error_rate_pct": 36.36
+      },
+      "pt": {
+        "n": 34,
+        "errors": 11,
+        "error_rate_pct": 32.35
+      }
+    },
+    "by_store": {
+      "app_store": {
+        "n": 30,
+        "errors": 14,
+        "error_rate_pct": 46.67
+      },
+      "google_play": {
+        "n": 70,
+        "errors": 26,
+        "error_rate_pct": 37.14
+      }
+    }
+  },
+  "11_bertopic_pt": {
+    "mode": "por_idioma",
+    "group": "pt",
+    "markets": [
+      "br"
+    ],
+    "stores": [
+      "app_store",
+      "google_play"
+    ],
+    "n_raw_redacted": 24336,
+    "removed_cross_market_duplicates": 0,
+    "removed_empty_after_marker_strip": 1,
+    "n_input": 24335,
+    "n_topics": 116,
+    "n_outliers": 13824,
+    "pct_outliers": 56.81,
+    "n3_after_outliers": 10511,
+    "small_clusters_lt_15": {
+      "count": 0,
+      "reviews": 0,
+      "mean_c_v": null
+    },
+    "n4_after_small_clusters": 10511,
+    "n_topics_ge_15": 116,
+    "c_v_mean_all_topics": 0.4689,
+    "c_v_median_all_topics": 0.4536,
+    "c_v_mean_topics_ge_15": 0.4689,
+    "c_v_min": 0.1764,
+    "c_v_max": 0.8289,
+    "c_v_backend": "roder2015_numpy",
+    "html_visualizations": {
+      "intertopic_map": true,
+      "similarity_matrix": true
+    },
+    "hyperparameters": {
+      "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+      "umap": {
+        "n_neighbors": 15,
+        "n_components": 5,
+        "min_dist": 0.0,
+        "metric": "cosine",
+        "random_state": 42
+      },
+      "hdbscan": {
+        "min_cluster_size": 15,
+        "min_samples": null,
+        "metric": "euclidean",
+        "cluster_selection_method": "eom",
+        "prediction_data": true
+      },
+      "vectorizer": {
+        "stop_words_lang": "pt",
+        "stop_words_count": 196,
+        "token_pattern": "(?u)\\b[a-zA-ZáéíóúâêôãõçñÁÉÍÓÚÂÊÔÃÕÇÑ]{2,}\\b"
+      },
+      "top_n_words": 10,
+      "nr_topics": null,
+      "seed": 42
+    },
+    "versions": {
+      "python": "3.14.4",
+      "bertopic": "0.17.4",
+      "umap-learn": "0.6.0",
+      "hdbscan": "0.8.44",
+      "sentence-transformers": "6.3.0",
+      "scikit-learn": "1.9.1",
+      "gensim": "not_installed",
+      "plotly": "7.2.0",
+      "numpy": "2.5.5"
+    }
+  },
+  "11_bertopic_en": {
+    "mode": "por_idioma",
+    "group": "en",
+    "markets": [
+      "us"
+    ],
+    "stores": [
+      "app_store",
+      "google_play"
+    ],
+    "n_raw_redacted": 13586,
+    "removed_cross_market_duplicates": 0,
+    "removed_empty_after_marker_strip": 0,
+    "n_input": 13586,
+    "n_topics": 98,
+    "n_outliers": 6526,
+    "pct_outliers": 48.03,
+    "n3_after_outliers": 7060,
+    "small_clusters_lt_15": {
+      "count": 0,
+      "reviews": 0,
+      "mean_c_v": null
+    },
+    "n4_after_small_clusters": 7060,
+    "n_topics_ge_15": 98,
+    "c_v_mean_all_topics": 0.4664,
+    "c_v_median_all_topics": 0.4305,
+    "c_v_mean_topics_ge_15": 0.4664,
+    "c_v_min": 0.1744,
+    "c_v_max": 0.9489,
+    "c_v_backend": "roder2015_numpy",
+    "html_visualizations": {
+      "intertopic_map": true,
+      "similarity_matrix": true
+    },
+    "hyperparameters": {
+      "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+      "umap": {
+        "n_neighbors": 15,
+        "n_components": 5,
+        "min_dist": 0.0,
+        "metric": "cosine",
+        "random_state": 42
+      },
+      "hdbscan": {
+        "min_cluster_size": 15,
+        "min_samples": null,
+        "metric": "euclidean",
+        "cluster_selection_method": "eom",
+        "prediction_data": true
+      },
+      "vectorizer": {
+        "stop_words_lang": "en",
+        "stop_words_count": 157,
+        "token_pattern": "(?u)\\b[a-zA-ZáéíóúâêôãõçñÁÉÍÓÚÂÊÔÃÕÇÑ]{2,}\\b"
+      },
+      "top_n_words": 10,
+      "nr_topics": null,
+      "seed": 42
+    },
+    "versions": {
+      "python": "3.14.4",
+      "bertopic": "0.17.4",
+      "umap-learn": "0.6.0",
+      "hdbscan": "0.8.44",
+      "sentence-transformers": "6.3.0",
+      "scikit-learn": "1.9.1",
+      "gensim": "not_installed",
+      "plotly": "7.2.0",
+      "numpy": "2.5.5"
+    }
+  },
+  "11_bertopic_es": {
+    "mode": "por_idioma",
+    "group": "es",
+    "markets": [
+      "es",
+      "mx"
+    ],
+    "stores": [
+      "app_store",
+      "google_play"
+    ],
+    "n_raw_redacted": 13841,
+    "removed_cross_market_duplicates": 6300,
+    "removed_empty_after_marker_strip": 0,
+    "n_input": 7541,
+    "n_topics": 46,
+    "n_outliers": 2875,
+    "pct_outliers": 38.12,
+    "n3_after_outliers": 4666,
+    "small_clusters_lt_15": {
+      "count": 0,
+      "reviews": 0,
+      "mean_c_v": null
+    },
+    "n4_after_small_clusters": 4666,
+    "n_topics_ge_15": 46,
+    "c_v_mean_all_topics": 0.4594,
+    "c_v_median_all_topics": 0.4396,
+    "c_v_mean_topics_ge_15": 0.4594,
+    "c_v_min": 0.2077,
+    "c_v_max": 0.9692,
+    "c_v_backend": "roder2015_numpy",
+    "html_visualizations": {
+      "intertopic_map": true,
+      "similarity_matrix": true
+    },
+    "hyperparameters": {
+      "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+      "umap": {
+        "n_neighbors": 15,
+        "n_components": 5,
+        "min_dist": 0.0,
+        "metric": "cosine",
+        "random_state": 42
+      },
+      "hdbscan": {
+        "min_cluster_size": 15,
+        "min_samples": null,
+        "metric": "euclidean",
+        "cluster_selection_method": "eom",
+        "prediction_data": true
+      },
+      "vectorizer": {
+        "stop_words_lang": "es",
+        "stop_words_count": 180,
+        "token_pattern": "(?u)\\b[a-zA-ZáéíóúâêôãõçñÁÉÍÓÚÂÊÔÃÕÇÑ]{2,}\\b"
+      },
+      "top_n_words": 10,
+      "nr_topics": null,
+      "seed": 42
+    },
+    "versions": {
+      "python": "3.14.4",
+      "bertopic": "0.17.4",
+      "umap-learn": "0.6.0",
+      "hdbscan": "0.8.44",
+      "sentence-transformers": "6.3.0",
+      "scikit-learn": "1.9.1",
+      "gensim": "not_installed",
+      "plotly": "7.2.0",
+      "numpy": "2.5.5"
+    }
+  },
+  "12_triage_etapa4": {
+    "recorte": "Recorte A — Dark UX estrito (Alsebayel et al., 2025)",
+    "exclusion_categories": [
+      "bugs_sincronizacao",
+      "usabilidade_funcionalidades",
+      "nao_informativas",
+      "outros_idiomas",
+      "fora_de_escopo"
+    ],
+    "total": {
+      "n4_before_triage": 22237,
+      "topics_total": 260,
+      "topics_kept": 63,
+      "topics_excluded": 197,
+      "reviews_excluded": 16584,
+      "excluded_by_category": {
+        "bugs_sincronizacao": {
+          "topics": 122,
+          "reviews": 11298
+        },
+        "usabilidade_funcionalidades": {
+          "topics": 60,
+          "reviews": 3846
+        },
+        "nao_informativas": {
+          "topics": 14,
+          "reviews": 1415
+        },
+        "outros_idiomas": {
+          "topics": 0,
+          "reviews": 0
+        },
+        "fora_de_escopo": {
+          "topics": 1,
+          "reviews": 25
+        }
+      },
+      "n5_final": 5653
+    },
+    "by_language": {
+      "pt": {
+        "n4_before_triage": 10511,
+        "topics_total": 116,
+        "topics_kept": 29,
+        "topics_excluded": 87,
+        "reviews_excluded": 7917,
+        "excluded_by_category": {
+          "bugs_sincronizacao": {
+            "topics": 55,
+            "reviews": 5851
+          },
+          "usabilidade_funcionalidades": {
+            "topics": 24,
+            "reviews": 1359
+          },
+          "nao_informativas": {
+            "topics": 8,
+            "reviews": 707
+          },
+          "outros_idiomas": {
+            "topics": 0,
+            "reviews": 0
+          },
+          "fora_de_escopo": {
+            "topics": 0,
+            "reviews": 0
+          }
+        },
+        "n5_final": 2594
+      },
+      "en": {
+        "n4_before_triage": 7060,
+        "topics_total": 98,
+        "topics_kept": 21,
+        "topics_excluded": 77,
+        "reviews_excluded": 5057,
+        "excluded_by_category": {
+          "bugs_sincronizacao": {
+            "topics": 48,
+            "reviews": 3003
+          },
+          "usabilidade_funcionalidades": {
+            "topics": 23,
+            "reviews": 1578
+          },
+          "nao_informativas": {
+            "topics": 5,
+            "reviews": 451
+          },
+          "outros_idiomas": {
+            "topics": 0,
+            "reviews": 0
+          },
+          "fora_de_escopo": {
+            "topics": 1,
+            "reviews": 25
+          }
+        },
+        "n5_final": 2003
+      },
+      "es": {
+        "n4_before_triage": 4666,
+        "topics_total": 46,
+        "topics_kept": 13,
+        "topics_excluded": 33,
+        "reviews_excluded": 3610,
+        "excluded_by_category": {
+          "bugs_sincronizacao": {
+            "topics": 19,
+            "reviews": 2444
+          },
+          "usabilidade_funcionalidades": {
+            "topics": 13,
+            "reviews": 909
+          },
+          "nao_informativas": {
+            "topics": 1,
+            "reviews": 257
+          },
+          "outros_idiomas": {
+            "topics": 0,
+            "reviews": 0
+          },
+          "fora_de_escopo": {
+            "topics": 0,
+            "reviews": 0
+          }
+        },
+        "n5_final": 1056
+      }
+    }
+  },
+  "13_etapa5_prepare": {
+    "seed": 42,
+    "n5_total": 5653,
+    "dossier_topics": 63,
+    "dossier_by_language": {
+      "pt": 29,
+      "en": 21,
+      "es": 13
+    },
+    "sample_reviews": 315,
+    "sample_per_topic": 5,
+    "sample_by_language": {
+      "pt": 145,
+      "en": 105,
+      "es": 65
+    },
+    "sample_by_store": {
+      "google_play": 187,
+      "app_store": 128
+    },
+    "second_rater_topics": 15,
+    "second_rater_reviews": 78
+  },
+  "13_thematic_analysis_etapa5": {
+    "referencial_dedutivo": "Gray et al. (2024) — An Ontology of Dark Patterns Knowledge (CHI '24)",
+    "n5_total": 5653,
+    "topics_total_n5": 63,
+    "topics_mapped_explicit": 50,
+    "topics_insufficient_evidence": 10,
+    "topics_not_dark_pattern": 3,
+    "corpus_reviews_in_explicit_topics": 4555,
+    "corpus_pct_in_explicit_topics": 80.58,
+    "corpus_reviews_in_insufficient_topics": 746,
+    "corpus_pct_in_insufficient_topics": 13.2,
+    "corpus_reviews_in_not_dark_pattern_topics": 352,
+    "corpus_pct_in_not_dark_pattern_topics": 6.23,
+    "explicit_topics_by_language": {
+      "pt": {
+        "topics": 22,
+        "reviews": 2116
+      },
+      "en": {
+        "topics": 16,
+        "reviews": 1409
+      },
+      "es": {
+        "topics": 12,
+        "reviews": 1030
+      }
+    },
+    "apps_in_explicit_topics": 48,
+    "sample_evaluation_audit": {
+      "n_sample": 315,
+      "explicit": 150,
+      "pct_explicit": 47.62,
+      "insufficient_evidence": 54,
+      "pct_insufficient": 17.14,
+      "not_a_dark_pattern": 111,
+      "pct_not_dark_pattern": 35.24,
+      "by_language": {
+        "en": {
+          "explicit": 49,
+          "not_a_dark_pattern": 38,
+          "insufficient_evidence": 18
+        },
+        "es": {
+          "explicit": 32,
+          "not_a_dark_pattern": 20,
+          "insufficient_evidence": 13
+        },
+        "pt": {
+          "explicit": 69,
+          "not_a_dark_pattern": 53,
+          "insufficient_evidence": 23
+        }
+      },
+      "by_gray_high": {
+        "Forced Action": 76,
+        "Sneaking": 46,
+        "Obstruction": 24,
+        "Interface Interference": 4
+      },
+      "by_gray_meso": {
+        "Bait and Switch": 28,
+        "Roach Motel": 24,
+        "Forced Continuity": 22,
+        "Gamification": 20,
+        "Nagging": 19,
+        "Forced Communication or Disclosure": 12,
+        "(De)contextualizing Cues": 11,
+        "Hiding Information": 7,
+        "Forced Registration": 2,
+        "Bad Defaults": 2,
+        "Manipulating Choice Architecture": 1,
+        "Feedforward Ambiguity": 1,
+        "Attention Capture": 1
+      },
+      "by_gray_low": {
+        "(apenas Meso-Level)": 79,
+        "Privacy Zuckering": 12,
+        "Grinding": 11,
+        "Immortal Accounts": 10,
+        "Conflicting Information": 9,
+        "Pay-to-Play": 9,
+        "Dead End": 8,
+        "Drip Pricing, Hidden Costs, or Partitioned Pricing": 7,
+        "Information without Context": 2,
+        "Disguised Ad": 1,
+        "Pressured Selling": 1,
+        "Auto-Play": 1
+      }
+    },
+    "themes_count": 4,
+    "themes": [
+      {
+        "tema": "T2_falsa_gratuidade_paywall_bait_switch",
+        "codigos_indutivos": "anunciado como gratuito; cadastro só na versão paga; versão gratuita limitada; cobrança revelada após cadastro completo; funções essenciais pagas; divulgado como grátis mas pago; fim da versão gratuita; remoção de backup gratuito; indução à nuvem paga; falhas de backup; encerramento abrupto da versão gratuita; trial pago obrigatório",
+        "estrategias_gray": "Forced Action > Gamification > Pay-to-Play; Sneaking > Bait and Switch; Sneaking > Hiding Information > Drip Pricing, Hidden Costs, or Partitioned Pricing",
+        "n_topicos": 22,
+        "n_avaliacoes": 1733,
+        "pct_n5": 30.66,
+        "n_amostra_explicita": 50,
+        "pct_amostra_explicita": 15.87,
+        "n_apps": 40,
+        "exemplo_citacao_tag": "[T19, R01870]"
+      },
+      {
+        "tema": "T1_armadilhas_assinatura_cancelamento",
+        "codigos_indutivos": "ausência de link de cancelamento; trial não cancelável; cobrança após desuso; reembolso inacessível; cobrança após cancelamento; renovação automática sem resposta; arrependimento obstruído; bloqueio após 15 dias; cobrança dentro do trial; cobrança no cartão após cancelamento; cancelamento impossível; cobrança no trial mesmo após cancelar",
+        "estrategias_gray": "Forced Action > Forced Continuity; Obstruction > Roach Motel; Obstruction > Roach Motel > Dead End; Sneaking > (De)contextualizing Cues > Information without Context; Sneaking > Bait and Switch",
+        "n_topicos": 12,
+        "n_avaliacoes": 1337,
+        "pct_n5": 23.65,
+        "n_amostra_explicita": 42,
+        "pct_amostra_explicita": 13.33,
+        "n_apps": 37,
+        "exemplo_citacao_tag": "[T3, R00140]"
+      },
+      {
+        "tema": "T3_publicidade_intrusiva_condicionada",
+        "codigos_indutivos": "anúncio a cada ação; anúncio para lançar despesa redireciona a planos; anúncios longos não puláveis; anúncio obrigatório para transação não abre; propaganda no plano pago; anúncio disfarçado de conteúdo; bombardeio de propagandas; banners que não fecham; propaganda mesmo pagando; anúncios em tela cheia; anúncio a cada registro; anúncio para registrar leva a pagamento",
+        "estrategias_gray": "Forced Action > Gamification > Grinding; Forced Action > Nagging; Sneaking > Bait and Switch",
+        "n_topicos": 10,
+        "n_avaliacoes": 1230,
+        "pct_n5": 21.76,
+        "n_amostra_explicita": 37,
+        "pct_amostra_explicita": 11.75,
+        "n_apps": 31,
+        "exemplo_citacao_tag": "[T10, R15122]"
+      },
+      {
+        "tema": "T4_privacidade_coleta_dados_exclusao_conta",
+        "codigos_indutivos": "coleta de CPF, nome da mãe e endereço; permissões invasivas condicionando uso; sem opção de excluir conta/dados; coleta de documentos; spam e ligações após uso; suspeita de venda de dados; exclusão de conta impossível; instruções ocultas; solicitação excessiva de informação e acesso; não permite excluir conta; ruído",
+        "estrategias_gray": "Forced Action > Forced Communication or Disclosure > Privacy Zuckering; Obstruction > Roach Motel > Immortal Accounts",
+        "n_topicos": 6,
+        "n_avaliacoes": 255,
+        "pct_n5": 4.51,
+        "n_amostra_explicita": 21,
+        "pct_amostra_explicita": 6.67,
+        "n_apps": 22,
+        "exemplo_citacao_tag": "[T52, R07180]"
+      }
+    ]
+  },
+  "07_ai_share_marcas": {
+    "ai_critical": {
+      "rows": 22316,
+      "redactions": {
+        "app_brand": 8
+      }
+    },
+    "ai_as_critical": {
+      "rows": 2020,
+      "redactions": {
+        "app_brand": 2
+      }
+    }
+  },
+  "14_results_etapa6": {
+    "n5": 5653,
+    "categorias": {
+      "T2_falsa_gratuidade_paywall_bait_switch": 1733,
+      "T1_armadilhas_assinatura_cancelamento": 1337,
+      "T3_publicidade_intrusiva_condicionada": 1230,
+      "insufficient_evidence": 746,
+      "not_a_dark_pattern": 352,
+      "T4_privacidade_coleta_dados_exclusao_conta": 255
+    },
+    "sentimento_n1": {
+      "n1": 201087,
+      "n2": 51763,
+      "pct_n2_de_n1": 25.74,
+      "pos": {
+        "n": 122924,
+        "pct": 61.13
+      },
+      "neu": {
+        "n": 24660,
+        "pct": 12.26
+      },
+      "neg": {
+        "n": 53503,
+        "pct": 26.61
+      }
+    },
+    "pct_n5_de_n2": 10.92,
+    "contexto_estrelas": {
+      "T1_armadilhas_assinatura_cancelamento": {
+        "n": 1337,
+        "media_estrelas": 1.4,
+        "pct_1_estrela": 72.77,
+        "pct_ate_2_estrelas": 86.84
+      },
+      "T2_falsa_gratuidade_paywall_bait_switch": {
+        "n": 1733,
+        "media_estrelas": 1.66,
+        "pct_1_estrela": 58.4,
+        "pct_ate_2_estrelas": 76.0
+      },
+      "T3_publicidade_intrusiva_condicionada": {
+        "n": 1230,
+        "media_estrelas": 1.57,
+        "pct_1_estrela": 61.95,
+        "pct_ate_2_estrelas": 80.57
+      },
+      "T4_privacidade_coleta_dados_exclusao_conta": {
+        "n": 255,
+        "media_estrelas": 1.35,
+        "pct_1_estrela": 74.51,
+        "pct_ate_2_estrelas": 90.2
+      },
+      "insufficient_evidence": {
+        "n": 746,
+        "media_estrelas": 1.55,
+        "pct_1_estrela": 64.08,
+        "pct_ate_2_estrelas": 81.37
+      },
+      "not_a_dark_pattern": {
+        "n": 352,
+        "media_estrelas": 1.58,
+        "pct_1_estrela": 61.36,
+        "pct_ate_2_estrelas": 80.97
+      },
+      "N5": {
+        "n": 5653,
+        "media_estrelas": 1.55,
+        "pct_1_estrela": 64.23,
+        "pct_ate_2_estrelas": 81.21
+      },
+      "por_loja": {
+        "google_play": 5095,
+        "app_store": 558
+      },
+      "por_idioma": {
+        "pt": 2594,
+        "en": 2003,
+        "es": 1056
+      }
+    },
+    "temas_por_mercado": {
+      "br": {
+        "T2_falsa_gratuidade_paywall_bait_switch": 744,
+        "T1_armadilhas_assinatura_cancelamento": 838,
+        "T3_publicidade_intrusiva_condicionada": 450,
+        "T4_privacidade_coleta_dados_exclusao_conta": 84,
+        "insufficient_evidence": 454,
+        "not_a_dark_pattern": 24
+      },
+      "us": {
+        "T2_falsa_gratuidade_paywall_bait_switch": 360,
+        "T1_armadilhas_assinatura_cancelamento": 360,
+        "T3_publicidade_intrusiva_condicionada": 541,
+        "T4_privacidade_coleta_dados_exclusao_conta": 148,
+        "insufficient_evidence": 266,
+        "not_a_dark_pattern": 328
+      },
+      "es": {
+        "T2_falsa_gratuidade_paywall_bait_switch": 522,
+        "T1_armadilhas_assinatura_cancelamento": 110,
+        "T3_publicidade_intrusiva_condicionada": 222,
+        "T4_privacidade_coleta_dados_exclusao_conta": 20,
+        "insufficient_evidence": 22,
+        "not_a_dark_pattern": 0
+      },
+      "mx": {
+        "T2_falsa_gratuidade_paywall_bait_switch": 107,
+        "T1_armadilhas_assinatura_cancelamento": 29,
+        "T3_publicidade_intrusiva_condicionada": 17,
+        "T4_privacidade_coleta_dados_exclusao_conta": 3,
+        "insufficient_evidence": 4,
+        "not_a_dark_pattern": 0
+      }
+    },
+    "apps": {
+      "apps_com_mapeadas": 48,
+      "mapeadas_total": 4555,
+      "top1": {
+        "app": "APP_026",
+        "n": 1725,
+        "pct": 37.87
+      },
+      "top3_pct": 51.66,
+      "top5_pct": 64.0,
+      "top10_pct": 80.09,
+      "mediana_mapeadas_por_app": 22.5,
+      "apps_com_menos_de_20": 23,
+      "app_dominante_por_tema": {
+        "T2_falsa_gratuidade_paywall_bait_switch": {
+          "app": "APP_026",
+          "pct_do_tema": 34.22
+        },
+        "T1_armadilhas_assinatura_cancelamento": {
+          "app": "APP_026",
+          "pct_do_tema": 35.38
+        },
+        "T3_publicidade_intrusiva_condicionada": {
+          "app": "APP_026",
+          "pct_do_tema": 48.46
+        },
+        "T4_privacidade_coleta_dados_exclusao_conta": {
+          "app": "APP_026",
+          "pct_do_tema": 24.71
+        }
+      },
+      "sensibilidade_sem_maior_app": [
+        {
+          "tema": "T2_falsa_gratuidade_paywall_bait_switch",
+          "n": 1733,
+          "pct": 38.05,
+          "n_sem_maior": 1140,
+          "pct_sem_maior": 40.28
+        },
+        {
+          "tema": "T1_armadilhas_assinatura_cancelamento",
+          "n": 1337,
+          "pct": 29.35,
+          "n_sem_maior": 864,
+          "pct_sem_maior": 30.53
+        },
+        {
+          "tema": "T3_publicidade_intrusiva_condicionada",
+          "n": 1230,
+          "pct": 27.0,
+          "n_sem_maior": 634,
+          "pct_sem_maior": 22.4
+        },
+        {
+          "tema": "T4_privacidade_coleta_dados_exclusao_conta",
+          "n": 255,
+          "pct": 5.6,
+          "n_sem_maior": 192,
+          "pct_sem_maior": 6.78
+        }
+      ],
+      "pct_mapeadas_do_n5_do_maior_app": 86.77
+    },
+    "amostra_codificada": {
+      "explicit": 150,
+      "tema_por_estrategia": {
+        "T2_falsa_gratuidade_paywall_bait_switch": {
+          "Forced Action": 10,
+          "Sneaking": 38,
+          "Obstruction": 0,
+          "Interface Interference": 2
+        },
+        "T1_armadilhas_assinatura_cancelamento": {
+          "Forced Action": 23,
+          "Sneaking": 2,
+          "Obstruction": 15,
+          "Interface Interference": 2
+        },
+        "T3_publicidade_intrusiva_condicionada": {
+          "Forced Action": 31,
+          "Sneaking": 6,
+          "Obstruction": 0,
+          "Interface Interference": 0
+        },
+        "T4_privacidade_coleta_dados_exclusao_conta": {
+          "Forced Action": 12,
+          "Sneaking": 0,
+          "Obstruction": 9,
+          "Interface Interference": 0
+        }
+      },
+      "meso_por_tema": {
+        "T2_falsa_gratuidade_paywall_bait_switch": {
+          "Bait and Switch": 21,
+          "(De)contextualizing Cues": 10,
+          "Gamification": 9,
+          "Hiding Information": 7,
+          "Forced Registration": 1,
+          "Manipulating Choice Architecture": 1,
+          "Bad Defaults": 1
+        },
+        "T1_armadilhas_assinatura_cancelamento": {
+          "Forced Continuity": 22,
+          "Roach Motel": 15,
+          "(De)contextualizing Cues": 1,
+          "Bad Defaults": 1,
+          "Forced Registration": 1,
+          "Feedforward Ambiguity": 1,
+          "Bait and Switch": 1
+        },
+        "T3_publicidade_intrusiva_condicionada": {
+          "Nagging": 19,
+          "Gamification": 11,
+          "Bait and Switch": 6,
+          "Attention Capture": 1
+        },
+        "T4_privacidade_coleta_dados_exclusao_conta": {
+          "Forced Communication or Disclosure": 12,
+          "Roach Motel": 9
+        }
+      },
+      "codigos_mais_frequentes_por_tema": {
+        "T2_falsa_gratuidade_paywall_bait_switch": [
+          {
+            "codigo": "dito gratuito",
+            "n": 2
+          },
+          {
+            "codigo": "desconto anunciado não aplicado no pagamento",
+            "n": 1
+          },
+          {
+            "codigo": "pagamento para baixar seguido de nova assinatura",
+            "n": 1
+          },
+          {
+            "codigo": "pedidos repetidos de upgrade",
+            "n": 1
+          },
+          {
+            "codigo": "anunciado como gratuito",
+            "n": 1
+          },
+          {
+            "codigo": "cadastro de finanças só no pago",
+            "n": 1
+          }
+        ],
+        "T1_armadilhas_assinatura_cancelamento": [
+          {
+            "codigo": "cancelamento impossível",
+            "n": 3
+          },
+          {
+            "codigo": "cobrança após cancelamento",
+            "n": 3
+          },
+          {
+            "codigo": "reembolso negado",
+            "n": 2
+          },
+          {
+            "codigo": "cobrança antes do fim do trial",
+            "n": 2
+          },
+          {
+            "codigo": "ausência de link de cancelamento",
+            "n": 1
+          },
+          {
+            "codigo": "amarração contratual",
+            "n": 1
+          }
+        ],
+        "T3_publicidade_intrusiva_condicionada": [
+          {
+            "codigo": "anúncios no Premium",
+            "n": 2
+          },
+          {
+            "codigo": "vídeos de anúncio recorrentes",
+            "n": 1
+          },
+          {
+            "codigo": "anúncio a cada 2 minutos na versão gratuita",
+            "n": 1
+          },
+          {
+            "codigo": "anúncio obrigatório de 20 segundos",
+            "n": 1
+          },
+          {
+            "codigo": "anúncio para lançar despesa redireciona para Premium",
+            "n": 1
+          },
+          {
+            "codigo": "anúncio para lançar despesa redireciona para planos",
+            "n": 1
+          }
+        ],
+        "T4_privacidade_coleta_dados_exclusao_conta": [
+          {
+            "codigo": "não consegue excluir conta",
+            "n": 2
+          },
+          {
+            "codigo": "exclusão de conta falha",
+            "n": 1
+          },
+          {
+            "codigo": "cancelamento impossível no app",
+            "n": 1
+          },
+          {
+            "codigo": "coleta de todos os dados pessoais na entrada",
+            "n": 1
+          },
+          {
+            "codigo": "permissões invasivas condicionando uso",
+            "n": 1
+          },
+          {
+            "codigo": "exigência de CPF, endereço e cartão no cadastro",
+            "n": 1
+          }
+        ]
+      },
+      "confirmacao_individual_em_topicos_explicitos": {
+        "n_amostra_em_topicos_explicitos": 250,
+        "explicitas_individualmente": 141,
+        "pct": 56.4,
+        "por_idioma": {
+          "en": 57.5,
+          "es": 53.33,
+          "pt": 57.27
+        }
+      }
+    }
   }
 }
