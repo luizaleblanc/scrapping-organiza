@@ -313,21 +313,21 @@ def funnel_figure(n5):
 
 
 def themes_bar(df):
-    """Barras horizontais: % de N5 em cada tema e nas duas categorias sem padrão enganoso explícito."""
-    cats = THEME_IDS + ["insufficient_evidence", "not_a_dark_pattern"]
-    labels = [SHORT[t] for t in THEME_IDS] + ["Evidência insuficiente", "Não caracteriza padrão enganoso"]
+    """Barras horizontais: % de N5 em cada um dos quatro temas."""
+    cats = THEME_IDS
+    labels = [SHORT[t] for t in THEME_IDS]
     n = len(df)
     vals = [round(100 * int((df.categoria == c).sum()) / n, 2) for c in cats]
     ys = [f"c{i}" for i in range(len(cats))]
     lines = [GEN, r"\begin{figure}[htbp]", r"\centering", r"\begin{tikzpicture}",
-             r"\begin{axis}[xbar, width=0.7\textwidth, height=6cm, xmin=0, xmax=40, bar width=9pt,",
+             r"\begin{axis}[xbar, width=0.7\textwidth, height=4.6cm, xmin=0, xmax=40, bar width=11pt,",
              r"  symbolic y coords={" + ",".join(ys[::-1]) + r"}, ytick=data,",
              r"  yticklabels={" + ",".join("{" + l + "}" for l in labels[::-1]) + r"},",
              r"  yticklabel style={font=\scriptsize}, tick label style={font=\scriptsize}, xlabel={\% de $N_5$}, xlabel style={font=\small},",
              r"  nodes near coords, nodes near coords style={font=\scriptsize}, point meta=explicit symbolic, enlarge y limits=0.12]"]
     coords = " ".join(f"({v},{y}) [{br_pct(v, 2)}]" for v, y in zip(vals[::-1], ys[::-1]))
     lines += [r"\addplot[fill=blue!55, draw=none] coordinates {" + coords + "};", r"\end{axis}", r"\end{tikzpicture}",
-              r"\caption{Distribuição das " + br_int(n) + r" avaliações de $N_5$ pelos quatro temas e pelas categorias sem padrão enganoso explícito.}",
+              r"\caption{Distribuição das " + br_int(n) + r" avaliações de $N_5$ nos quatro temas, que somam " + br_pct(sum(vals), 2) + r"\%; as demais são de evidência insuficiente ou não caracterizam padrão enganoso.}",
               r"\label{fig:temas}", r"\end{figure}"]
     (TABELAS / "figura_temas.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

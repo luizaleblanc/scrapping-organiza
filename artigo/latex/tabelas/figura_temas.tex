@@ -2,14 +2,14 @@
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
-\begin{axis}[xbar, width=0.7\textwidth, height=6cm, xmin=0, xmax=40, bar width=9pt,
-  symbolic y coords={c5,c4,c3,c2,c1,c0}, ytick=data,
-  yticklabels={{Não caracteriza padrão enganoso},{Evidência insuficiente},{Dados sensíveis e conta presa},{Publicidade intrusiva},{Teste, renovação e cancelamento},{Falsa gratuidade e \textit{paywalls}}},
+\begin{axis}[xbar, width=0.7\textwidth, height=4.6cm, xmin=0, xmax=40, bar width=11pt,
+  symbolic y coords={c3,c2,c1,c0}, ytick=data,
+  yticklabels={{Dados sensíveis e conta presa},{Publicidade intrusiva},{Teste, renovação e cancelamento},{Falsa gratuidade e \textit{paywalls}}},
   yticklabel style={font=\scriptsize}, tick label style={font=\scriptsize}, xlabel={\% de $N_5$}, xlabel style={font=\small},
   nodes near coords, nodes near coords style={font=\scriptsize}, point meta=explicit symbolic, enlarge y limits=0.12]
-\addplot[fill=blue!55, draw=none] coordinates {(6.23,c5) [6{,}23] (13.2,c4) [13{,}20] (4.51,c3) [4{,}51] (21.76,c2) [21{,}76] (23.65,c1) [23{,}65] (30.66,c0) [30{,}66]};
+\addplot[fill=blue!55, draw=none] coordinates {(4.51,c3) [4{,}51] (21.76,c2) [21{,}76] (23.65,c1) [23{,}65] (30.66,c0) [30{,}66]};
 \end{axis}
 \end{tikzpicture}
-\caption{Distribuição das 5.653 avaliações de $N_5$ pelos quatro temas e pelas categorias sem padrão enganoso explícito.}
+\caption{Distribuição das 5.653 avaliações de $N_5$ nos quatro temas, que somam 80{,}58\%; as demais são de evidência insuficiente ou não caracterizam padrão enganoso.}
 \label{fig:temas}
 \end{figure}
