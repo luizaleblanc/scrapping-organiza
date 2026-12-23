@@ -56,7 +56,7 @@ Legenda: `[x]` feito · `[~]` parcial · `[ ]` falta. Cada item tem **(A)** aná
 - [x] (A) Exportar o corpus com `[T_ID, R_ID]` (`data/topicos/{pt,en,es}/corpus_final_N5.csv` e `data/topicos/corpus_final_N5_todos.csv`, `5.653` avaliações em `63` tópicos com `citacao_tag`, gerados por [src/12_triage_topics.py](../src/12_triage_topics.py) `--finalize`).
 - [~] (A) Codificação indutiva, depois dedutiva, e consolidação em equipe (codificação humana do 1º pesquisador **100% concluída e validada** nos `63` tópicos de `dossie_63_topicos_N5.csv` e nas `315` avaliações de `amostra_codificacao_avaliacoes_N5.csv`; falta apenas a revisão cega de 25% pelo 2º pesquisador [`15` tópicos e `78` avaliações] via [src/13_thematic_analysis.py](../src/13_thematic_analysis.py) `--interrater`).
 - [x] (A) Tabela de temas com tema, códigos, n, % e exemplo (`data/topicos/etapa5/tabela_temas_etapa5.csv` e `prevalencia_temas_por_app.csv` gerados por [src/13_thematic_analysis.py](../src/13_thematic_analysis.py) `--summarize` e registrados em `13_thematic_analysis_etapa5` de [`outputs/funnel_metrics.json`](../outputs/funnel_metrics.json): `4` temas em `50` tópicos explícitos [`4.555` avaliações; `80,58%` de `N5`; `48` apps] e `150/315` [`47,62%`] explícitas na amostra).
-- [~] (B) Parágrafo da análise temática (método, ontologia `tab:ontologia` e adaptações em [`artigo/secoes/metodologia.tex`](../artigo/secoes/metodologia.tex); a tabela de temas `tab:temas` e os exemplos parafraseados foram para [`artigo/secoes/resultados.tex`](../artigo/secoes/resultados.tex); restam `[N]%` e `κ = [N]` da concordância do 2º pesquisador e a decisão ATR × kappa).
+- [~] (B) Parágrafo da análise temática (método, ontologia `tab:ontologia` e adaptações em [`artigo/secoes/metodologia.tex`](../artigo/secoes/metodologia.tex); a tabela de temas `tab:temas` nomes da ontologia conferidos com Gray et al. (2024) em 23/12/2026; os exemplos parafraseados foram para [`artigo/secoes/resultados.tex`](../artigo/secoes/resultados.tex); restam `[N]%` e `κ = [N]` da concordância do 2º pesquisador e a decisão ATR × kappa).
 
 ## Etapa 6: Resultados e limitações
 
@@ -67,9 +67,9 @@ Legenda: `[x]` feito · `[~]` parcial · `[ ]` falta. Cada item tem **(A)** aná
 ## Estrutura do artigo
 
 - [x] Resumo e Abstract com números de `outputs/` ([`artigo/main.tex`](../artigo/main.tex)).
-- [~] Introdução ([`artigo/secoes/introducao.tex`](../artigo/secoes/introducao.tex); `% TODO` confirmar a lacuna, pois não houve busca sistemática da literatura).
+- [~] Introdução ([`artigo/secoes/introducao.tex`](../artigo/secoes/introducao.tex); lacuna ajustada em 23/12/2026 após busca na web; `% TODO` conferir a referência de Alenazi e Sas, trocar `[CITAR Alenazi e Sas]` e repetir a busca em ACM DL e Scopus).
 - [x] Fundamentação teórica ([`artigo/secoes/fundamentacao.tex`](../artigo/secoes/fundamentacao.tex)).
-- [~] Discussão ([`artigo/secoes/discussao.tex`](../artigo/secoes/discussao.tex); `% TODO` comparar com Alsebayel et al. (2025) e Rakovic e Inal (2023) só depois de ler o texto completo; a ACM bloqueou o acesso automático, e Rakovic e Inal analisam interfaces de apps de investimento, não avaliações).
+- [~] Discussão ([`artigo/secoes/discussao.tex`](../artigo/secoes/discussao.tex); comparação com Rakovic e Inal (2023) escrita a partir do resumo; `% TODO` conferir no texto completo e comparar com Alsebayel et al. (2025)).
 - [x] Conclusão ([`artigo/secoes/conclusao.tex`](../artigo/secoes/conclusao.tex)).
 - [~] Declarações ([`artigo/secoes/declaracoes.tex`](../artigo/secoes/declaracoes.tex); faltam comitê de ética, vínculo de conflito de interesse, ferramentas de IA e URL do repositório; o funil agregado já está em `data/publico/funil.json`).
 - [x] Referências com DOI conferido no Crossref ([`artigo/referencias.bib`](../artigo/referencias.bib)).
