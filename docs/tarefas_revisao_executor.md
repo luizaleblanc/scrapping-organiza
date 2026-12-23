@@ -43,9 +43,9 @@ Antes de começar, siga o [CLAUDE.md](../CLAUDE.md): leia o checklist e o guia, 
 
 | Item | Estado | Onde |
 | --- | --- | --- |
-| 1. Lacuna | `[~]` Busca na web não achou estudo de padrões enganosos em avaliações de apps de orçamento. Achado próximo (Alenazi e Sas, 3.716 avaliações de 45 apps, foco em funcionalidade) citado como `[CITAR Alenazi e Sas]`: falta conferir a referência e criar a entrada no `.bib` | `artigo/secoes/introducao.tex` |
-| 2. Comparação | `[~]` Parágrafo sobre Rakovic e Inal (2023) escrito a partir do resumo publicado; Alsebayel et al. (2025) continua pendente | `artigo/secoes/discussao.tex` |
+| 1. Lacuna | `[x]` Alenazi e Sas (2024, *Interacting with Computers*, DOI 10.1093/iwc/iwae041) conferido e citado (`alenazi2024`): analisam descrições e funcionalidades, não avaliações. O número de 3.716 avaliações não se confirmou e saiu do texto. Falta só repetir a busca em ACM DL e Scopus | `artigo/secoes/introducao.tex` |
+| 2. Comparação | `[~]` Parágrafos sobre Rakovic e Inal (2023) e Alsebayel et al. (2025: 16 apps de saúde feminina) escritos a partir dos resumos. Falta conferir os nomes dos temas no texto completo (acesso aberto) | `artigo/secoes/discussao.tex` |
 | 3. Ontologia | `[x]` Conferida com as Figuras 4 e 5 de Gray et al. (2024): 5 estratégias, 25 táticas de nível meso. Corrigido *Manipulating Choice Architecture* → *Manipulating Visual Choice Architecture* no artigo e nos docs. O rótulo antigo continua em `src/13_thematic_analysis.py` e `outputs/funnel_metrics.json` | `artigo/secoes/metodologia.tex` |
-| 4. Concordância | `[ ]` Bloqueado: as planilhas do segundo pesquisador estão vazias (0/65, 0/15, 0/78) | — |
+| 4. Concordância | `[x]` Texto alinhado aos dados: as planilhas do 2º pesquisador estão vazias, então metodologia, limitações e declarações agora dizem que a triagem e a codificação foram feitas por uma única pesquisadora, com a justificativa pedida pelo guia (Etapa 5, item 7). Os `[N]` de concordância e κ saíram. Se o 2º pesquisador concluir, rodar `--interrater` e reescrever | `metodologia.tex`, `limitacoes.tex`, `declaracoes.tex` |
 | 5. Uso de IA | `[~]` Claude Code e Codex citados; as autoras precisam confirmar a lista e as versões | `artigo/secoes/declaracoes.tex` |
 | 6. Bibliografia | `[x]` Todas as entradas são citadas, nada removido; volume 14142 acrescentado em `rakovic2023` | `artigo/referencias.bib` |
