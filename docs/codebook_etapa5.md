@@ -49,7 +49,7 @@ Os nomes abaixo reproduzem **literalmente** a folha de referência oficial publi
 ### 3.3. `Interface Interference` (Interferência na Interface — manipular arquitetura de escolha)
 | Meso-Level (`gray_meso`) | Low-Level válidos (`gray_low`) | Critério operacional em apps financeiros |
 |---|---|---|
-| `Manipulating Choice Architecture` | `False Hierarchy`, `Visual Prominence`, `Bundling`, `Pressured Selling` *(ou vazio)* | Destaque visual assimétrico para o botão de assinatura paga, venda casada ou pressão repetitiva de upgrade. |
+| `Manipulating Visual Choice Architecture` | `False Hierarchy`, `Visual Prominence`, `Bundling`, `Pressured Selling` *(ou vazio)* | Destaque visual assimétrico para o botão de assinatura paga, venda casada ou pressão repetitiva de upgrade. |
 | `Bad Defaults` | *(sem subtipo Low-Level)* | Opções pré-selecionadas desfavoráveis ao usuário (renovação ou compartilhamento ativados por padrão). |
 | `Emotional or Sensory Manipulation` | `Cuteness`, `Positive or Negative Framing` *(ou vazio)* | Enquadramento emocional/culpabilizador sobre descontrole financeiro para induzir compra. |
 | `Trick Questions` | *(sem subtipo Low-Level)* | Redação ambígua ou duplas negativas em telas de aceite/cancelamento. |
