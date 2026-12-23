@@ -5,7 +5,7 @@ Atualizado em 09/12/2026. Este documento consolida tudo o que foi executado no c
 > **Referências de base**
 > - Guia metodológico (fixo, não editar): [guia_metodologia_reviews.md](guia_artigo/guia_metodologia_reviews.md)
 > - Checklist de progresso: [checklist_artigo.md](checklist_artigo.md)
-> - Texto LaTeX em produção: [artigo/secoes/metodologia.tex](../artigo/secoes/metodologia.tex) e [artigo/referencias.bib](../artigo/referencias.bib)
+> - Texto LaTeX em produção: [artigo/latex/secoes/metodologia.tex](../artigo/latex/secoes/metodologia.tex) e [artigo/latex/referencias.bib](../artigo/latex/referencias.bib)
 > - Fonte única de números: `outputs/funnel_metrics*.json`
 
 ---
@@ -28,7 +28,7 @@ Para manter unidade estilística com o artigo-base (*Padrões Enganosos em Aplic
 
 | Etapa | Scripts | Métricas (`outputs/funnel_metrics*.json`) | Texto no artigo |
 |---|---|---|---|
-| Busca nas duas lojas (S1–S6, top 30) | `src/01_search_google_play.py`, `src/02_search_app_store.py`, `src/config.py` | `01_google_play_search`, `02_app_store_search` | `artigo/secoes/metodologia.tex` (`\subsection{Seleção dos aplicativos e coleta}`, Tabela `tab:strings`) |
+| Busca nas duas lojas (S1–S6, top 30) | `src/01_search_google_play.py`, `src/02_search_app_store.py`, `src/config.py` | `01_google_play_search`, `02_app_store_search` | `artigo/latex/secoes/metodologia.tex` (`\subsection{Seleção dos aplicativos e coleta}`, Tabela `tab:strings`) |
 | Deduplicação intraloja e triagem em cascata | `src/03_clean_stores.py`, `src/rules.py`, `src/text_norm.py` | `03_clean_google_play_store`, `03_clean_app_store` | `\subsection{Seleção dos aplicativos e coleta}` (critérios em prosa e `tab:criterios`) |
 | Verificação cruzada de disponibilidade | `src/03b_check_other_store.py` | `03b_availability_check` | `\subsection{Seleção dos aplicativos e coleta}` |
 | Pareamento 1:1 entre lojas e validação internacional | `src/04_cross_store_dedup.py`, `src/09b_build_market_samples.py` | `04_cross_store`, `09b_amostras_outros_idiomas`, `10_pastas_por_pais` | `\subsection{Seleção dos aplicativos e coleta}` (Tabela `tab:coleta`) |
@@ -88,7 +88,7 @@ Total de exclusões intraloja: **687** (`290` Google Play + `397` App Store). Na
 
 ### 2.6. Termos de Serviço (pendência com a orientação)
 
-- Declarado em `artigo/secoes/metodologia.tex` com base em Krotov et al. (2020) e Alsebayel et al. (2025).
+- Declarado em `artigo/latex/secoes/metodologia.tex` com base em Krotov et al. (2020) e Alsebayel et al. (2025).
 - **Pendência aberta (`% TODO` no LaTeX):** confirmar com a orientação (i) a verificação formal dos Termos de Serviço da Google Play Store e (ii) se o uso do *feed* RSS público da Apple App Store permanece autorizado ou se exige ajuste frente aos Termos e Condições da Apple. Quando confirmado, atualizar o parágrafo e trocar `[~]` por `[x]` em `docs/checklist_artigo.md`.
 
 ---
@@ -225,7 +225,7 @@ Triagem manual concluída nos **260 tópicos** (`data/topicos/{pt,en,es}/triagem
 
 - **Distribuição do corpus final $N_5 = 5.653$:** `5.095` avaliações da Google Play e `558` da App Store (`2.594` BR, `2.003` US, `896` ES e `160` MX), cobrindo **`51` aplicativos distintos**.
 - **Arquivos exportados para a Etapa 5 (privados):** `data/topicos/{pt,en,es}/corpus_final_N5.csv` e `data/topicos/corpus_final_N5_todos.csv`, com `citacao_tag` (`[T_ID, R_ID]`) e colunas `codigos_iniciais`, `gray_high`, `gray_meso`, `gray_low`, `tema`, `observacao`.
-- **Pendência remanescente da Etapa 4 (concordância):** `data/topicos/triagem_segundo_pesquisador.csv` (65 tópicos = 25%, `seed = 42`) permanece pronta para o 2º pesquisador; após preenchimento, rodar `.\.venv\Scripts\python.exe src\12_triage_topics.py --interrater` para preencher `[N]%` e $\kappa =$ `[N]` em `artigo/secoes/metodologia.tex`.
+- **Pendência remanescente da Etapa 4 (concordância):** `data/topicos/triagem_segundo_pesquisador.csv` (65 tópicos = 25%, `seed = 42`) permanece pronta para o 2º pesquisador; após preenchimento, rodar `.\.venv\Scripts\python.exe src\12_triage_topics.py --interrater` para preencher `[N]%` e $\kappa =$ `[N]` em `artigo/latex/secoes/metodologia.tex`.
 
 ---
 
@@ -278,5 +278,5 @@ Codificação humana concluída e validada nos **63 tópicos** (`dossie_63_topic
 ## 7. Próximos passos imediatos
 
 1. **Etapa 6 (Resultados e limitações):** gerar gráficos/síntese de prevalência de temas por aplicativo (`prevalencia_temas_por_app.csv`) e redigir a seção de **Resultados** (1 a 3 citações parafraseadas rastreáveis `[T_ID, R_ID]` por tema, abrindo com sentimento geral e tamanho do corpus crítico) e a seção de **Limitações** (RSS limitado a 500 avaliações; ES/MX sem garantia de residência; falso negativo do filtro de sentimento; outliers do BERTopic; natureza interpretativa e percepções dos usuários).
-2. **Concordância do 2º pesquisador (Etapas 4 e 5):** preencher as 3 planilhas cegas do 2º pesquisador e rodar `--interrater` em `src/12` e `src/13` para substituir os dois pares de `[N]%` / `κ = [N]` em `artigo/secoes/metodologia.tex`.
-3. **Pendência de orientação:** confirmar a redação de Termos de Serviço (`% TODO` em `artigo/secoes/metodologia.tex`) antes da submissão.
+2. **Concordância do 2º pesquisador (Etapas 4 e 5):** preencher as 3 planilhas cegas do 2º pesquisador e rodar `--interrater` em `src/12` e `src/13` para substituir os dois pares de `[N]%` / `κ = [N]` em `artigo/latex/secoes/metodologia.tex`.
+3. **Pendência de orientação:** confirmar a redação de Termos de Serviço (`% TODO` em `artigo/latex/secoes/metodologia.tex`) antes da submissão.

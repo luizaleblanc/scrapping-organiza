@@ -14,6 +14,7 @@ O pipeline faz quatro coisas:
 | Documento | Conteúdo |
 | --- | --- |
 | [docs/fonte_original/proposta_original_organiza.pdf](docs/fonte_original/proposta_original_organiza.pdf) | Proposta original da pesquisa, ponto de partida do projeto |
+| [artigo/pdf/artigo.pdf](artigo/pdf/artigo.pdf) | Versão compilada do artigo; o código-fonte LaTeX fica em [artigo/latex/](artigo/latex/) |
 | [docs/pipeline_explicativo.md](docs/pipeline_explicativo.md) | Protocolo completo: etapas, decisões e arquivos gerados |
 | [docs/alteracoes_artigo.md](docs/alteracoes_artigo.md) | Mudanças propostas para o artigo em relação à proposta original |
 | [docs/checklist_artigo.md](docs/checklist_artigo.md) | Andamento do artigo, item por item |
