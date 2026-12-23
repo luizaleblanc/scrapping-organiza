@@ -1,44 +1,87 @@
-# Padr?es enganosos em apps de finan?as pessoais ? pipeline de dados
+# Padrões enganosos em apps de finanças pessoais: pipeline de dados
 
-Descri??o do protocolo, das decis?es e das sa?das: [docs/pipeline_explicativo.md](docs/pipeline_explicativo.md). As mudan?as propostas para o artigo est?o em [docs/alteracoes_artigo.md](docs/alteracoes_artigo.md).
+Este repositório reúne o código que coleta e prepara os dados do artigo sobre padrões enganosos (*dark patterns*) em aplicativos de finanças pessoais.
 
-O projeto busca e tria apps de finan?as pessoais e educa??o financeira nas duas lojas, no Brasil e em tr?s mercados internacionais. As avalia??es p?blicas s?o coletadas na Google Play e na App Store e filtradas para identificar cr?ticas: nota ? 3 e sentimento negativo ou neutro.
+O pipeline faz quatro coisas:
 
-## Mercados e buscas
+1. busca apps de finanças pessoais e educação financeira na Google Play e na App Store;
+2. seleciona os apps que atendem aos critérios da pesquisa;
+3. coleta as avaliações públicas desses apps;
+4. guarda apenas as avaliações críticas, isto é, com nota até 3 estrelas e sentimento negativo ou neutro.
 
-As seis strings S1?S6 s?o traduzidas para cada mercado. O valor padr?o de `MARKET` ? `br`; os mercados adicionais usam `MARKET=us`, `MARKET=es` ou `MARKET=mx`.
+## Documentação
 
-| Mercado | Idioma | Pasta |
+| Documento | Conteúdo |
+| --- | --- |
+| [docs/fonte_original/proposta_original_organiza.pdf](docs/fonte_original/proposta_original_organiza.pdf) | Proposta original da pesquisa, ponto de partida do projeto |
+| [docs/pipeline_explicativo.md](docs/pipeline_explicativo.md) | Protocolo completo: etapas, decisões e arquivos gerados |
+| [docs/alteracoes_artigo.md](docs/alteracoes_artigo.md) | Mudanças propostas para o artigo em relação à proposta original |
+| [docs/checklist_artigo.md](docs/checklist_artigo.md) | Andamento do artigo, item por item |
+| [docs/protocolo_codificacao_qualitativa.md](docs/protocolo_codificacao_qualitativa.md) | Como as avaliações são codificadas na análise qualitativa |
+
+## Países pesquisados
+
+A pesquisa usa seis termos de busca (S1 a S6), traduzidos para o idioma de cada país. As traduções mantêm o sentido das buscas aprovadas. Nenhuma busca usa nome de marca.
+
+| País | Código | Idioma | Pasta dos dados |
+| --- | --- | --- | --- |
+| Brasil | `br` | Português | `data/brasil/` |
+| Estados Unidos | `us` | Inglês | `data/mercados_internacionais/estados_unidos/` |
+| Espanha | `es` | Espanhol | `data/mercados_internacionais/espanha/` |
+| México | `mx` | Espanhol | `data/mercados_internacionais/mexico/` |
+
+O país é escolhido pela variável `MARKET`. Sem ela, o pipeline usa o Brasil (`br`).
+
+## Como as avaliações são coletadas
+
+**Google Play.** A coleta usa a biblioteca `google-play-scraper`. No Brasil, são coletadas todas as avaliações que a loja disponibiliza. Nos outros países, são coletadas as avaliações de 1, 2 e 3 estrelas, até 1.000 por nota em cada app.
+
+**App Store.** A coleta usa o feed RSS público da Apple, que mostra apenas as 500 avaliações mais recentes de cada app. A pesquisadora decidiu manter a App Store como fonte. Como os termos de uso da Apple podem restringir esse uso, a questão fica registrada como risco a verificar com a orientação.
+
+## Como as avaliações críticas são selecionadas
+
+Uma avaliação é crítica quando tem nota até 3 estrelas e sentimento negativo ou neutro. O sentimento é medido por uma ferramenta diferente em cada idioma:
+
+| Idioma | Ferramenta | Regra |
 | --- | --- | --- |
-| Brasil (`br`) | Portugu?s | `data/brasil/` |
-| Estados Unidos (`us`) | Ingl?s | `data/mercados_internacionais/estados_unidos/` |
-| Espanha (`es`) | Espanhol | `data/mercados_internacionais/espanha/` |
-| M?xico (`mx`) | Espanhol | `data/mercados_internacionais/mexico/` |
+| Português | LeIA | descarta a avaliação se o *compound* for 0,05 ou mais |
+| Inglês | VADER | descarta a avaliação se o *compound* for 0,05 ou mais |
+| Espanhol | `pysentimiento` | mantém `NEG` e `NEU`; descarta `POS` |
 
-As strings traduzidas preservam a inten??o das seis buscas aprovadas. N?o se usam buscas por marca para formar a amostra. Os crit?rios de inclus?o e exclus?o est?o descritos em [docs/pipeline_explicativo.md](docs/pipeline_explicativo.md).
+Avaliações sem texto não interrompem o processamento.
 
-## Coleta e filtro de avalia??es
+## Como os dados são protegidos
 
-A Google Play ? consultada pelo `google-play-scraper`. No Brasil, a coleta segue o alcance dispon?vel da loja. Fora do Brasil, s?o coletadas avalia??es de 1, 2 e 3 estrelas, com limite de at? 1.000 avalia??es por nota e por app.
+Antes de qualquer compartilhamento, o texto das avaliações passa por censura automática, feita por regras e pelo modelo `Davlan/bert-base-multilingual-cased-ner-hrl`. Cada informação sensível vira uma etiqueta:
 
-A App Store usa o feed RSS p?blico de avalia??es da Apple, limitado ?s 500 avalia??es mais recentes por app. A App Store tamb?m ? mantida como fonte de avalia??es, por decis?o da pesquisadora. O uso do feed deve considerar os termos e as condi??es da Apple; essa quest?o ? registrada como risco metodol?gico e ?tico a verificar com a orienta??o.
+| Informação | Etiqueta |
+| --- | --- |
+| Nome de pessoa | `[NOME]` |
+| Nome de app da amostra | `[APP]` |
+| Outra empresa ou marca | `[MARCA]` |
+| Lugar | `[LOCAL]` |
+| E-mail | `[EMAIL]` |
+| Telefone | `[PHONE]` |
+| CPF | `[CPF]` |
+| Endereço da web | `[URL]` |
+| Perfil com @ | `[HANDLE]` |
 
-S?o cr?ticas as avalia??es com nota ? 3 e sentimento negativo ou neutro. Em portugu?s, o LeIA; em ingl?s, o VADER: compound < `POSITIVE_COMPOUND` (0,05). Assim, compound igual ou maior que 0,05 ? classificado como positivo e descartado. Em espanhol, o `pysentimiento` mant?m os r?tulos `NEG` e `NEU`; s? `POS` sai. Avalia??es sem texto s?o aceitas pelo processamento e n?o interrompem a etapa.
+Nomes de app que também são palavras comuns, como "era" e "wallet", não são censurados.
 
-## Censura e compartilhamento
+## Dados públicos
 
-No passo 7, regras e o modelo multil?ngue `Davlan/bert-base-multilingual-cased-ner-hrl` censuram pessoas (`[NOME]`), marcas dos apps da amostra (`[APP]`), outras empresas (`[MARCA]`) e lugares (`[LOCAL]`). Regras adicionais substituem e-mails (`[EMAIL]`), telefones (`[PHONE]`), CPFs (`[CPF]`), URLs (`[URL]`) e identificadores com @ (`[HANDLE]`). Marcas gen?ricas que tamb?m s?o palavras comuns, como ?era? e ?wallet?, s?o ignoradas pela lista de marcas de apps.
+Só a pasta `data/publico/` vai para o GitHub. Ela é gerada pelo script `src/08b_build_public_criticas.py` e contém:
 
-A ?nica pasta de dados versionada ? `data/publico/`. A etapa `src/08b_build_public_criticas.py` gera nela:
+- `data/publico/<país>/apps.csv`: lista dos apps, identificados por códigos `APP_xxx`, com categoria e número de avaliações críticas;
+- `data/publico/<país>/<google_play|app_store>/APP_xxx.csv`: avaliações críticas de cada app, até 1.500 linhas por arquivo, para que o GitHub consiga exibi-las como tabela.
 
-- `data/publico/<pa?s>/apps.csv`, com m?scaras `APP_xxx`, categoria e n?mero de cr?ticas;
-- `data/publico/<pa?s>/<google_play|app_store>/APP_xxx.csv`, com at? 1.500 linhas por arquivo para exibi??o tabular no GitHub.
+Antes de gravar os arquivos, o script confere se sobrou algum nome de app, e-mail, URL, @, telefone, CPF ou horário. Se encontrar, ele para e não grava nada.
 
-Antes de gravar, a etapa p?blica verifica se restaram marcas de apps, e-mail, URL, @, telefone, CPF ou hora na data. Se encontrar algum desses elementos, interrompe a grava??o. Os antigos arquivos `data/publico/reviews_criticas_*.csv` deixam de existir.
+A correspondência entre os códigos `APP_xxx` e os apps reais fica em `data/chave_apps_mascarados_NAO_COMPARTILHAR/`. Essa pasta é privada e não deve ser compartilhada.
 
-## Ambiente e execu??o
+## Como executar
 
-Instale as depend?ncias e o LeIA uma vez:
+Instale as dependências e o LeIA uma única vez:
 
 ```powershell
 python -m venv .venv
@@ -47,19 +90,29 @@ python -m pip install -r requirements.txt
 git clone https://github.com/rafjaa/LeIA.git vendor/LeIA
 ```
 
-Execute os scripts a partir da pasta do projeto. Para os mercados internacionais, defina `MARKET` antes das etapas de busca, coleta e filtragem. As etapas de prepara??o e publica??o seguem o fluxo descrito em [docs/pipeline_explicativo.md](docs/pipeline_explicativo.md). A gera??o da pasta p?blica ? feita sem `MARKET`:
+Rode os scripts de `src/` a partir da pasta do projeto, na ordem numérica descrita em [docs/pipeline_explicativo.md](docs/pipeline_explicativo.md). Para outro país, defina `MARKET` antes das etapas de busca, coleta e filtro:
+
+```powershell
+$env:MARKET = "us"
+```
+
+A pasta pública é gerada sem `MARKET`:
 
 ```powershell
 Remove-Item Env:MARKET -ErrorAction SilentlyContinue
 python src/08b_build_public_criticas.py
 ```
 
-Os scripts de busca podem retornar resultados diferentes em execu??es distintas. A pasta privada `data/chave_apps_mascarados_NAO_COMPARTILHAR/` cont?m a correspond?ncia entre m?scaras e apps reais e n?o deve ser compartilhada.
+As buscas nas lojas podem dar resultados diferentes a cada execução.
 
-## ?tica e limites
+## Ética e limites
 
-S?o usadas avalia??es publicamente acess?veis. Nome, foto e identificador do avaliador n?o s?o coletados para os arquivos de an?lise. Texto e entidades pessoais s?o censurados e as datas p?blicas n?o incluem hora. A censura autom?tica pode falhar; n?o envie a chave de m?scaras nem dados identific?veis a servi?os externos. A App Store tem limite de rec?ncia e volume distinto da Google Play, e o uso do feed RSS est? sujeito aos termos da Apple.
+- Só são usadas avaliações públicas.
+- Nome, foto e identificador de quem escreveu a avaliação não entram nos arquivos de análise.
+- As datas públicas não incluem horário.
+- A censura automática pode falhar. Por isso, não envie a chave dos códigos nem dados identificáveis a serviços externos.
+- A App Store mostra menos avaliações que a Google Play e só as mais recentes, e o uso do feed RSS depende dos termos da Apple.
 
-## Licen?a
+## Licença
 
-O c?digo deste reposit?rio est? sob a [licen?a MIT](LICENSE) ? 2026 Luiza Ferraz Leblanc. A licen?a n?o cobre os textos das avalia??es nem os dados das lojas. Os resultados p?blicos usam m?scaras e texto censurado; n?o tente reidentificar pessoas ou apps.
+O código está sob a [licença MIT](LICENSE), © 2026 Luiza Ferraz Leblanc. A licença não cobre o texto das avaliações nem os dados das lojas. Os dados públicos usam códigos e texto censurado; não tente identificar pessoas ou apps.
