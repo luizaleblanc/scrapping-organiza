@@ -9,7 +9,7 @@ Lê a codificação humana já consolidada (não recodifica nada):
 Grava:
   data/topicos/etapa6/*.csv                              tabelas de trabalho (apps só com máscara APP_xxx)
   outputs/funnel_metrics.json  ->  14_results_etapa6     números citados no texto
-  artigo/tabelas/*.tex                                   tabelas e figura incluídas por artigo/secoes/resultados.tex
+  artigo/latex/tabelas/*.tex                                   tabelas e figura incluídas por artigo/latex/secoes/resultados.tex
 
 Os .tex são gerados daqui, então os números do artigo não podem divergir de outputs/.
 Uso: python src/14_results_etapa6.py
@@ -27,7 +27,7 @@ from rules import update_metrics, write_csv  # noqa: E402
 
 ETAPA5 = C.DATA / "topicos" / "etapa5"
 ETAPA6 = C.DATA / "topicos" / "etapa6"
-TABELAS = C.ROOT / "artigo" / "tabelas"
+TABELAS = C.ROOT / "artigo" / "latex" / "tabelas"
 
 # (id do codebook, nome curto para tabelas), em ordem de prevalência em N5.
 THEMES = [

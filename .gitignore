@@ -11,3 +11,6 @@ outputs/
 # A chave APP_xxx -> app real fica em data/chave_apps_mascarados_NAO_COMPARTILHAR/.
 data/*
 !data/publico/
+
+# LaTeX: arquivos auxiliares da compilação
+artigo/latex/build/
