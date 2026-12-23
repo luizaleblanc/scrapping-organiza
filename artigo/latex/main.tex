@@ -7,8 +7,11 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{pgfplots}
+\usetikzlibrary{positioning}
 \pgfplotsset{compat=1.17}
+\usepackage{xr-hyper}
 \usepackage{hyperref}
+\externaldocument[S-]{build/suplementar}
 \usepackage[style=authoryear,backend=biber]{biblatex}
 \addbibresource{referencias.bib}
 
@@ -17,7 +20,8 @@
 
 \title{Padrões Enganosos em Aplicativos de Finanças Pessoais:\\Uma Análise de Avaliações de Usuários}
 % TODO: autores e afiliação. O CLAUDE.md proíbe nomes de pessoas em artigo/; preencher só na versão de submissão.
-\author{{[Autores]}\\[4pt]{[Instituição]} --- João Pessoa, PB --- Brasil}
+% Versão anônima para revisão duplo-cega: autores, instituição e cidade só na versão final.
+\author{{[Autores]}\\[4pt]{[Instituição]} --- Brasil}
 \date{}
 
 \begin{document}
@@ -26,14 +30,14 @@
 % Abstract e Resumo: números de outputs/funnel_metrics*.json (funil e 13_thematic_analysis_etapa5, 14_results_etapa6).
 \renewcommand{\abstractname}{Resumo}
 \begin{abstract}
-\noindent Aplicativos de finanças pessoais poderiam apoiar a educação financeira no momento da decisão, mas seu design comercial pode introduzir padrões enganosos (\textit{dark patterns}) que agravam a vulnerabilidade de usuários endividados e de baixa renda. Este estudo adapta o protocolo de Alsebayel et al. (2025) ao domínio de finanças pessoais e analisa avaliações públicas de aplicativos disponíveis na Google Play e na App Store no Brasil, nos Estados Unidos, na Espanha e no México. De 278.046 avaliações coletadas, retivemos 51.763 críticas (nota até três estrelas e sentimento negativo ou neutro), modelamos tópicos com BERTopic por idioma e, após triagem manual, analisamos 5.653 avaliações de 51 aplicativos por Análise Temática Reflexiva com codificação dedutiva pela ontologia de Gray et al. (2024). Quatro temas abrangem 80{,}58\% do corpus: falsa gratuidade e \textit{paywalls} coercitivos (30{,}66\%), armadilhas de teste, renovação e cancelamento (23{,}65\%), publicidade intrusiva condicionada (21{,}76\%) e coleta opaca de dados com aprisionamento de conta (4{,}51\%). Na amostra codificada, as práticas explícitas concentram-se em \textit{Forced Action} e \textit{Sneaking}. A prevalência varia entre mercados e é concentrada: um único aplicativo responde por 37{,}87\% das avaliações mapeadas. Os temas orientam requisitos de design ético para ferramentas financeiras voltadas a pessoas de renda variável.
+\noindent Aplicativos de finanças pessoais poderiam apoiar a educação financeira no momento da decisão, mas seu design comercial pode introduzir padrões enganosos (\textit{dark patterns}) que agravam a vulnerabilidade de usuários endividados e de baixa renda. Este estudo adapta o protocolo de Alsebayel et al. (2025) ao domínio de finanças pessoais e analisa avaliações públicas de aplicativos disponíveis na Google Play e na App Store no Brasil, nos Estados Unidos, na Espanha e no México. De 278.046 avaliações coletadas, retivemos 51.763 críticas (nota até três estrelas e sentimento negativo ou neutro), modelamos tópicos com BERTopic por idioma e, após triagem manual, chegamos a 5.653 avaliações de 51 aplicativos, analisadas por Análise Temática Reflexiva com codificação dedutiva pela ontologia de Gray et al. (2024): os temas foram atribuídos aos 63 tópicos do corpus, e a codificação individual das práticas foi feita sobre uma amostra estratificada de 315 avaliações. Quatro temas abrangem 80{,}58\% do corpus: falsa gratuidade e \textit{paywalls} coercitivos (30{,}66\%), armadilhas de teste, renovação e cancelamento (23{,}65\%), publicidade intrusiva condicionada (21{,}76\%) e coleta opaca de dados com aprisionamento de conta (4{,}51\%). Na amostra codificada, as práticas explícitas concentram-se em \textit{Forced Action} e \textit{Sneaking}. A prevalência é concentrada (um único aplicativo responde por 37{,}87\% das avaliações mapeadas) e parece variar entre mercados, mas a coleta heterogênea limita essa comparação. O levantamento mapeia o estado das práticas enganosas relatadas no domínio e aponta lacunas para pesquisa e regulação.
 
 \medskip\noindent\textbf{Palavras-chave:} padrões enganosos; avaliações de aplicativos; finanças pessoais; análise temática reflexiva; BERTopic.
 \end{abstract}
 
 \renewcommand{\abstractname}{Abstract}
 \begin{abstract}
-\noindent Personal finance apps could support just-in-time financial education, but their commercial design may introduce deceptive practices (dark patterns) that worsen the vulnerability of indebted and low-income users. This study adapts the protocol of Alsebayel et al. (2025) to the personal finance domain and analyzes public reviews of apps available on Google Play and the App Store in Brazil, the United States, Spain, and Mexico. From 278,046 collected reviews, we retained 51,763 critical ones (rated three stars or lower with negative or neutral sentiment), modeled topics with BERTopic by language and, after manual triage, analyzed 5,653 reviews of 51 apps through reflexive thematic analysis with deductive coding based on the dark patterns ontology of Gray et al. (2024). Four themes cover 80.58\% of the corpus: false free offers and coercive paywalls (30.66\%), trial, renewal, and cancellation traps (23.65\%), conditional intrusive advertising (21.76\%), and opaque collection of sensitive data with account lock-in (4.51\%). In the coded sample, explicit practices concentrate in Forced Action and Sneaking. Prevalence varies across markets and is concentrated: a single app accounts for 37.87\% of the mapped reviews. The themes inform ethical design requirements for financial tools aimed at people with variable income.
+\noindent Personal finance apps could support just-in-time financial education, but their commercial design may introduce deceptive practices (dark patterns) that worsen the vulnerability of indebted and low-income users. This study adapts the protocol of Alsebayel et al. (2025) to the personal finance domain and analyzes public reviews of apps available on Google Play and the App Store in Brazil, the United States, Spain, and Mexico. From 278,046 collected reviews, we retained 51,763 critical ones (rated three stars or lower with negative or neutral sentiment), modeled topics with BERTopic by language and, after manual triage, reached 5,653 reviews of 51 apps, analyzed through reflexive thematic analysis with deductive coding based on the dark patterns ontology of Gray et al. (2024): themes were assigned to the corpus's 63 topics, and individual practices were coded on a stratified sample of 315 reviews. Four themes cover 80.58\% of the corpus: false free offers and coercive paywalls (30.66\%), trial, renewal, and cancellation traps (23.65\%), conditional intrusive advertising (21.76\%), and opaque collection of sensitive data with account lock-in (4.51\%). In the coded sample, explicit practices concentrate in Forced Action and Sneaking. Prevalence is concentrated (a single app accounts for 37.87\% of the mapped reviews) and appears to vary across markets, although heterogeneous collection limits this comparison. The survey maps the state of reported deceptive practices in this domain and points to gaps for research and regulation.
 
 \medskip\noindent\textbf{Keywords:} dark patterns; app reviews; personal finance; reflexive thematic analysis; BERTopic.
 \end{abstract}
