@@ -1,0 +1,20 @@
+% Gerado por src/14_results_etapa6.py a partir de outputs/ e data/topicos/; não editar à mão.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar stacked, width=0.8\textwidth, height=5.2cm, xmin=0, xmax=100, bar width=12pt,
+  symbolic y coords={México,Espanha,EUA,Brasil}, ytick=data,
+  tick label style={font=\scriptsize}, xlabel={\% das avaliações de $N_5$ do mercado}, xlabel style={font=\small},
+  legend style={at={(0.5,-0.3)}, anchor=north, legend columns=2, font=\scriptsize}, enlarge y limits=0.18]
+\addplot+[fill=blue!60, draw=none] coordinates {(66.9,México) (58.3,Espanha) (18.0,EUA) (28.7,Brasil)};
+\addplot+[fill=orange!80, draw=none] coordinates {(18.1,México) (12.3,Espanha) (18.0,EUA) (32.3,Brasil)};
+\addplot+[fill=green!55!black, draw=none] coordinates {(10.6,México) (24.8,Espanha) (27.0,EUA) (17.3,Brasil)};
+\addplot+[fill=purple!70, draw=none] coordinates {(1.9,México) (2.2,Espanha) (7.4,EUA) (3.2,Brasil)};
+\addplot+[fill=gray!45, draw=none] coordinates {(2.5,México) (2.5,Espanha) (13.3,EUA) (17.5,Brasil)};
+\addplot+[fill=gray!20, draw=none] coordinates {(0.0,México) (0.0,Espanha) (16.4,EUA) (0.9,Brasil)};
+\legend{{Falsa gratuidade e \textit{paywalls}},{Teste, renovação e cancelamento},{Publicidade intrusiva},{Dados sensíveis e conta presa},{Evidência insuficiente},{Não caracteriza padrão enganoso}}
+\end{axis}
+\end{tikzpicture}
+\caption{Composição temática de $N_5$ por mercado (Brasil: $n = 2.594$, EUA: $n = 2.003$, Espanha: $n = 896$, México: $n = 160$). A coleta difere entre mercados (Seção~\ref{sec:limitacoes}), o que limita a comparação direta; os valores estão no material suplementar.}
+\label{fig:temas_mercado}
+\end{figure}

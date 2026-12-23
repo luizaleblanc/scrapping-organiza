@@ -1,0 +1,20 @@
+% Gerado por src/14_results_etapa6.py a partir de outputs/ e data/topicos/; não editar à mão.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=7mm, box/.style={draw, rounded corners, fill=blue!6, minimum width=6.6cm, align=center, font=\small},
+  rm/.style={font=\scriptsize, align=left, text width=5cm}, >=stealth]
+\node[box] (b0)  {Avaliações coletadas ($N_0$)\\\textbf{278.046}};
+\node[box] (b1) [below=of b0] {Pré-processadas ($N_1$)\\\textbf{201.087}};
+\draw[->] (b0) -- (b1) node[midway, right=3.4cm, rm] {$-$76.959: vazias, curtas ($\le 3$ palavras) e duplicatas};
+\node[box] (b2) [below=of b1] {Críticas ($N_2$): nota $\le 3$ e sentimento negativo ou neutro\\\textbf{51.763}};
+\draw[->] (b1) -- (b2) node[midway, right=3.4cm, rm] {$-$149.324: nota $> 3$ ou sentimento positivo};
+\node[box] (b3) [below=of b2] {Entrada do BERTopic\\\textbf{45.462}};
+\draw[->] (b2) -- (b3) node[midway, right=3.4cm, rm] {$-$6.301: duplicatas entre Espanha e México e textos vazios};
+\node[box] (b4) [below=of b3] {Em tópicos ($N_3 = N_4$)\\\textbf{22.237}};
+\draw[->] (b3) -- (b4) node[midway, right=3.4cm, rm] {$-$23.225: \textit{outliers} (tópico $-1$)};
+\node[box] (b5) [below=of b4] {Corpus final ($N_5$)\\\textbf{5.653}};
+\draw[->] (b4) -- (b5) node[midway, right=3.4cm, rm] {$-$16.584: tópicos excluídos na triagem manual};
+\end{tikzpicture}
+\caption{Funil de redução do corpus, somados os quatro mercados e as duas lojas. O detalhamento por mercado e loja está no material suplementar.}
+\label{fig:funil}
+\end{figure}

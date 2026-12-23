@@ -1,4 +1,4 @@
-# Compila artigo/latex/main.tex e grava o resultado em artigo/pdf/artigo.pdf.
+# Compila o material suplementar e o artigo e grava os PDFs em artigo/pdf/.
 # Uso, de qualquer pasta:  powershell -ExecutionPolicy Bypass -File artigo/compilar.ps1
 
 $ErrorActionPreference = 'Stop'
@@ -11,19 +11,28 @@ $latex = Join-Path $PSScriptRoot 'latex'
 $pdf   = Join-Path $PSScriptRoot 'pdf'
 New-Item -ItemType Directory -Force (Join-Path $latex 'build'), $pdf | Out-Null
 
+function Invoke-Pdflatex($doc) {
+    pdflatex -interaction=nonstopmode -output-directory=build "$doc.tex" | Out-Null
+}
+
 Push-Location $latex
 try {
-    $opts = @('-interaction=nonstopmode', '-output-directory=build', 'main.tex')
-    pdflatex @opts | Out-Null
-    biber --input-directory build --output-directory build main | Out-Null
-    pdflatex @opts | Out-Null
-    pdflatex @opts | Out-Null
+    # 1) suplementar primeiro: o artigo lê build/suplementar.aux para as referências às tabelas S
+    Invoke-Pdflatex 'suplementar'; Invoke-Pdflatex 'suplementar'
 
-    $erros = Select-String -Path 'build\main.log' -Pattern '^!' | Select-Object -First 5
-    if ($erros) { $erros | ForEach-Object { Write-Host $_.Line -ForegroundColor Red } }
+    # 2) artigo, com bibliografia
+    Invoke-Pdflatex 'main'
+    biber --input-directory build --output-directory build main | Out-Null
+    Invoke-Pdflatex 'main'; Invoke-Pdflatex 'main'
+
+    foreach ($doc in 'suplementar', 'main') {
+        $erros = Select-String -Path "build\$doc.log" -Pattern '^!|undefined' | Select-Object -First 5
+        if ($erros) { $erros | ForEach-Object { Write-Host "${doc}: $($_.Line)" -ForegroundColor Red } }
+    }
 
     Copy-Item 'build\main.pdf' (Join-Path $pdf 'artigo.pdf') -Force
-    Write-Host "PDF gerado: $(Join-Path $pdf 'artigo.pdf')" -ForegroundColor Green
+    Copy-Item 'build\suplementar.pdf' (Join-Path $pdf 'material_suplementar.pdf') -Force
+    Write-Host "PDFs gerados em $pdf" -ForegroundColor Green
 }
 finally {
     Pop-Location

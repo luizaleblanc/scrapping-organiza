@@ -1,0 +1,192 @@
+% Material suplementar: tabelas de detalhe movidas do corpo do artigo.
+% Compilar antes de main.tex (artigo/compilar.ps1 faz isso): main.tex lê build/suplementar.aux para as referências S-.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\newcommand{\app}[1]{\texttt{APP\_#1}}
+\renewcommand{\thetable}{S\arabic{table}}
+\title{Material suplementar\\\large Padrões Enganosos em Aplicativos de Finanças Pessoais: Uma Análise de Avaliações de Usuários}
+\date{}
+\begin{document}
+\maketitle
+Tabelas de detalhe do funil por mercado e loja, da modelagem de tópicos, das categorias de exclusão, da composição temática por mercado e da análise de sensibilidade. Os números vêm de \texttt{outputs/funnel\_metrics*.json} e de \texttt{src/14\_results\_etapa6.py}.
+
+\begin{table}[htbp]
+\centering
+\caption{Strings de busca aplicadas na Google Play Store e na Apple App Store por mercado e idioma.}
+\label{tab:strings}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+\textbf{ID} & \textbf{Brasil (pt)} & \textbf{Estados Unidos (en)} & \textbf{Espanha e México (es)} \\
+\midrule
+S1 & \texttt{finanças} & \texttt{finance} & \texttt{finanzas} \\
+S2 & \texttt{organizador de finanças} & \texttt{finance organizer} & \texttt{organizador de finanzas} \\
+S3 & \texttt{educador de finanças} & \texttt{finance educator} & \texttt{educador de finanzas} \\
+S4 & \texttt{aplicativos financeiros} & \texttt{financial apps} & \texttt{aplicaciones financieras} \\
+S5 & \texttt{ia para finanças} & \texttt{ai for finance} & \texttt{ia para finanzas} \\
+S6 & \texttt{organizador financeiro com ia} & \texttt{ai financial organizer} & \texttt{organizador financiero con ia} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Funil de busca, triagem, pareamento entre lojas e coleta bruta de avaliações ($N_0$) por mercado.}
+\label{tab:coleta}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+\textbf{Mercado} & \textbf{Ocorr.} & \textbf{Únicos} & \textbf{Eleg.} & \textbf{Eleg.} & \textbf{Pares} & \textbf{Amostra} & \textbf{Aval.} & \textbf{Aval.} & \textbf{Total} \\
+ & \textbf{GP / AS} & \textbf{GP / AS} & \textbf{GP}$^a$ & \textbf{AS}$^a$ & \textbf{2 lojas} & \textbf{final}$^b$ & \textbf{GP} & \textbf{AS} & \textbf{($N_0$)} \\
+\midrule
+Brasil (pt)         & 180 / 170 &  98 / 147 & 58 & 64 & 40 & 40 & 223.688 &  5.467 & 229.155 \\
+Estados Unidos (en) & 163 / 165 & 115 / 138 & 36 & 42 & 25 & 24 &  23.638 &  6.664 &  30.302 \\
+Espanha (es)        & 145 / 138 & 101 / 123 & 24 & 35 & 12 & 11 &   7.441 &    901 &   8.342 \\
+México (es)         & 144 / 141 & 106 / 122 & 34 & 29 & 16 & 14 &   7.911 &  2.336 &  10.247 \\
+\midrule
+\textbf{Total}      & \textbf{632 / 614} & \textbf{---} & \textbf{---} & \textbf{---} & \textbf{93} & \textbf{89}$^c$ & \textbf{262.678} & \textbf{15.368} & \textbf{278.046} \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+\raggedright\scriptsize
+$^a$Inclui os aplicativos elegíveis incorporados na verificação cruzada de disponibilidade (\texttt{availability\_check}): Brasil (+7 GP, +18 AS), Estados Unidos (+11 GP, +7 AS), Espanha (+0 GP, +7 AS) e México (+4 GP, +5 AS).\\
+$^b$Após validação manual nos mercados internacionais (removidos 1 nos EUA, 1 na Espanha e 2 no México).\\
+$^c$Corresponde a 67 aplicativos distintos; 12 aplicativos aparecem em mais de um mercado.
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Funil de pré-processamento ($N_0 \to N_1$) por mercado e loja.}
+\label{tab:preprocessamento}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Mercado / Loja} & \textbf{Brutas ($N_0$)} & \textbf{Vazias} & \textbf{$\le 3$ pal.} & \textbf{Duplicatas} & \textbf{Restantes ($N_1$)} \\
+\midrule
+Brasil --- Google Play         & 223.688 & 158 & 67.507 & 5.739 & 150.284 \\
+Brasil --- App Store           &   5.467 &   0 &    315 &    16 &   5.136 \\
+Estados Unidos --- Google Play &  23.638 &   2 &  1.664 &    20 &  21.952 \\
+Estados Unidos --- App Store   &   6.664 &   0 &    212 &     1 &   6.451 \\
+Espanha --- Google Play        &   7.441 &   5 &    556 &     4 &   6.876 \\
+Espanha --- App Store          &     901 &   0 &     33 &     2 &     866 \\
+México --- Google Play         &   7.911 &   5 &    575 &     4 &   7.327 \\
+México --- App Store           &   2.336 &   0 &    137 &     4 &   2.195 \\
+\midrule
+\textbf{Total}                 & \textbf{278.046} & \textbf{170} & \textbf{70.999} & \textbf{5.790} & \textbf{201.087} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Distribuição de sentimento em $N_1$ e filtro de criticidade ($N_1 \to N_2$) por mercado e loja.}
+\label{tab:sentimento}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Mercado / Loja} & \textbf{$N_1$} & \textbf{Pos. (\%)} & \textbf{Neu. (\%)} & \textbf{Neg. (\%)} & \textbf{Nota $\le 3$} & \textbf{Pos. rem.} & \textbf{Críticas ($N_2$)} \\
+\midrule
+Brasil --- GP         & 150.284 & 68{,}50 & 10{,}52 & 20{,}98 & 31.507 &  9.191 & 22.316 \\
+Brasil --- AS         &   5.136 & 50{,}31 &  7{,}50 & 42{,}19 &  2.595 &    575 &  2.020 \\
+EUA --- GP$^a$        &  21.952 & 44{,}48 & 18{,}43 & 37{,}09 & 21.952 &  9.764 & 12.188 \\
+EUA --- AS            &   6.451 & 71{,}48 &  7{,}81 & 20{,}71 &  2.574 &  1.176 &  1.398 \\
+Espanha --- GP$^a$    &   6.876 &  8{,}30 & 25{,}12 & 66{,}58 &  6.876 &    571 &  6.305 \\
+Espanha --- AS        &     866 & 55{,}77 & 11{,}43 & 32{,}79 &    299 &     17 &    282 \\
+México --- GP$^a$     &   7.327 &  8{,}08 & 25{,}07 & 66{,}85 &  7.327 &    592 &  6.735 \\
+México --- AS         &   2.195 & 62{,}60 & 11{,}75 & 25{,}65 &    545 &     26 &    519 \\
+\midrule
+\textbf{Total}        & \textbf{201.087} & \textbf{---} & \textbf{---} & \textbf{---} & \textbf{73.675} & \textbf{21.912} & \textbf{51.763} \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+\raggedright\scriptsize
+$^a$Coletadas na Google Play apenas para notas de 1 a 3 estrelas; portanto, todas as avaliações em $N_1$ possuem nota $\le 3$.
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Resultados da modelagem de tópicos com BERTopic por idioma (\texttt{random\_state = 42}).}
+\label{tab:bertopic}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\textbf{Idioma} & \textbf{Entrada} & \textbf{Tópicos} & \textbf{Outliers} & \textbf{Outliers} & \textbf{Após out.} & \textbf{Clusters} & \textbf{$c_v$} & \textbf{$c_v$} \\
+ & \textbf{única} & \textbf{($T$)} & \textbf{($-1$)} & \textbf{(\%)} & \textbf{($N_3$ = $N_4$)} & \textbf{$< 15$} & \textbf{média} & \textbf{mediana} \\
+\midrule
+Português (BR)       & 24.335 & 116 & 13.824 & 56{,}81 & 10.511 & 0 & 0{,}4689 & 0{,}4536 \\
+Inglês (EUA)         & 13.586 &  98 &  6.526 & 48{,}03 &  7.060 & 0 & 0{,}4664 & 0{,}4305 \\
+Espanhol (ES + MX)$^a$ & 7.541 &  46 &  2.875 & 38{,}12 &  4.666 & 0 & 0{,}4594 & 0{,}4396 \\
+\midrule
+\textbf{Total}       & \textbf{45.462} & \textbf{260} & \textbf{23.225} & \textbf{51{,}09} & \textbf{22.237} & \textbf{0} & \textbf{---} & \textbf{---} \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+\raggedright\scriptsize
+$^a$Após remoção de 6.300 duplicatas exatas compartilhadas entre Espanha e México na Google Play (13.841 redigidas $\to$ 7.541 únicas). Em português, 1 avaliação ficou vazia após supressão dos marcadores de censura (24.336 $\to$ 24.335).
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Categorias de exclusão temática aplicadas na triagem manual dos tópicos.}
+\label{tab:exclusao}
+\footnotesize
+\begin{tabular}{p{3.6cm}p{10.4cm}}
+\toprule
+\textbf{Categoria} & \textbf{Critério} \\
+\midrule
+Bugs técnicos e sincronização & Falhas de funcionamento, travamentos, problemas de login ou senha, erros de sincronização bancária ou entre dispositivos e perda técnica de dados. \\
+Usabilidade e funcionalidades & Dificuldades de navegação ou interface, tradução incompleta, recursos ausentes e pedidos de novas funcionalidades. \\
+Avaliações não informativas & Comentários vagos ou genéricos sem crítica concreta e elogios residuais. \\
+Outros idiomas & Agrupamentos predominantemente em idioma distinto do corpus modelado. \\
+Fora do escopo & Temas alheios ao design enganoso do aplicativo, como alertas de segurança de aplicativos bancários de terceiros ou atendimento genérico. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Funil de filtragem e redução do corpus de avaliações ($N_0 \to N_5$).}
+\label{tab:funil}
+\small
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Etapa} & \textbf{$N$ antes} & \textbf{Removidos} & \textbf{$N$ depois} \\
+\midrule
+Coleta bruta ($N_0$)                                      & ---     & ---     & 278.046 \\
+Pré-processamento ($N_0 \to N_1$)$^a$                     & 278.046 &  76.959 & 201.087 \\
+Filtro de sentimento + estrelas ($N_1 \to N_2$)$^b$       & 201.087 & 149.324 &  51.763 \\
+Deduplicação intermercados ES/MX e marcadores$^c$         &  51.763 &   6.301 &  45.462 \\
+Outliers do BERTopic (tópico $-1$; $\to N_3$)             &  45.462 &  23.225 &  22.237 \\
+Clusters pequenos ($< 15$ avaliações; $\to N_4$)          &  22.237 &       0 &  22.237 \\
+Exclusões temáticas (triagem manual; $\to N_5$)$^d$       &  22.237 &  16.584 &   5.653 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\raggedright\scriptsize
+$^a$170 vazias, 70.999 com $\le 3$ palavras e 5.790 duplicatas exatas.\\
+$^b$127.412 com nota $> 3$ e 21.912 com nota $\le 3$ descartadas por sentimento positivo.\\
+$^c$6.300 duplicatas exatas compartilhadas entre Espanha e México na Google Play e 1 texto vazio em português após supressão dos marcadores de censura.\\
+$^d$197 tópicos excluídos: bugs técnicos e sincronização (11.298), usabilidade e funcionalidades (3.846), não informativas (1.415), fora do escopo (25) e outros idiomas (0); 63 tópicos mantidos.
+\end{table}
+
+\input{tabelas/temas_mercado}
+\input{tabelas/sensibilidade}
+\end{document}

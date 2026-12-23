@@ -41,6 +41,8 @@ SHORT = dict(THEMES)
 MARKET_LABEL = {"br": "Brasil", "us": "EUA", "es": "Espanha", "mx": "México"}
 HIGH = ["Forced Action", "Sneaking", "Obstruction", "Interface Interference", "Social Engineering"]
 TOP_APPS = 10
+GEN = r"% Gerado por src/14_results_etapa6.py a partir de outputs/ e data/topicos/; não editar à mão."
+COLORS = ["blue!60", "orange!80", "green!55!black", "purple!70", "gray!45", "gray!20"]
 
 
 def br_int(n):
@@ -164,28 +166,22 @@ def app_table(df):
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     (TABELAS / "prevalencia_apps.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Figura: composição temática (%) dos 10 maiores apps (pgfplots, sem imagem externa)
-    colors = ["blue!60", "orange!80", "green!55!black", "purple!70"]
-    names = [f"{m.replace('_', chr(92) + '_')}" for m in top.index]
-    fig = [r"% Gerado por src/14_results_etapa6.py a partir de data/topicos/; não editar à mão.",
-           r"\begin{figure}[htbp]", r"\centering",
-           r"\begin{tikzpicture}",
-           r"\begin{axis}[xbar stacked, width=0.82\textwidth, height=7.2cm, xmin=0, xmax=100, bar width=7pt,",
-           r"  symbolic y coords={" + ",".join(names[::-1]) + "}, ytick=data, yticklabel style={font=\\scriptsize\\ttfamily},",
-           r"  xlabel={\% das avaliações mapeadas do app}, xlabel style={font=\small}, tick label style={font=\scriptsize},",
-           r"  legend style={at={(0.5,-0.22)}, anchor=north, legend columns=2, font=\scriptsize}, enlarge y limits=0.07]"]
-    for t, col, lab in zip(THEME_IDS, colors, ["Falsa gratuidade e paywalls", "Teste, renovação e cancelamento",
-                                               "Publicidade intrusiva", "Dados sensíveis e conta presa"]):
-        coords = " ".join(f"({100 * top.loc[m, t] / top.loc[m, 'mapeadas']:.1f},{n})"
-                          for m, n in zip(top.index[::-1], names[::-1]))
-        fig.append(f"\\addplot+[fill={col}, draw=none] coordinates {{{coords}}};")
-    fig.append("\\legend{" + ",".join("{" + lab + "}" for lab in ["Falsa gratuidade e \\textit{paywalls}", "Teste, renovação e cancelamento",
-                                                       "Publicidade intrusiva", "Dados sensíveis e conta presa"]) + "}")
-    fig += [r"\end{axis}", r"\end{tikzpicture}",
-            f"\\caption{{Composição temática das avaliações mapeadas dos {TOP_APPS} aplicativos com mais avaliações "
-            r"mapeadas, que somam " + br_pct(100 * top.mapeadas.sum() / total) + r"\% das " + br_int(total) + " avaliações mapeadas.}",
-            r"\label{fig:apps}", r"\end{figure}"]
-    (TABELAS / "figura_apps.tex").write_text("\n".join(fig) + "\n", encoding="utf-8")
+    # Figura: curva de concentração (% acumulado das avaliações mapeadas por app, do maior ao menor)
+    cum = (per_app.mapeadas.cumsum() / total * 100).round(2).tolist()
+    pts = " ".join(f"({i},{v})" for i, v in enumerate([0.0] + cum))
+    k = len(cum)
+    fig = [GEN, r"\begin{figure}[htbp]", r"\centering", r"\begin{tikzpicture}",
+           r"\begin{axis}[width=0.78\textwidth, height=6cm, xmin=0, xmax=" + str(k) + r", ymin=0, ymax=100,",
+           r"  xlabel={Aplicativos ordenados por avaliações mapeadas}, ylabel={\% acumulado das mapeadas},",
+           r"  label style={font=\small}, tick label style={font=\scriptsize}, grid=major, grid style={gray!25}]",
+           r"\addplot[very thick, blue!70!black] coordinates {" + pts + "};",
+           r"\addplot[dashed, gray] coordinates {(0,0) (" + str(k) + ",100)};",
+           r"\end{axis}", r"\end{tikzpicture}",
+           r"\caption{Concentração das " + br_int(total) + r" avaliações mapeadas aos quatro temas entre os " + str(k)
+           + r" aplicativos com ao menos uma avaliação mapeada. O maior aplicativo responde por " + br_pct(cum[0], 2)
+           + r"\%, os três maiores por " + br_pct(cum[2], 2) + r"\% e os dez maiores por " + br_pct(cum[9], 2)
+           + r"\%; a linha tracejada indica distribuição uniforme.}", r"\label{fig:concentracao}", r"\end{figure}"]
+    (TABELAS / "figura_concentracao.tex").write_text("\n".join(fig) + "\n", encoding="utf-8")
 
     # Concentração e sensibilidade: o que muda se o maior app sair da análise
     big = per_app.index[0]
@@ -275,6 +271,88 @@ def stars_context(df):
     return out
 
 
+
+def funnel_figure(n5):
+    """Fluxograma do funil N0 -> N5, somando os quatro mercados e as duas lojas (outputs/funnel_metrics*.json)."""
+    n0 = n1 = n2 = 0
+    for f in sorted(C.OUTPUTS.glob("funnel_metrics*.json")):
+        m = json.loads(f.read_text(encoding="utf-8"))
+        for k, v in m.items():
+            if k.startswith("06_sentiment"):
+                n0 += int(v["preprocessing"]["n0_collected"])
+                n1 += int(v["preprocessing"]["n1_after_preprocessing"])
+                n2 += int(v["critical_reviews"])
+    main = json.loads((C.OUTPUTS / "funnel_metrics.json").read_text(encoding="utf-8"))
+    bt = [main[f"11_bertopic_{lg}"] for lg in ("pt", "en", "es")]
+    n2b = sum(int(b["n_input"]) for b in bt)
+    n3 = sum(int(b["n3_after_outliers"]) for b in bt)
+    n4 = sum(int(b["n4_after_small_clusters"]) for b in bt)
+    steps = [("Avaliações coletadas ($N_0$)", n0, None),
+             ("Pré-processadas ($N_1$)", n1, "vazias, curtas ($\\le 3$ palavras) e duplicatas"),
+             ("Críticas ($N_2$): nota $\\le 3$ e sentimento negativo ou neutro", n2, "nota $> 3$ ou sentimento positivo"),
+             ("Entrada do BERTopic", n2b, "duplicatas entre Espanha e México e textos vazios"),
+             ("Em tópicos ($N_3 = N_4$)", n3, "\\textit{outliers} (tópico $-1$)"),
+             ("Corpus final ($N_5$)", n5, "tópicos excluídos na triagem manual")]
+    if n4 != n3:
+        raise SystemExit("N4 difere de N3: atualize a figura do funil para mostrar a etapa de clusters pequenos.")
+    lines = [GEN, r"\begin{figure}[htbp]", r"\centering",
+             r"\begin{tikzpicture}[node distance=7mm, box/.style={draw, rounded corners, fill=blue!6, minimum width=6.6cm, align=center, font=\small},",
+             r"  rm/.style={font=\scriptsize, align=left, text width=5cm}, >=stealth]"]
+    prev = None
+    for i, (lab, n, why) in enumerate(steps):
+        pos = "" if prev is None else f"[below=of b{i - 1}]"
+        lines.append(f"\\node[box] (b{i}) {pos} {{{lab}\\\\\\textbf{{{br_int(n)}}}}};")
+        if prev is not None:
+            lines.append(f"\\draw[->] (b{i - 1}) -- (b{i}) node[midway, right=3.4cm, rm] {{$-${br_int(prev - n)}: {why}}};")
+        prev = n
+    lines += [r"\end{tikzpicture}",
+              r"\caption{Funil de redução do corpus, somados os quatro mercados e as duas lojas. O detalhamento por mercado e loja está no material suplementar.}",
+              r"\label{fig:funil}", r"\end{figure}"]
+    (TABELAS / "figura_funil.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return {"n0": n0, "n1": n1, "n2": n2, "n2_entrada_bertopic": n2b, "n3": n3, "n4": n4, "n5": n5}
+
+
+def themes_bar(df):
+    """Barras horizontais: % de N5 em cada tema e nas duas categorias sem padrão enganoso explícito."""
+    cats = THEME_IDS + ["insufficient_evidence", "not_a_dark_pattern"]
+    labels = [SHORT[t] for t in THEME_IDS] + ["Evidência insuficiente", "Não caracteriza padrão enganoso"]
+    n = len(df)
+    vals = [round(100 * int((df.categoria == c).sum()) / n, 2) for c in cats]
+    ys = [f"c{i}" for i in range(len(cats))]
+    lines = [GEN, r"\begin{figure}[htbp]", r"\centering", r"\begin{tikzpicture}",
+             r"\begin{axis}[xbar, width=0.7\textwidth, height=6cm, xmin=0, xmax=40, bar width=9pt,",
+             r"  symbolic y coords={" + ",".join(ys[::-1]) + r"}, ytick=data,",
+             r"  yticklabels={" + ",".join("{" + l + "}" for l in labels[::-1]) + r"},",
+             r"  yticklabel style={font=\scriptsize}, tick label style={font=\scriptsize}, xlabel={\% de $N_5$}, xlabel style={font=\small},",
+             r"  nodes near coords, nodes near coords style={font=\scriptsize}, point meta=explicit symbolic, enlarge y limits=0.12]"]
+    coords = " ".join(f"({v},{y}) [{br_pct(v, 2)}]" for v, y in zip(vals[::-1], ys[::-1]))
+    lines += [r"\addplot[fill=blue!55, draw=none] coordinates {" + coords + "};", r"\end{axis}", r"\end{tikzpicture}",
+              r"\caption{Distribuição das " + br_int(n) + r" avaliações de $N_5$ pelos quatro temas e pelas categorias sem padrão enganoso explícito.}",
+              r"\label{fig:temas}", r"\end{figure}"]
+    (TABELAS / "figura_temas.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def market_stacked(df):
+    """Barras empilhadas a 100%: composição temática de N5 em cada mercado."""
+    order = ["br", "us", "es", "mx"]
+    t = theme_by(df, "market", order)
+    pct = t / t.sum() * 100
+    labels = [SHORT[x] for x in THEME_IDS] + ["Evidência insuficiente", "Não caracteriza padrão enganoso"]
+    lines = [GEN, r"\begin{figure}[htbp]", r"\centering", r"\begin{tikzpicture}",
+             r"\begin{axis}[xbar stacked, width=0.8\textwidth, height=5.2cm, xmin=0, xmax=100, bar width=12pt,",
+             r"  symbolic y coords={" + ",".join(MARKET_LABEL[m] for m in order[::-1]) + r"}, ytick=data,",
+             r"  tick label style={font=\scriptsize}, xlabel={\% das avaliações de $N_5$ do mercado}, xlabel style={font=\small},",
+             r"  legend style={at={(0.5,-0.3)}, anchor=north, legend columns=2, font=\scriptsize}, enlarge y limits=0.18]"]
+    for cat, col in zip(t.index, COLORS):
+        coords = " ".join(f"({pct.loc[cat, m]:.1f},{MARKET_LABEL[m]})" for m in order[::-1])
+        lines.append(f"\\addplot+[fill={col}, draw=none] coordinates {{{coords}}};")
+    lines += [r"\legend{" + ",".join("{" + l + "}" for l in labels) + "}", r"\end{axis}", r"\end{tikzpicture}",
+              r"\caption{Composição temática de $N_5$ por mercado (" + ", ".join(f"{MARKET_LABEL[m]}: $n = {br_int(t[m].sum())}$" for m in order)
+              + r"). A coleta difere entre mercados (Seção~\ref{sec:limitacoes}), o que limita a comparação direta; os valores estão no material suplementar.}",
+              r"\label{fig:temas_mercado}", r"\end{figure}"]
+    (TABELAS / "figura_temas_mercado.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def main():
     TABELAS.mkdir(parents=True, exist_ok=True)
     df, sample = load()
@@ -288,7 +366,10 @@ def main():
         "temas_por_mercado": table_market(df),
         "apps": app_table(df),
         "amostra_codificada": table_sample(sample),
+        "funil_figura": funnel_figure(int(len(df))),
     }
+    themes_bar(df)
+    market_stacked(df)
     update_metrics("14_results_etapa6", result)
     print(json.dumps({k: result[k] for k in ("n5", "categorias", "sentimento_n1")}, ensure_ascii=False))
     print("apps:", json.dumps({k: v for k, v in result["apps"].items() if k != "sensibilidade_sem_maior_app"}, ensure_ascii=False))
