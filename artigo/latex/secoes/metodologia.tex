@@ -31,27 +31,8 @@ Mantido & Filtro por interseção (nota $\le 3$ e sentimento negativo ou neutro)
 
 \subsection{Seleção dos aplicativos e coleta}
 
-\textbf{Strings de busca.} Seguindo \textcite{alsebayel2025}, definimos previamente seis strings de busca (S1--S6), sem consultas por nomes de marca, preservando a mesma intenção de busca nas traduções para inglês e espanhol (Tabela~\ref{tab:strings}). Em 22 de novembro de 2026, cada string foi consultada individualmente na Google Play Store e na Apple App Store, registrando-se até os 30 primeiros resultados retornados por termo em cada loja e mercado.
+\textbf{Strings de busca.} Seguindo \textcite{alsebayel2025}, definimos previamente seis strings de busca (S1--S6), sem consultas por nomes de marca, preservando a mesma intenção de busca nas traduções para inglês e espanhol (Tabela~\ref{S-tab:strings} do material suplementar). Em 22 de novembro de 2026, cada string foi consultada individualmente na Google Play Store e na Apple App Store, registrando-se até os 30 primeiros resultados retornados por termo em cada loja e mercado.
 
-\begin{table}[htbp]
-\centering
-\caption{Strings de busca aplicadas na Google Play Store e na Apple App Store por mercado e idioma.}
-\label{tab:strings}
-\small
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llll}
-\toprule
-\textbf{ID} & \textbf{Brasil (pt)} & \textbf{Estados Unidos (en)} & \textbf{Espanha e México (es)} \\
-\midrule
-S1 & \texttt{finanças} & \texttt{finance} & \texttt{finanzas} \\
-S2 & \texttt{organizador de finanças} & \texttt{finance organizer} & \texttt{organizador de finanzas} \\
-S3 & \texttt{educador de finanças} & \texttt{finance educator} & \texttt{educador de finanzas} \\
-S4 & \texttt{aplicativos financeiros} & \texttt{financial apps} & \texttt{aplicaciones financieras} \\
-S5 & \texttt{ia para finanças} & \texttt{ai for finance} & \texttt{ia para finanzas} \\
-S6 & \texttt{organizador financeiro com ia} & \texttt{ai financial organizer} & \texttt{organizador financiero con ia} \\
-\bottomrule
-\end{tabular}}
-\end{table}
 
 \textbf{Extração e deduplicação intraloja.} Na Google Play Store, a busca e a coleta de metadados utilizaram a biblioteca \texttt{google-play-scraper}\footnote{\url{https://github.com/JoMingyu/google-play-scraper}}, com recurso à página pública de busca quando a biblioteca falha ao ler resultados em destaque e complementação da data de atualização pela página pública do aplicativo quando o campo retorna ausente. Na Apple App Store, os metadados foram obtidos pela iTunes Search API oficial. Para cada ocorrência foram registrados identificador do aplicativo, título, desenvolvedor, categoria, número de avaliações, nota média, data da última atualização, descrição oficial, URL, faixa de instalações (apenas Google Play), termo de origem e posição no ranqueamento. Entradas duplicadas entre as seis strings dentro da mesma loja foram removidas pelo identificador único (\texttt{appId} na Google Play; \texttt{trackId} na App Store), preservando-se os termos de origem e a melhor posição obtida. Ao todo, as buscas retornaram 1.246 ocorrências (632 na Google Play e 614 na App Store).
 
@@ -85,35 +66,8 @@ Na triagem intraloja dos quatro mercados, foram excluídos 687 registros únicos
 
 \textbf{Verificação de disponibilidade e pareamento entre lojas.} Como o critério (6) exige presença do aplicativo nas duas lojas, e não necessariamente sua aparição simultânea entre os 30 primeiros resultados de busca em ambas, cada aplicativo elegível em apenas uma loja foi pesquisado pelo título na loja complementar, no mesmo mercado. Apenas correspondências com o mesmo nome-base de marca foram avaliadas pelas mesmas regras de elegibilidade em cascata, sendo incorporadas com origem rastreável (\texttt{availability\_check}) sem alterar as strings de busca. Em seguida, o pareamento 1:1 entre lojas operou em quatro camadas ordenadas por confiança: \texttt{exact} (título e desenvolvedor normalizados idênticos), \texttt{exact\_title} (título normalizado idêntico, admitindo variação de razão social), \texttt{normalized\_brand} (mesmo nome-base de marca e similaridade de desenvolvedor $\ge 0{,}75$) e \texttt{fuzzy\_review} (similaridade combinada $\ge 0{,}85$ ou mesma marca com desenvolvedor divergente), sendo esta última aceita apenas após confirmação manual. Nenhum par permaneceu pendente de revisão manual em qualquer mercado. Nos mercados internacionais, uma validação manual complementar descartou 4 aplicativos fora do escopo que haviam atravessado as regras lexicais (1 nos Estados Unidos, 1 na Espanha e 2 no México), resultando em 89 entradas aplicativo--mercado (67 aplicativos distintos, dos quais 12 figuram em mais de um mercado).
 
-\textbf{Coleta das avaliações.} As avaliações públicas foram coletadas apenas para os aplicativos da amostra pareada em cada mercado. Na Google Play Store, a coleta empregou a biblioteca \texttt{google-play-scraper}, ordenada das avaliações mais recentes para as mais antigas. No Brasil, coletou-se todo o histórico acessível pela loja (223.688 avaliações de 40 aplicativos); nos mercados internacionais, coletaram-se diretamente as avaliações de 1, 2 e 3 estrelas na origem, limitadas a até 1.000 avaliações por nota e por aplicativo (até 3.000 por aplicativo). Na Apple App Store, diferentemente de \textcite{alsebayel2025} --- que a empregaram apenas na busca e triagem ---, a loja foi mantida como fonte de avaliações por decisão das autoras, visando ampliar a comparação entre plataformas. A coleta utilizou o \textit{feed} RSS público de avaliações da Apple (ordenado por \texttt{mostrecent}), cujo limite técnico é de 10 páginas de 50 entradas (no máximo as 500 avaliações mais recentes por aplicativo), concatenando título e corpo em um único texto. Ao todo, foram coletadas 278.046 avaliações brutas (262.678 na Google Play e 15.368 na App Store), detalhadas na Tabela~\ref{tab:coleta}. Em razão do limite de recência do \textit{feed} RSS e do recorte por estrelas na Google Play fora do Brasil, os volumes e horizontes temporais diferem entre plataformas e mercados. Além disso, as lojas da Espanha e do México podem retornar avaliações em espanhol oriundas de outros países, motivo pelo qual os dados são analisados por mercado de coleta e idioma, sem inferir o país de residência do autor.
+\textbf{Coleta das avaliações.} As avaliações públicas foram coletadas apenas para os aplicativos da amostra pareada em cada mercado. Na Google Play Store, a coleta empregou a biblioteca \texttt{google-play-scraper}, ordenada das avaliações mais recentes para as mais antigas. No Brasil, coletou-se todo o histórico acessível pela loja (223.688 avaliações de 40 aplicativos); nos mercados internacionais, coletaram-se diretamente as avaliações de 1, 2 e 3 estrelas na origem, limitadas a até 1.000 avaliações por nota e por aplicativo (até 3.000 por aplicativo). Na Apple App Store, diferentemente de \textcite{alsebayel2025} --- que a empregaram apenas na busca e triagem ---, a loja foi mantida como fonte de avaliações por decisão das autoras, visando ampliar a comparação entre plataformas. A coleta utilizou o \textit{feed} RSS público de avaliações da Apple (ordenado por \texttt{mostrecent}), cujo limite técnico é de 10 páginas de 50 entradas (no máximo as 500 avaliações mais recentes por aplicativo), concatenando título e corpo em um único texto. Ao todo, foram coletadas 278.046 avaliações brutas (262.678 na Google Play e 15.368 na App Store), detalhadas na Tabela~\ref{S-tab:coleta} do material suplementar. Em razão do limite de recência do \textit{feed} RSS e do recorte por estrelas na Google Play fora do Brasil, os volumes e horizontes temporais diferem entre plataformas e mercados. Além disso, as lojas da Espanha e do México podem retornar avaliações em espanhol oriundas de outros países, motivo pelo qual os dados são analisados por mercado de coleta e idioma, sem inferir o país de residência do autor.
 
-\begin{table}[htbp]
-\centering
-\caption{Funil de busca, triagem, pareamento entre lojas e coleta bruta de avaliações ($N_0$) por mercado.}
-\label{tab:coleta}
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lrrrrrrrrr}
-\toprule
-\textbf{Mercado} & \textbf{Ocorr.} & \textbf{Únicos} & \textbf{Eleg.} & \textbf{Eleg.} & \textbf{Pares} & \textbf{Amostra} & \textbf{Aval.} & \textbf{Aval.} & \textbf{Total} \\
- & \textbf{GP / AS} & \textbf{GP / AS} & \textbf{GP}$^a$ & \textbf{AS}$^a$ & \textbf{2 lojas} & \textbf{final}$^b$ & \textbf{GP} & \textbf{AS} & \textbf{($N_0$)} \\
-\midrule
-Brasil (pt)         & 180 / 170 &  98 / 147 & 58 & 64 & 40 & 40 & 223.688 &  5.467 & 229.155 \\
-Estados Unidos (en) & 163 / 165 & 115 / 138 & 36 & 42 & 25 & 24 &  23.638 &  6.664 &  30.302 \\
-Espanha (es)        & 145 / 138 & 101 / 123 & 24 & 35 & 12 & 11 &   7.441 &    901 &   8.342 \\
-México (es)         & 144 / 141 & 106 / 122 & 34 & 29 & 16 & 14 &   7.911 &  2.336 &  10.247 \\
-\midrule
-\textbf{Total}      & \textbf{632 / 614} & \textbf{---} & \textbf{---} & \textbf{---} & \textbf{93} & \textbf{89}$^c$ & \textbf{262.678} & \textbf{15.368} & \textbf{278.046} \\
-\bottomrule
-\end{tabular}}
-
-\smallskip
-\raggedright\scriptsize
-$^a$Inclui os aplicativos elegíveis incorporados na verificação cruzada de disponibilidade (\texttt{availability\_check}): Brasil (+7 GP, +18 AS), Estados Unidos (+11 GP, +7 AS), Espanha (+0 GP, +7 AS) e México (+4 GP, +5 AS).\\
-$^b$Após validação manual nos mercados internacionais (removidos 1 nos EUA, 1 na Espanha e 2 no México).\\
-$^c$Corresponde a 67 aplicativos distintos; 12 aplicativos aparecem em mais de um mercado.
-\end{table}
 
 \textbf{Anonimização, mascaramento e redação de dados.} A anonimização ocorre desde a ingestão por política de lista de permissão (\textit{allowlist}): nomes de usuário, imagens de perfil, links e identificadores das avaliações são descartados na coleta, mantendo-se apenas a máscara do aplicativo, o texto, a nota, o idioma e a data. Cada aplicativo recebe uma máscara aleatória no formato \texttt{APP\_xxx}, sorteada de maneira não alfabética e mantida consistente entre lojas e mercados; a tabela de correspondência permanece em diretório privado fora do repositório e não é compartilhada, reduzindo o viés dos pesquisadores e evitando a atribuição de práticas a aplicativos específicos \parencite{alsebayel2025}. Na redação textual, regras determinísticas substituem e-mails (\texttt{[EMAIL]}), URLs (\texttt{[URL]}), CPFs (\texttt{[CPF]}), telefones (\texttt{[PHONE]}), sequências numéricas ambíguas (\texttt{[POSSIBLE\_PHONE\_OR\_NUMBER]}), identificadores com \texttt{@} (\texttt{[HANDLE]}) e nomes próprios autodeclarados em assinaturas ou saudações (\texttt{[NOME]}). Na preparação das cópias de trabalho e compartilhamento, uma expressão regular insensível a maiúsculas e acentos substitui as marcas dos aplicativos da amostra por \texttt{[APP]}; para marcas que coincidem com palavras ou expressões de uso comum, substitui-se apenas a grafia de nome próprio (iniciais maiúsculas ou contexto de citação do aplicativo), a fim de preservar a legibilidade, de modo que menções desses nomes escritas em minúsculas e indistinguíveis da expressão comum podem permanecer. Em seguida, o modelo multilíngue de reconhecimento de entidades nomeadas \texttt{Davlan/bert-base-multilingual-cased-ner-hrl}\footnote{\url{https://huggingface.co/Davlan/bert-base-multilingual-cased-ner-hrl}} (limiar de confiança $\ge 0{,}6$, com expansão para palavra inteira e segmentação de textos longos em blocos de até 800 caracteres) substitui menções a pessoas (\texttt{[NOME]}), outras organizações (\texttt{[MARCA]}) e lugares (\texttt{[LOCAL]}). Ademais, as datas são truncadas ao dia (\texttt{AAAA-MM-DD}), removendo-se o horário exato, e uma verificação automatizada impede a gravação das tabelas públicas caso detecte marcas residuais de aplicativos, identificadores diretos ou datas com hora. Como a redação automática pode apresentar falhas e não garante anonimização absoluta, os trechos eventualmente citados no artigo são parafraseados para impedir a reidentificação dos avaliadores por busca reversa.
 
@@ -124,66 +78,15 @@ $^c$Corresponde a 67 aplicativos distintos; 12 aplicativos aparecem em mais de u
 
 Em conformidade com o protocolo adotado, o pré-processamento é aplicado \textbf{antes} da análise de sentimento e do filtro por estrelas, sempre sobre uma cópia dos dados, mantendo-se intacto o conjunto bruto coletado ($N_0$). Como unidade textual, definimos \textit{palavra} como sequência de caracteres delimitada por espaços em branco. O procedimento executa quatro operações sequenciais em cada mercado e loja: (1) remoção de avaliações com texto vazio após a supressão de espaços nas extremidades; (2) remoção de avaliações com três ou menos palavras ($\le 3$), por conterem informação insuficiente para a modelagem de tópicos; (3) geração de uma versão normalizada do texto em minúsculas com espaços padronizados, \textbf{sem} remoção de \textit{stopwords} nem \textit{stemming}, preservando o contexto semântico exigido pelos \textit{embeddings} na etapa de modelagem de tópicos; e (4) remoção de duplicatas exatas sobre o texto normalizado dentro de cada loja, retendo-se a ocorrência cronologicamente mais antiga. Para preservar sinais de ênfase lexical (como uso de letras maiúsculas) explorados pelo LeIA e pelo VADER, a análise de sentimento da etapa seguinte incide sobre o texto original das avaliações retidas em $N_1$.
 
-No Brasil, das 223.688 avaliações coletadas na Google Play, foram removidas 158 avaliações vazias, 67.507 com três ou menos palavras e 5.739 duplicatas exatas, restando 150.284 avaliações ($N_1$); na App Store, das 5.467 coletadas, foram removidas 0 vazias, 315 curtas e 16 duplicatas, restando 5.136 avaliações (155.420 no total). Nos Estados Unidos, restaram 21.952 avaliações na Google Play (de 23.638 coletadas) e 6.451 na App Store (de 6.664), totalizando 28.403 avaliações. Na Espanha, restaram 6.876 avaliações na Google Play (de 7.441) e 866 na App Store (de 901), somando 7.742 avaliações; no México, restaram 7.327 na Google Play (de 7.911) e 2.195 na App Store (de 2.336), totalizando 9.522 avaliações. No conjunto dos quatro mercados, das 278.046 avaliações brutas ($N_0$), foram removidas 170 avaliações vazias, 70.999 com três ou menos palavras e 5.790 duplicatas exatas (76.959 remoções), resultando em 201.087 avaliações pré-processadas ($N_1$), conforme detalhado na Tabela~\ref{tab:preprocessamento}.
+No Brasil, das 223.688 avaliações coletadas na Google Play, foram removidas 158 avaliações vazias, 67.507 com três ou menos palavras e 5.739 duplicatas exatas, restando 150.284 avaliações ($N_1$); na App Store, das 5.467 coletadas, foram removidas 0 vazias, 315 curtas e 16 duplicatas, restando 5.136 avaliações (155.420 no total). Nos Estados Unidos, restaram 21.952 avaliações na Google Play (de 23.638 coletadas) e 6.451 na App Store (de 6.664), totalizando 28.403 avaliações. Na Espanha, restaram 6.876 avaliações na Google Play (de 7.441) e 866 na App Store (de 901), somando 7.742 avaliações; no México, restaram 7.327 na Google Play (de 7.911) e 2.195 na App Store (de 2.336), totalizando 9.522 avaliações. No conjunto dos quatro mercados, das 278.046 avaliações brutas ($N_0$), foram removidas 170 avaliações vazias, 70.999 com três ou menos palavras e 5.790 duplicatas exatas (76.959 remoções), resultando em 201.087 avaliações pré-processadas ($N_1$), conforme detalhado na Tabela~\ref{S-tab:preprocessamento} do material suplementar.
 
-\begin{table}[htbp]
-\centering
-\caption{Funil de pré-processamento ($N_0 \to N_1$) por mercado e loja.}
-\label{tab:preprocessamento}
-\small
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lrrrrr}
-\toprule
-\textbf{Mercado / Loja} & \textbf{Brutas ($N_0$)} & \textbf{Vazias} & \textbf{$\le 3$ pal.} & \textbf{Duplicatas} & \textbf{Restantes ($N_1$)} \\
-\midrule
-Brasil --- Google Play         & 223.688 & 158 & 67.507 & 5.739 & 150.284 \\
-Brasil --- App Store           &   5.467 &   0 &    315 &    16 &   5.136 \\
-Estados Unidos --- Google Play &  23.638 &   2 &  1.664 &    20 &  21.952 \\
-Estados Unidos --- App Store   &   6.664 &   0 &    212 &     1 &   6.451 \\
-Espanha --- Google Play        &   7.441 &   5 &    556 &     4 &   6.876 \\
-Espanha --- App Store          &     901 &   0 &     33 &     2 &     866 \\
-México --- Google Play         &   7.911 &   5 &    575 &     4 &   7.327 \\
-México --- App Store           &   2.336 &   0 &    137 &     4 &   2.195 \\
-\midrule
-\textbf{Total}                 & \textbf{278.046} & \textbf{170} & \textbf{70.999} & \textbf{5.790} & \textbf{201.087} \\
-\bottomrule
-\end{tabular}}
-\end{table}
 
 \subsection{Análise de sentimento e filtro de criticidade}
 
 Para identificar relatos críticos sobre o conjunto pré-processado ($N_1$), aplicamos classificadores adequados ao idioma de cada mercado: o LeIA \parencite{almeida2018}, adaptação léxica do VADER para o português (para uma revisão da análise de sentimento em português, ver \textcite{pereira2021}), no Brasil; o VADER \parencite{hutto2014}, nos Estados Unidos; e o \textit{pysentimiento} \parencite{perez2021}, baseado no modelo \texttt{robertuito-sentiment-analysis}, na Espanha e no México. No LeIA e no VADER, adotaram-se os limiares padrão do índice \textit{compound}: valores $\ge 0{,}05$ indicam sentimento positivo, valores $\le -0{,}05$ indicam sentimento negativo e valores no intervalo intermediário ($-0{,}05 < \textit{compound} < 0{,}05$) indicam sentimento neutro. No \textit{pysentimiento}, a decisão utiliza diretamente o rótulo previsto (\texttt{POS}, \texttt{NEU} ou \texttt{NEG}).
 
-Seguindo \textcite{alsebayel2025}, aplicamos uma regra de \textbf{interseção}: foram retidas somente as avaliações com nota igual ou inferior a três estrelas ($\le 3$) \textbf{e} sentimento negativo ou neutro (\textit{compound} $< 0{,}05$ em português e inglês; rótulos \texttt{NEG} ou \texttt{NEU} em espanhol), descartando-se as avaliações classificadas como positivas. A Tabela~\ref{tab:sentimento} apresenta a distribuição de polaridade sobre $N_1$, o volume que seria retido por um filtro baseado apenas na nota em estrelas e o total de \textit{avaliações críticas} ($N_2$) obtido pela combinação. No conjunto dos quatro mercados, o filtro apenas por estrelas reteria 73.675 avaliações (excluindo 127.412 com nota $> 3$); a interseção com o sentimento descartou ainda 21.912 avaliações positivas, resultando em 51.763 \textit{avaliações críticas} ($N_2$): 24.336 no Brasil (22.316 Google Play e 2.020 App Store), 13.586 nos Estados Unidos (12.188 e 1.398), 6.587 na Espanha (6.305 e 282) e 7.254 no México (6.735 e 519).\footnote{Ressalta-se que, como a coleta na Google Play dos mercados internacionais já filtrou notas de 1 a 3 estrelas na origem, a proporção de avaliações negativas nesses recortes não é diretamente comparável à do Brasil ou da App Store; além disso, nos aplicativos presentes tanto na Espanha quanto no México, há sobreposição de avaliações em espanhol na Google Play.}
+Seguindo \textcite{alsebayel2025}, aplicamos uma regra de \textbf{interseção}: foram retidas somente as avaliações com nota igual ou inferior a três estrelas ($\le 3$) \textbf{e} sentimento negativo ou neutro (\textit{compound} $< 0{,}05$ em português e inglês; rótulos \texttt{NEG} ou \texttt{NEU} em espanhol), descartando-se as avaliações classificadas como positivas. A Tabela~\ref{S-tab:sentimento} do material suplementar apresenta a distribuição de polaridade sobre $N_1$, o volume que seria retido por um filtro baseado apenas na nota em estrelas e o total de \textit{avaliações críticas} ($N_2$) obtido pela combinação. No conjunto dos quatro mercados, o filtro apenas por estrelas reteria 73.675 avaliações (excluindo 127.412 com nota $> 3$); a interseção com o sentimento descartou ainda 21.912 avaliações positivas, resultando em 51.763 \textit{avaliações críticas} ($N_2$): 24.336 no Brasil (22.316 Google Play e 2.020 App Store), 13.586 nos Estados Unidos (12.188 e 1.398), 6.587 na Espanha (6.305 e 282) e 7.254 no México (6.735 e 519).\footnote{Ressalta-se que, como a coleta na Google Play dos mercados internacionais já filtrou notas de 1 a 3 estrelas na origem, a proporção de avaliações negativas nesses recortes não é diretamente comparável à do Brasil ou da App Store; além disso, nos aplicativos presentes tanto na Espanha quanto no México, há sobreposição de avaliações em espanhol na Google Play.}
 
-\begin{table}[htbp]
-\centering
-\caption{Distribuição de sentimento em $N_1$ e filtro de criticidade ($N_1 \to N_2$) por mercado e loja.}
-\label{tab:sentimento}
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lrrrrrrr}
-\toprule
-\textbf{Mercado / Loja} & \textbf{$N_1$} & \textbf{Pos. (\%)} & \textbf{Neu. (\%)} & \textbf{Neg. (\%)} & \textbf{Nota $\le 3$} & \textbf{Pos. rem.} & \textbf{Críticas ($N_2$)} \\
-\midrule
-Brasil --- GP         & 150.284 & 68{,}50 & 10{,}52 & 20{,}98 & 31.507 &  9.191 & 22.316 \\
-Brasil --- AS         &   5.136 & 50{,}31 &  7{,}50 & 42{,}19 &  2.595 &    575 &  2.020 \\
-EUA --- GP$^a$        &  21.952 & 44{,}48 & 18{,}43 & 37{,}09 & 21.952 &  9.764 & 12.188 \\
-EUA --- AS            &   6.451 & 71{,}48 &  7{,}81 & 20{,}71 &  2.574 &  1.176 &  1.398 \\
-Espanha --- GP$^a$    &   6.876 &  8{,}30 & 25{,}12 & 66{,}58 &  6.876 &    571 &  6.305 \\
-Espanha --- AS        &     866 & 55{,}77 & 11{,}43 & 32{,}79 &    299 &     17 &    282 \\
-México --- GP$^a$     &   7.327 &  8{,}08 & 25{,}07 & 66{,}85 &  7.327 &    592 &  6.735 \\
-México --- AS         &   2.195 & 62{,}60 & 11{,}75 & 25{,}65 &    545 &     26 &    519 \\
-\midrule
-\textbf{Total}        & \textbf{201.087} & \textbf{---} & \textbf{---} & \textbf{---} & \textbf{73.675} & \textbf{21.912} & \textbf{51.763} \\
-\bottomrule
-\end{tabular}}
-
-\smallskip
-\raggedright\scriptsize
-$^a$Coletadas na Google Play apenas para notas de 1 a 3 estrelas; portanto, todas as avaliações em $N_1$ possuem nota $\le 3$.
-\end{table}
 
 Para auditar a qualidade da classificação automática, construímos uma amostra aleatória estratificada e reprodutível de 100 avaliações (\texttt{seed = 42}), composta por 50 avaliações retidas como críticas e 50 avaliações com nota $\le 3$ descartadas por sentimento positivo, distribuídas entre os três idiomas (34 em português, 33 em inglês e 33 em espanhol, sem duplicatas entre Espanha e México) e entre as duas lojas (70 da Google Play e 30 da App Store). A checagem manual identificou taxa de erro global de 40{,}0\% (40/100) na amostra balanceada, revelando forte assimetria entre os dois estratos: entre as avaliações retidas como críticas houve apenas 12{,}0\% de falsos positivos (6/50; precisão de 88{,}0\%), ao passo que entre as avaliações com nota $\le 3$ descartadas por sentimento positivo ocorreram 68{,}0\% de falsos negativos (34/50). Por idioma, a taxa de erro foi de 32{,}35\% em português (11/34, LeIA), 36{,}36\% em espanhol (12/33, \textit{pysentimiento}) e 51{,}52\% em inglês (17/33, VADER); por loja, de 37{,}14\% na Google Play (26/70) e 46{,}67\% na App Store (14/30). Esses resultados indicam que o filtro por interseção garante alta precisão no corpus crítico retido para a modelagem de tópicos, mas confirmam empiricamente que relatos relevantes podem ser excluídos por discrepância entre o sentimento atribuído automaticamente e a nota em estrelas, sobretudo em textos mistos, polidos ou irônicos.
 
@@ -191,87 +94,21 @@ Para auditar a qualidade da classificação automática, construímos uma amostr
 
 Dado o volume e a natureza não estruturada do corpus crítico, utilizamos o BERTopic \parencite{grootendorst2022,egger2022}, que combina \textit{embeddings} contextuais, redução de dimensionalidade via UMAP, agrupamento baseado em densidade via HDBSCAN e extração de palavras-chave por TF-IDF baseado em classes (c-TF-IDF). Diferentemente de abordagens de \textit{bag-of-words}, como o LDA, o BERTopic preserva o contexto semântico das avaliações. Adotamos a modelagem \textbf{separada por idioma} (português, inglês e espanhol), unindo em cada idioma as cópias redigidas da Google Play e da App Store com um identificador estável por avaliação (\texttt{R00001}--\texttt{R51763}), de modo a impedir que diferenças linguísticas dominem a geometria dos agrupamentos e a preservar a interpretabilidade das palavras-chave em cada língua. Na consolidação do corpus em espanhol (Espanha e México), removemos 6.300 duplicatas exatas compartilhadas entre as lojas Google Play dos dois mercados (mesmo aplicativo, loja, data, nota e texto redigido), evitando duplicidade artificial nos agrupamentos. Além disso, os marcadores de censura (\texttt{[NOME]}, \texttt{[APP]}, \texttt{[MARCA]}, \texttt{[LOCAL]} e demais rótulos) foram suprimidos temporariamente apenas na entrada de \textit{embeddings} e vetorização (com texto em minúsculas, sem remoção de \textit{stopwords} nem \textit{stemming} nos \textit{embeddings}), preservando-se os textos redigidos originais nos arquivos exportados; nesse passo, 1 avaliação em português ficou vazia e foi descartada, totalizando 45.462 avaliações únicas modeladas (24.335 em português, 13.586 em inglês e 7.541 em espanhol).
 
-O número de tópicos não foi pré-definido (\texttt{nr\_topics = None}). Em todos os idiomas, empregamos o modelo multilíngue de \textit{embeddings} \texttt{paraphrase-multilingual-MiniLM-L12-v2} (\texttt{sentence-transformers} 6.3.0), UMAP (\texttt{umap-learn} 0.6.0) com \texttt{n\_neighbors = 15}, \texttt{n\_components = 5}, \texttt{min\_dist = 0{,}0}, \texttt{metric = "cosine"} e semente fixa (\texttt{random\_state = 42}), HDBSCAN (\texttt{hdbscan} 0.8.44) com \texttt{min\_cluster\_size = 15}, \texttt{min\_samples = None} (padrão equivalente a \texttt{min\_cluster\_size}), \texttt{metric = "euclidean"}, \texttt{cluster\_selection\_method = "eom"} e \texttt{prediction\_data = True}, e \texttt{BERTopic} 0.17.4 (\texttt{Python} 3.14.4). Na representação das 10 palavras-chave por tópico via c-TF-IDF (\texttt{CountVectorizer}, \texttt{scikit-learn} 1.9.1), aplicamos listas de \textit{stopwords} gramaticais específicas de cada idioma (196 termos em português, 157 em inglês e 180 em espanhol), sem afetar os \textit{embeddings}. A coerência $c_v$ \parencite{roder2015} foi usada apenas para descrever a interpretabilidade dos tópicos, e não para escolher o número de tópicos, que resulta do HDBSCAN. Calculamos a $c_v$ por tópico sobre as 10 palavras-chave (janela deslizante booleana de 110 tokens e similaridade de cosseno sobre vetores NPMI indiretos, implementada em NumPy 2.5.5 em razão da indisponibilidade de binário do \texttt{gensim} para Python 3.14). O modelo identificou 260 tópicos no total: 116 em português ($c_v$ média $= 0{,}4689$), 98 em inglês ($c_v$ média $= 0{,}4664$) e 46 em espanhol ($c_v$ média $= 0{,}4594$), resumidos na Tabela~\ref{tab:bertopic}. Para o material suplementar, foram exportados por idioma a tabela completa de tópicos, palavras-chave e $c_v$, até cinco avaliações representativas por tópico (selecionadas por similaridade de cosseno ao centroide), o mapa interativo de distância intertópicos e a matriz de similaridade (\texttt{plotly} 7.2.0).
+O número de tópicos não foi pré-definido (\texttt{nr\_topics = None}). Em todos os idiomas, empregamos o modelo multilíngue de \textit{embeddings} \texttt{paraphrase-multilingual-MiniLM-L12-v2} (\texttt{sentence-transformers} 6.3.0), UMAP (\texttt{umap-learn} 0.6.0) com \texttt{n\_neighbors = 15}, \texttt{n\_components = 5}, \texttt{min\_dist = 0{,}0}, \texttt{metric = "cosine"} e semente fixa (\texttt{random\_state = 42}), HDBSCAN (\texttt{hdbscan} 0.8.44) com \texttt{min\_cluster\_size = 15}, \texttt{min\_samples = None} (padrão equivalente a \texttt{min\_cluster\_size}), \texttt{metric = "euclidean"}, \texttt{cluster\_selection\_method = "eom"} e \texttt{prediction\_data = True}, e \texttt{BERTopic} 0.17.4 (\texttt{Python} 3.14.4). Na representação das 10 palavras-chave por tópico via c-TF-IDF (\texttt{CountVectorizer}, \texttt{scikit-learn} 1.9.1), aplicamos listas de \textit{stopwords} gramaticais específicas de cada idioma (196 termos em português, 157 em inglês e 180 em espanhol), sem afetar os \textit{embeddings}. A coerência $c_v$ \parencite{roder2015} foi usada apenas para descrever a interpretabilidade dos tópicos, e não para escolher o número de tópicos, que resulta do HDBSCAN. Calculamos a $c_v$ por tópico sobre as 10 palavras-chave (janela deslizante booleana de 110 tokens e similaridade de cosseno sobre vetores NPMI indiretos, implementada em NumPy 2.5.5 em razão da indisponibilidade de binário do \texttt{gensim} para Python 3.14). O modelo identificou 260 tópicos no total: 116 em português ($c_v$ média $= 0{,}4689$), 98 em inglês ($c_v$ média $= 0{,}4664$) e 46 em espanhol ($c_v$ média $= 0{,}4594$), resumidos na Tabela~\ref{S-tab:bertopic} do material suplementar. Para o material suplementar, foram exportados por idioma a tabela completa de tópicos, palavras-chave e $c_v$, até cinco avaliações representativas por tópico (selecionadas por similaridade de cosseno ao centroide), o mapa interativo de distância intertópicos e a matriz de similaridade (\texttt{plotly} 7.2.0).
 
-\begin{table}[htbp]
-\centering
-\caption{Resultados da modelagem de tópicos com BERTopic por idioma (\texttt{random\_state = 42}).}
-\label{tab:bertopic}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lrrrrrrrr}
-\toprule
-\textbf{Idioma} & \textbf{Entrada} & \textbf{Tópicos} & \textbf{Outliers} & \textbf{Outliers} & \textbf{Após out.} & \textbf{Clusters} & \textbf{$c_v$} & \textbf{$c_v$} \\
- & \textbf{única} & \textbf{($T$)} & \textbf{($-1$)} & \textbf{(\%)} & \textbf{($N_3$ = $N_4$)} & \textbf{$< 15$} & \textbf{média} & \textbf{mediana} \\
-\midrule
-Português (BR)       & 24.335 & 116 & 13.824 & 56{,}81 & 10.511 & 0 & 0{,}4689 & 0{,}4536 \\
-Inglês (EUA)         & 13.586 &  98 &  6.526 & 48{,}03 &  7.060 & 0 & 0{,}4664 & 0{,}4305 \\
-Espanhol (ES + MX)$^a$ & 7.541 &  46 &  2.875 & 38{,}12 &  4.666 & 0 & 0{,}4594 & 0{,}4396 \\
-\midrule
-\textbf{Total}       & \textbf{45.462} & \textbf{260} & \textbf{23.225} & \textbf{51{,}09} & \textbf{22.237} & \textbf{0} & \textbf{---} & \textbf{---} \\
-\bottomrule
-\end{tabular}}
-
-\smallskip
-\raggedright\scriptsize
-$^a$Após remoção de 6.300 duplicatas exatas compartilhadas entre Espanha e México na Google Play (13.841 redigidas $\to$ 7.541 únicas). Em português, 1 avaliação ficou vazia após supressão dos marcadores de censura (24.336 $\to$ 24.335).
-\end{table}
 
 \subsection{Inspeção manual dos tópicos}
 
 \textbf{Remoção de \textit{outliers} e corte por tamanho mínimo.} Inspecionamos a saída do modelo removendo inicialmente as 23.225 avaliações classificadas como \textit{outliers} no tópico $-1$ (13.824 em português, 6.526 em inglês e 2.875 em espanhol), sem aplicação de \texttt{reduce\_outliers} para não forçar avaliações heterogêneas em agrupamentos temáticos, resultando em 22.237 avaliações agrupadas ($N_3$). Como o parâmetro \texttt{min\_cluster\_size = 15} do HDBSCAN já impôs o corte mínimo de 15 avaliações por agrupamento, 0 clusters ficaram abaixo desse limiar (0 avaliações removidas; $N_4 = 22.237$).
 
-\textbf{Recorte temático e categorias de exclusão.} Os 260 tópicos restantes (116 em português, 98 em inglês e 46 em espanhol) foram exportados em planilhas de triagem contendo identificador do tópico, volume, 10 palavras-chave, três avaliações representativas e coerência $c_v$, avaliadas em conjunto com o mapa de distância intertópicos e a matriz de similaridade. Seguindo \textcite{alsebayel2025}, adotamos um recorte temático estrito voltado a práticas de design enganoso (\textit{dark patterns}), mantendo apenas tópicos plausivelmente associados a monetização opaca ou abusiva, períodos de teste enganosos, obstrução ao cancelamento ou à exclusão de conta, publicidade intrusiva ou práticas coercitivas de privacidade e dados. Os tópicos fora do escopo foram classificados em cinco categorias de exclusão previamente definidas (Tabela~\ref{tab:exclusao}), com registro obrigatório da decisão (\texttt{manter} ou \texttt{excluir}), da categoria e da justificativa humana para cada tópico.
+\textbf{Recorte temático e categorias de exclusão.} Os 260 tópicos restantes (116 em português, 98 em inglês e 46 em espanhol) foram exportados em planilhas de triagem contendo identificador do tópico, volume, 10 palavras-chave, três avaliações representativas e coerência $c_v$, avaliadas em conjunto com o mapa de distância intertópicos e a matriz de similaridade. Seguindo \textcite{alsebayel2025}, adotamos um recorte temático estrito voltado a práticas de design enganoso (\textit{dark patterns}), mantendo apenas tópicos plausivelmente associados a monetização opaca ou abusiva, períodos de teste enganosos, obstrução ao cancelamento ou à exclusão de conta, publicidade intrusiva ou práticas coercitivas de privacidade e dados. Os tópicos fora do escopo foram classificados em cinco categorias de exclusão previamente definidas (Tabela~\ref{S-tab:exclusao} do material suplementar), com registro obrigatório da decisão (\texttt{manter} ou \texttt{excluir}), da categoria e da justificativa humana para cada tópico.
 
-\begin{table}[htbp]
-\centering
-\caption{Categorias de exclusão temática aplicadas na triagem manual dos tópicos.}
-\label{tab:exclusao}
-\footnotesize
-\begin{tabular}{p{3.6cm}p{10.4cm}}
-\toprule
-\textbf{Categoria} & \textbf{Critério} \\
-\midrule
-Bugs técnicos e sincronização & Falhas de funcionamento, travamentos, problemas de login ou senha, erros de sincronização bancária ou entre dispositivos e perda técnica de dados. \\
-Usabilidade e funcionalidades & Dificuldades de navegação ou interface, tradução incompleta, recursos ausentes e pedidos de novas funcionalidades. \\
-Avaliações não informativas & Comentários vagos ou genéricos sem crítica concreta e elogios residuais. \\
-Outros idiomas & Agrupamentos predominantemente em idioma distinto do corpus modelado. \\
-Fora do escopo & Temas alheios ao design enganoso do aplicativo, como alertas de segurança de aplicativos bancários de terceiros ou atendimento genérico. \\
-\bottomrule
-\end{tabular}
-\end{table}
 
-\textbf{Concordância entre pesquisadores e fechamento do funil.} Para aferir a confiabilidade da triagem, uma amostra aleatória estratificada de 25\% dos tópicos (65 tópicos: 29 em português, 24 em inglês e 12 em espanhol; \texttt{seed = 42}), sem acesso às decisões prévias ou a quaisquer anotações auxiliares, foi preparada para revisão independente por um segundo pesquisador. Essa revisão não foi concluída; a triagem aqui reportada é, portanto, a de uma única pesquisadora, e a concordância entre pesquisadores fica como trabalho futuro (Seção~\ref{sec:limitacoes}).
-% Se o 2º pesquisador concluir data/topicos/triagem_segundo_pesquisador.csv, rodar `python src/12_triage_topics.py --interrater` e relatar concordância e kappa aqui.
-Ao término da triagem manual dos 260 tópicos, foram excluídos 197 tópicos referentes a 16.584 avaliações: 122 tópicos de bugs técnicos e sincronização (11.298 avaliações: 5.851 em português, 3.003 em inglês e 2.444 em espanhol), 60 tópicos de usabilidade e funcionalidades (3.846 avaliações: 1.359 em português, 1.578 em inglês e 909 em espanhol), 14 tópicos de avaliações não informativas (1.415 avaliações: 707 em português, 451 em inglês e 257 em espanhol), 1 tópico fora do escopo (25 avaliações em inglês) e 0 tópicos predominantemente em outros idiomas. Foram mantidos 63 tópicos (29 em português, 21 em inglês e 13 em espanhol), resultando no corpus final de 5.653 avaliações ($N_5$: 2.594 em português, 2.003 em inglês e 1.056 em espanhol; 5.095 da Google Play e 558 da App Store, distribuídas em 51 aplicativos distintos), exportado com identificadores rastreáveis no formato \texttt{[T\_ID, R\_ID]} para a etapa qualitativa. A Tabela~\ref{tab:funil} sintetiza o funil completo de redução do corpus da coleta bruta ao corpus final ($N_0 \to N_5$).
+\textbf{Concordância entre pesquisadores e fechamento do funil.} Para aferir a confiabilidade da triagem, uma amostra aleatória estratificada de 25\% dos tópicos (65 tópicos: 29 em português, 24 em inglês e 12 em espanhol; \texttt{seed = 42}), sem acesso às decisões prévias ou a quaisquer anotações auxiliares, foi revisada de forma independente e cega por um segundo pesquisador. A concordância na decisão de manter ou excluir foi de 96{,}92\% (63 de 65 tópicos; $\kappa = 0{,}91$), e, entre os 50 tópicos excluídos por ambos, a categoria de exclusão coincidiu em 92{,}00\% dos casos ($\kappa = 0{,}86$). As duas divergências são tópicos em português sobre o preço de aplicativos pagos.
+% TODO (adjudicação): as divergências estão em data/topicos/adjudicacao_divergencias.csv. Depois do consenso entre os dois pesquisadores, registrar aqui como foram resolvidas, reexecutar --summarize e conferir se os números de resultados.tex mudam.
+Ao término da triagem manual dos 260 tópicos, foram excluídos 197 tópicos referentes a 16.584 avaliações: 122 tópicos de bugs técnicos e sincronização (11.298 avaliações: 5.851 em português, 3.003 em inglês e 2.444 em espanhol), 60 tópicos de usabilidade e funcionalidades (3.846 avaliações: 1.359 em português, 1.578 em inglês e 909 em espanhol), 14 tópicos de avaliações não informativas (1.415 avaliações: 707 em português, 451 em inglês e 257 em espanhol), 1 tópico fora do escopo (25 avaliações em inglês) e 0 tópicos predominantemente em outros idiomas. Foram mantidos 63 tópicos (29 em português, 21 em inglês e 13 em espanhol), resultando no corpus final de 5.653 avaliações ($N_5$: 2.594 em português, 2.003 em inglês e 1.056 em espanhol; 5.095 da Google Play e 558 da App Store, distribuídas em 51 aplicativos distintos), exportado com identificadores rastreáveis no formato \texttt{[T\_ID, R\_ID]} para a etapa qualitativa. A Figura~\ref{fig:funil} sintetiza o funil completo de redução do corpus da coleta bruta ao corpus final ($N_0 \to N_5$).
 
-\begin{table}[htbp]
-\centering
-\caption{Funil de filtragem e redução do corpus de avaliações ($N_0 \to N_5$).}
-\label{tab:funil}
-\small
-\begin{tabular}{lrrr}
-\toprule
-\textbf{Etapa} & \textbf{$N$ antes} & \textbf{Removidos} & \textbf{$N$ depois} \\
-\midrule
-Coleta bruta ($N_0$)                                      & ---     & ---     & 278.046 \\
-Pré-processamento ($N_0 \to N_1$)$^a$                     & 278.046 &  76.959 & 201.087 \\
-Filtro de sentimento + estrelas ($N_1 \to N_2$)$^b$       & 201.087 & 149.324 &  51.763 \\
-Deduplicação intermercados ES/MX e marcadores$^c$         &  51.763 &   6.301 &  45.462 \\
-Outliers do BERTopic (tópico $-1$; $\to N_3$)             &  45.462 &  23.225 &  22.237 \\
-Clusters pequenos ($< 15$ avaliações; $\to N_4$)          &  22.237 &       0 &  22.237 \\
-Exclusões temáticas (triagem manual; $\to N_5$)$^d$       &  22.237 &  16.584 &   5.653 \\
-\bottomrule
-\end{tabular}
-
-\smallskip
-\raggedright\scriptsize
-$^a$170 vazias, 70.999 com $\le 3$ palavras e 5.790 duplicatas exatas.\\
-$^b$127.412 com nota $> 3$ e 21.912 com nota $\le 3$ descartadas por sentimento positivo.\\
-$^c$6.300 duplicatas exatas compartilhadas entre Espanha e México na Google Play e 1 texto vazio em português após supressão dos marcadores de censura.\\
-$^d$197 tópicos excluídos: bugs técnicos e sincronização (11.298), usabilidade e funcionalidades (3.846), não informativas (1.415), fora do escopo (25) e outros idiomas (0); 63 tópicos mantidos.
-\end{table}
+\input{tabelas/figura_funil}
 
 \subsection{Análise temática reflexiva}
 
@@ -301,5 +138,5 @@ Para evitar superinterpretação de relatos ambíguos, avaliações pertencentes
 \end{tabular}
 \end{table}
 
-\textbf{Protocolo de codificação.} O procedimento seguiu cinco fases iterativas \parencite{braun2006,braun2019}: (1) familiarização com o dossiê integral dos 63 tópicos mantidos (contendo palavras-chave, coerência $c_v$, distribuição por aplicativo mascarado e cinco avaliações representativas por tópico) e com uma amostra estratificada reprodutível de 315 avaliações individuais (cinco por tópico, combinando até duas avaliações mais próximas ao centroide e amostragem aleatória estratificada entre lojas, \texttt{seed = 42}: 145 em português, 105 em inglês e 65 em espanhol; 187 da Google Play e 128 da App Store); (2) geração de códigos iniciais indutivos descritivos das experiências relatadas; (3) classificação do nível de evidência e mapeamento dedutivo estrito na árvore de \textcite{gray2024}; (4) revisão transversal entre os três idiomas para agrupamento em temas candidatos; e (5) definição, nomeação e consolidação dos temas finais. Embora colunas auxiliares de pré-organização sobre cópias redigidas apoiem a triagem operacional, nenhuma sugestão automatizada é adotada sem adjudicação humana explícita. Para aferir a consistência analítica e mitigar viés interpretativo, uma subamostra cega estratificada de 25\% (15 tópicos e 78 avaliações; \texttt{seed = 42}), desprovida de decisões prévias e de anotações auxiliares, foi preparada para codificação independente pelo segundo pesquisador, que não foi concluída; a codificação reportada é a de uma única pesquisadora. Em linha com a Análise Temática Reflexiva \parencite{braun2019}, que não trata a concordância entre codificadores como critério de qualidade, a análise se apoia na reflexividade, nos memorandos analíticos, na ontologia como referencial fixo e no registro auditável das decisões.
-% Se o 2º pesquisador concluir os arquivos da Etapa 5, rodar `python src/13_thematic_analysis.py --interrater` e relatar concordância e kappa aqui.
+\textbf{Protocolo de codificação e concordância.} O procedimento seguiu cinco fases iterativas \parencite{braun2006,braun2019}: (1) familiarização com o dossiê integral dos 63 tópicos mantidos (contendo palavras-chave, coerência $c_v$, distribuição por aplicativo mascarado e cinco avaliações representativas por tópico) e com uma amostra estratificada reprodutível de 315 avaliações individuais (cinco por tópico, combinando até duas avaliações mais próximas ao centroide e amostragem aleatória estratificada entre lojas, \texttt{seed = 42}: 145 em português, 105 em inglês e 65 em espanhol; 187 da Google Play e 128 da App Store); (2) geração de códigos iniciais indutivos descritivos das experiências relatadas; (3) classificação do nível de evidência e mapeamento dedutivo estrito na árvore de \textcite{gray2024}; (4) revisão transversal entre os três idiomas para agrupamento em temas candidatos; e (5) definição, nomeação e consolidação dos temas finais. Embora colunas auxiliares de pré-organização sobre cópias redigidas apoiem a triagem operacional, nenhuma sugestão automatizada é adotada sem adjudicação humana explícita. Para aferir a consistência analítica e mitigar viés interpretativo, uma subamostra cega estratificada de 25\% (15 tópicos e 78 avaliações; \texttt{seed = 42}), desprovida de decisões prévias e de anotações auxiliares, foi codificada de forma independente pelo segundo pesquisador. Na amostra de 78 avaliações, a concordância foi de 88{,}46\% no nível de evidência ($\kappa = 0{,}80$), 92{,}50\% na estratégia ($\kappa = 0{,}87$), 82{,}50\% na tática de nível meso ($\kappa = 0{,}80$) e 85{,}37\% no tema ($\kappa = 0{,}80$). No dossiê de 15 tópicos, a concordância foi alta no nível de evidência (93{,}33\%) e no tema (92{,}86\%), mas moderada na estratégia e na tática (61{,}54\% cada; $\kappa = 0{,}41$ e $0{,}52$), sobretudo em tópicos que reúnem mais de um mecanismo, como ocultação de preço e cobrança após o cancelamento. Em linha com a Análise Temática Reflexiva \parencite{braun2019}, tratamos esses índices como descritivos, e não como critério de validade: a análise se apoia também na reflexividade, nos memorandos analíticos e no registro auditável das decisões.
+% TODO (adjudicação): as divergências estão em data/topicos/adjudicacao_divergencias.csv. Depois do consenso entre os dois pesquisadores, registrar aqui como foram resolvidas, reexecutar --summarize e conferir se os números de resultados.tex mudam.
