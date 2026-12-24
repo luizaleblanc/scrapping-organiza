@@ -343,9 +343,11 @@ def market_stacked(df):
              r"  symbolic y coords={" + ",".join(MARKET_LABEL[m] for m in order[::-1]) + r"}, ytick=data,",
              r"  tick label style={font=\scriptsize}, xlabel={\% das avaliações de $N_5$ do mercado}, xlabel style={font=\small},",
              r"  legend style={at={(0.5,-0.3)}, anchor=north, legend columns=2, font=\scriptsize}, enlarge y limits=0.18]"]
-    for cat, col in zip(t.index, COLORS):
+    styles = ["fill=blue!60", "fill=orange!80", "fill=green!55!black", "fill=purple!70",
+              "fill=gray!55", "fill=white, pattern=north east lines, pattern color=black!70"]
+    for cat, st in zip(t.index, styles):
         coords = " ".join(f"({pct.loc[cat, m]:.1f},{MARKET_LABEL[m]})" for m in order[::-1])
-        lines.append(f"\\addplot+[fill={col}, draw=none] coordinates {{{coords}}};")
+        lines.append(f"\\addplot+[{st}, draw=black!70, line width=0.3pt] coordinates {{{coords}}};")
     lines += [r"\legend{" + ",".join("{" + l + "}" for l in labels) + "}", r"\end{axis}", r"\end{tikzpicture}",
               r"\caption{Composição temática de $N_5$ por mercado (" + ", ".join(f"{MARKET_LABEL[m]}: $n = {br_int(t[m].sum())}$" for m in order)
               + r"). A coleta difere entre mercados (Seção~\ref{sec:limitacoes}), o que limita a comparação direta; os valores estão no material suplementar.}",

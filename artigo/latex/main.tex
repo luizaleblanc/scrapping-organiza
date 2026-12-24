@@ -7,7 +7,7 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{pgfplots}
-\usetikzlibrary{positioning}
+\usetikzlibrary{positioning,patterns}
 \pgfplotsset{compat=1.17}
 \usepackage{xr-hyper}
 \usepackage{hyperref}
@@ -23,6 +23,14 @@
 % Versão anônima para revisão duplo-cega: autores, instituição e cidade só na versão final.
 \author{{[Autores]}\\[4pt]{[Instituição]} --- Brasil}
 \date{}
+
+% Floats: menos páginas com só uma tabela ou figura e grandes espaços em branco.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
 
 \begin{document}
 \maketitle
