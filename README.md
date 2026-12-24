@@ -15,6 +15,7 @@ O pipeline faz quatro coisas:
 | --- | --- |
 | [docs/fonte_original/proposta_original_organiza.pdf](docs/fonte_original/proposta_original_organiza.pdf) | Proposta original da pesquisa, ponto de partida do projeto |
 | [artigo/pdf/artigo.pdf](artigo/pdf/artigo.pdf) | Versão compilada do artigo; o código-fonte LaTeX fica em [artigo/latex/](artigo/latex/) |
+| [Zenodo: doi.org/10.5281/zenodo.25584764](https://doi.org/10.5281/zenodo.25584764) | Depósito versionado com as avaliações críticas mascaradas, o funil, o código, o codebook e as planilhas dos dois codificadores |
 | [docs/pipeline_explicativo.md](docs/pipeline_explicativo.md) | Protocolo completo: etapas, decisões e arquivos gerados |
 | [docs/alteracoes_artigo.md](docs/alteracoes_artigo.md) | Mudanças propostas para o artigo em relação à proposta original |
 | [docs/checklist_artigo.md](docs/checklist_artigo.md) | Andamento do artigo, item por item |
@@ -113,6 +114,10 @@ As buscas nas lojas podem dar resultados diferentes a cada execução.
 - As datas públicas não incluem horário.
 - A censura automática pode falhar. Por isso, não envie a chave dos códigos nem dados identificáveis a serviços externos.
 - A App Store mostra menos avaliações que a Google Play e só as mais recentes, e o uso do feed RSS depende dos termos da Apple.
+
+## Como citar os dados
+
+Ferraz, L. (2026). *Deceptive Patterns in Personal Finance Apps: User Review Dataset, Coding Sheets and Analysis Pipeline* [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25584764
 
 ## Licença
 
